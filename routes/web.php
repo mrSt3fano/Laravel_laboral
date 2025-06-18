@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\envioController;
+use App\Http\Controllers\EnvioController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -20,6 +20,6 @@ Route::get('/', function () {
 // Route::get('/prueba', function () {
 //     return view('prueba');
 // });
-Route::post('/',[envioController::class,'store'])->name('contact');
+Route::post('/',[EnvioController::class,'store'])->name('contact');
 
 
