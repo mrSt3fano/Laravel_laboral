@@ -23,3 +23,8 @@ Route::get('/', function () {
 Route::post('/',[EnvioController::class,'store'])->name('contact');
 
 
+Route::get('/jobs',function(){
+    return view('/view-job.jobs');
+})->name('jobs.index');
+
+

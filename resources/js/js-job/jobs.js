@@ -1,0 +1,285 @@
+/* ==========================================
+   RENDERIZADO DE OFERTAS LABORALES
+   ==========================================
+   Maneja la visualización de ofertas:
+   - Renderizar tarjetas
+   - Expandir/colapsar detalles
+   - Paginación (cargar más)
+   - Acciones: Guardar/Aplicar
+   ========================================== */
+
+// ==========================================
+// RENDERIZAR OFERTAS
+// ==========================================
+function renderJobs() {
+    const startIdx = 0;
+    const endIdx = (appState.currentPage + 1) * APP_CONFIG.itemsPerPage;
+    const jobsToShow = appState.filteredJobs.slice(startIdx, endIdx);
+    
+    // Si no hay resultados
+    if (appState.filteredJobs.length === 0) {
+        DOM.jobsList.innerHTML = '';
+        DOM.noResults.style.display = 'block';
+        DOM.loadMoreBtn.style.display = 'none';
+        return;
+    }
+    
+    DOM.noResults.style.display = 'none';
+    
+    // Generar HTML de las ofertas
+    DOM.jobsList.innerHTML = jobsToShow.map(job => createJobCard(job)).join('');
+    
+    // Mostrar/ocultar botón "Cargar más"
+    if (endIdx >= appState.filteredJobs.length) {
+        DOM.loadMoreBtn.style.display = 'none';
+    } else {
+        DOM.loadMoreBtn.style.display = 'block';
+    }
+    
+    // Agregar event listeners a las tarjetas
+    attachJobCardEvents();
+}
+
+// ==========================================
+// CREAR HTML DE TARJETA DE OFERTA
+// ==========================================
+function createJobCard(job) {
+    const isFavorite = userActions.isFavorite(job.id);
+    const hasApplied = userActions.hasApplied(job.id);
+    
+    return `
+        <article class="job-card" data-job-id="${job.id}">
+            ${createJobBadges(job)}
+            
+            <div class="job-main">
+                <div class="job-company-logo">
+                    <img src="${job.logo_empresa}" alt="${job.empresa}">
+                </div>
+                <div class="job-info">
+                    <h3 class="job-title">${job.titulo}</h3>
+                    <p class="job-company">${job.empresa}</p>
+                    <div class="job-meta">
+                        <span class="meta-item">📍 ${job.ubicacion}</span>
+                        <span class="meta-item">💰 ${job.salario}</span>
+                        <span class="meta-item">🕒 ${job.tiempo_publicado}</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="job-actions">
+                <button class="btn-save ${isFavorite ? 'saved' : ''}" data-action="save">
+                    ${isFavorite ? '⭐ Guardado' : '⭐ Guardar'}
+                </button>
+                <button class="btn-apply ${hasApplied ? 'disabled' : ''}" data-action="apply" ${hasApplied ? 'disabled' : ''}>
+                    ${hasApplied ? '✓ Postulado' : '📄 Aplicar'}
+                </button>
+            </div>
+            
+            <!-- Detalles expandibles (ocultos por defecto) -->
+            <div class="job-details" style="display: none;">
+                <div class="job-description">
+                    <h4>Descripción del puesto</h4>
+                    <p>${job.descripcion}</p>
+                </div>
+                
+                <div class="job-requirements">
+                    <h4>Requisitos</h4>
+                    <ul>
+                        ${job.requisitos.map(req => `<li>${req}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                ${job.beneficios && job.beneficios.length > 0 ? `
+                    <div class="job-benefits">
+                        <h4>Beneficios</h4>
+                        <ul>
+                            ${job.beneficios.map(ben => `<li>${ben}</li>`).join('')}
+                        </ul>
+                    </div>
+                ` : ''}
+            </div>
+        </article>
+    `;
+}
+
+// ==========================================
+// CREAR BADGES DE OFERTA
+// ==========================================
+function createJobBadges(job) {
+    const badges = [];
+    
+    if (job.urgente) badges.push('<span class="badge urgente">URGENTE</span>');
+    if (job.nuevo) badges.push('<span class="badge nuevo">NUEVO</span>');
+    if (job.destacado) badges.push('<span class="badge destacado">DESTACADO</span>');
+    
+    return badges.length > 0 
+        ? `<div class="job-badges">${badges.join('')}</div>` 
+        : '';
+}
+
+// ==========================================
+// AGREGAR EVENT LISTENERS A TARJETAS
+// ==========================================
+function attachJobCardEvents() {
+    // Click en tarjeta para expandir/colapsar detalles
+    document.querySelectorAll('.job-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+            // No expandir si se hizo click en un botón
+            if (e.target.closest('.btn-save') || e.target.closest('.btn-apply')) {
+                return;
+            }
+            
+            toggleJobDetails(card);
+        });
+    });
+    
+    // Botones de guardar
+    document.querySelectorAll('.btn-save').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            handleSaveJob(btn);
+        });
+    });
+    
+    // Botones de aplicar
+    document.querySelectorAll('.btn-apply').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!btn.disabled) {
+                handleApplyJob(btn);
+            }
+        });
+    });
+}
+
+// ==========================================
+// EXPANDIR/COLAPSAR DETALLES
+// ==========================================
+function toggleJobDetails(card) {
+    const details = card.querySelector('.job-details');
+    
+    if (details.style.display === 'none') {
+        // Colapsar otros detalles abiertos
+        document.querySelectorAll('.job-details').forEach(d => {
+            d.style.display = 'none';
+        });
+        
+        // Expandir este
+        details.style.display = 'block';
+        card.style.background = '#f9fafb';
+    } else {
+        details.style.display = 'none';
+        card.style.background = 'white';
+    }
+}
+
+// ==========================================
+// MANEJAR GUARDAR OFERTA
+// ==========================================
+function handleSaveJob(btn) {
+    const card = btn.closest('.job-card');
+    const jobId = parseInt(card.dataset.jobId);
+    
+    const wasAdded = userActions.toggleFavorite(jobId);
+    
+    // Actualizar UI del botón
+    if (wasAdded) {
+        btn.classList.add('saved');
+        btn.textContent = '⭐ Guardado';
+    } else {
+        btn.classList.remove('saved');
+        btn.textContent = '⭐ Guardar';
+    }
+    
+    console.log(wasAdded ? '⭐ Oferta guardada' : '❌ Oferta removida de favoritos');
+}
+
+// ==========================================
+// MANEJAR APLICAR A OFERTA
+// ==========================================
+function handleApplyJob(btn) {
+    const card = btn.closest('.job-card');
+    const jobId = parseInt(card.dataset.jobId);
+    const job = appState.allJobs.find(j => j.id === jobId);
+    
+    if (!job) {
+        console.error('Oferta no encontrada');
+        return;
+    }
+    
+    // Guardar oferta seleccionada
+    appState.selectedJob = job;
+    
+    // Abrir modal de aplicación
+    openApplyModal(job);
+}
+
+// ==========================================
+// ABRIR MODAL DE APLICACIÓN
+// ==========================================
+function openApplyModal(job) {
+    // Actualizar información de la oferta en el modal
+    DOM.applyJobInfo.innerHTML = `
+        <div style="padding: 1rem; background: #f9fafb; border-radius: 8px; margin-bottom: 1rem;">
+            <h4 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem;">
+                ${job.titulo}
+            </h4>
+            <p style="color: #6b7280; font-size: 0.875rem; margin-bottom: 0.25rem;">
+                ${job.empresa}
+            </p>
+            <p style="color: #9ca3af; font-size: 0.75rem;">
+                📍 ${job.ubicacion} • 💰 ${job.salario}
+            </p>
+        </div>
+    `;
+    
+    // Mostrar modal
+    DOM.applyModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    
+    console.log('📄 Modal de aplicación abierto para:', job.titulo);
+}
+
+// ==========================================
+// CERRAR MODAL DE APLICACIÓN
+// ==========================================
+function closeApplyModal() {
+    DOM.applyModal.classList.remove('active');
+    document.body.style.overflow = 'auto';
+    
+    // Resetear CV upload
+    resetCVUpload();
+    
+    appState.selectedJob = null;
+    
+    console.log('❌ Modal de aplicación cerrado');
+}
+
+// Event listeners para cerrar modal
+DOM.closeModal?.addEventListener('click', closeApplyModal);
+DOM.cancelApply?.addEventListener('click', closeApplyModal);
+DOM.modalOverlay?.addEventListener('click', closeApplyModal);
+
+// Cerrar con tecla ESC
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && DOM.applyModal.classList.contains('active')) {
+        closeApplyModal();
+    }
+});
+
+// ==========================================
+// CARGAR MÁS OFERTAS
+// ==========================================
+DOM.loadMoreBtn.addEventListener('click', () => {
+    appState.currentPage++;
+    renderJobs();
+    
+    console.log(`📄 Página ${appState.currentPage + 1} cargada`);
+});
+
+// ==========================================
+// INICIALIZACIÓN
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+    console.log('💼 Sistema de ofertas inicializado');
+});
