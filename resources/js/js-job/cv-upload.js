@@ -8,6 +8,10 @@
    - Barra de progreso
    - Envío simulado (preparado para Laravel)
    ========================================== */
+import { appState, DOM, APP_CONFIG, utils, userActions } from './app.js';
+import { closeApplyModal, renderJobs } from './jobs.js';
+import { updateProfileCounters } from './profile.js';
+
 
 // Variable para almacenar el archivo seleccionado
 let selectedCVFile = null;
@@ -20,41 +24,41 @@ function validateCVFile(file) {
     if (!file) {
         return { valid: false, error: 'No se seleccionó ningún archivo' };
     }
-    
+
     // Validación 2: Verificar extensión del archivo
     const fileExtension = '.' + file.name.split('.').pop().toLowerCase();
     if (!APP_CONFIG.acceptedExtensions.includes(fileExtension)) {
-        return { 
-            valid: false, 
-            error: `Formato no válido. Solo se aceptan: ${APP_CONFIG.acceptedExtensions.join(', ')}` 
+        return {
+            valid: false,
+            error: `Formato no válido. Solo se aceptan: ${APP_CONFIG.acceptedExtensions.join(', ')}`
         };
     }
-    
+
     // Validación 3: Verificar MIME type (validación real del contenido)
     if (!APP_CONFIG.acceptedMimeTypes.includes(file.type)) {
-        return { 
-            valid: false, 
-            error: 'El archivo no es un documento válido (PDF, DOC o DOCX)' 
+        return {
+            valid: false,
+            error: 'El archivo no es un documento válido (PDF, DOC o DOCX)'
         };
     }
-    
+
     // Validación 4: Verificar tamaño del archivo
     if (file.size > APP_CONFIG.maxFileSize) {
         const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
-        return { 
-            valid: false, 
-            error: `El archivo es demasiado grande (${sizeMB} MB). Máximo permitido: 5 MB` 
+        return {
+            valid: false,
+            error: `El archivo es demasiado grande (${sizeMB} MB). Máximo permitido: 5 MB`
         };
     }
-    
+
     // Validación 5: Verificar que el archivo no esté vacío
     if (file.size === 0) {
-        return { 
-            valid: false, 
-            error: 'El archivo está vacío' 
+        return {
+            valid: false,
+            error: 'El archivo está vacío'
         };
     }
-    
+
     return { valid: true };
 }
 
@@ -64,10 +68,10 @@ function validateCVFile(file) {
 function handleCVFileSelect(file) {
     // Ocultar mensajes anteriores
     DOM.cvMessage.style.display = 'none';
-    
+
     // Validar archivo
     const validation = validateCVFile(file);
-    
+
     if (!validation.valid) {
         utils.showMessage(DOM.cvMessage, validation.error, 'error');
         selectedCVFile = null;
@@ -75,22 +79,22 @@ function handleCVFileSelect(file) {
         DOM.uploadArea.style.display = 'block';
         return;
     }
-    
+
     // Archivo válido - guardar referencia
     selectedCVFile = file;
-    
+
     // Mostrar información del archivo
     DOM.cvFileName.textContent = file.name;
     DOM.cvFileSize.textContent = utils.formatFileSize(file.size);
-    
+
     // Mostrar vista previa y ocultar área de carga
     DOM.uploadArea.style.display = 'none';
     DOM.cvFilePreview.style.display = 'block';
     DOM.cvProgressContainer.style.display = 'none';
-    
+
     // Habilitar botón de envío
     DOM.submitApplication.disabled = false;
-    
+
     console.log('✅ CV seleccionado:', file.name);
 }
 
@@ -103,17 +107,17 @@ function simulateCVUploadProgress() {
         DOM.cvProgressContainer.style.display = 'block';
         DOM.submitApplication.disabled = true;
         DOM.submitApplication.textContent = 'Enviando...';
-        
+
         const interval = setInterval(() => {
             progress += Math.random() * 15;
-            
+
             if (progress >= 100) {
                 progress = 100;
                 clearInterval(interval);
-                
+
                 DOM.cvProgressFill.style.width = '100%';
                 DOM.cvProgressText.textContent = '100%';
-                
+
                 setTimeout(() => {
                     resolve();
                 }, 500);
@@ -130,22 +134,22 @@ function simulateCVUploadProgress() {
 // ==========================================
 function prepareCVFormDataForLaravel() {
     if (!selectedCVFile || !appState.selectedJob) return null;
-    
+
     // Crear FormData (compatible con Laravel)
     const formData = new FormData();
-    
+
     // Agregar archivo CV
     formData.append('cv', selectedCVFile);
-    
+
     // Agregar ID de la oferta
     formData.append('job_id', appState.selectedJob.id);
-    
+
     // Datos adicionales
     formData.append('nombre_archivo', selectedCVFile.name);
     formData.append('tipo_archivo', selectedCVFile.type);
     formData.append('tamaño', selectedCVFile.size);
     formData.append('fecha_postulacion', new Date().toISOString());
-    
+
     return formData;
 }
 
@@ -157,19 +161,19 @@ async function handleSubmitApplication() {
         utils.showMessage(DOM.cvMessage, 'No hay archivo seleccionado', 'error');
         return;
     }
-    
+
     if (!appState.selectedJob) {
         utils.showMessage(DOM.cvMessage, 'No hay oferta seleccionada', 'error');
         return;
     }
-    
+
     try {
         // Simular progreso de carga
         await simulateCVUploadProgress();
-        
+
         // Preparar datos para Laravel
         const formData = prepareCVFormDataForLaravel();
-        
+
         // =============================================
         // AQUÍ IRÍA LA PETICIÓN REAL A LARAVEL
         // =============================================
@@ -181,18 +185,18 @@ async function handleSubmitApplication() {
             },
             body: formData
         });
-        
+
         const result = await response.json();
-        
+
         if (response.ok) {
             utils.showMessage(DOM.cvMessage, 'Postulación enviada correctamente', 'success');
-            
+
             // Guardar postulación localmente
             userActions.addApplication(appState.selectedJob.id, {
                 nombre: selectedCVFile.name,
                 tamaño: selectedCVFile.size
             });
-            
+
             // Actualizar UI
             setTimeout(() => {
                 closeApplyModal();
@@ -202,7 +206,7 @@ async function handleSubmitApplication() {
             utils.showMessage(DOM.cvMessage, result.message || 'Error al enviar la postulación', 'error');
         }
         */
-        
+
         // SIMULACIÓN (MOCKUP)
         console.log('📤 FormData preparado para Laravel:', {
             job_id: appState.selectedJob.id,
@@ -211,24 +215,24 @@ async function handleSubmitApplication() {
             tipo: selectedCVFile.type,
             tamaño: utils.formatFileSize(selectedCVFile.size)
         });
-        
+
         utils.showMessage(DOM.cvMessage, '✅ Postulación enviada correctamente (simulación)', 'success');
-        
+
         // Guardar postulación localmente
         userActions.addApplication(appState.selectedJob.id, {
             nombre: selectedCVFile.name,
             tamaño: selectedCVFile.size
         });
-        
+
         // Actualizar contadores en el perfil
         updateProfileCounters();
-        
+
         // Cerrar modal después de 2 segundos
         setTimeout(() => {
             closeApplyModal();
             renderJobs(); // Actualizar botón "Aplicar" a "Postulado"
         }, 2000);
-        
+
     } catch (error) {
         utils.showMessage(DOM.cvMessage, 'Error al procesar el archivo: ' + error.message, 'error');
         DOM.submitApplication.disabled = false;
@@ -239,7 +243,7 @@ async function handleSubmitApplication() {
 // ==========================================
 // RESETEAR UPLOAD DE CV
 // ==========================================
-function resetCVUpload() {
+export function resetCVUpload() {
     selectedCVFile = null;
     DOM.cvFileInput.value = '';
     DOM.cvFilePreview.style.display = 'none';
@@ -280,11 +284,11 @@ DOM.uploadArea?.addEventListener('drop', (e) => {
     e.preventDefault();
     DOM.uploadArea.style.borderColor = '#d1d5db';
     DOM.uploadArea.style.background = '#f9fafb';
-    
+
     const file = e.dataTransfer.files[0];
     if (file) {
         handleCVFileSelect(file);
-        
+
         // Actualizar el input file
         const dataTransfer = new DataTransfer();
         dataTransfer.items.add(file);

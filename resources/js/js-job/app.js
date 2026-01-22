@@ -7,7 +7,9 @@
 // ==========================================
 // CONFIGURACIÓN GLOBAL
 // ==========================================
-const APP_CONFIG = {
+import { jobsData } from '../js-data-job/jobs-sample';
+
+export const APP_CONFIG = {
     itemsPerPage: 10,
     maxFileSize: 5 * 1024 * 1024, // 5MB
     acceptedMimeTypes: [
@@ -21,7 +23,7 @@ const APP_CONFIG = {
 // ==========================================
 // ESTADO GLOBAL DE LA APLICACIÓN
 // ==========================================
-const appState = {
+export const appState = {
     allJobs: [...jobsData],
     filteredJobs: [],
     currentPage: 0,
@@ -41,29 +43,29 @@ const appState = {
 // ==========================================
 // ELEMENTOS DEL DOM
 // ==========================================
-const DOM = {
+export const DOM = {
     // Búsqueda
     mainSearch: document.getElementById('mainSearch'),
     locationFilter: document.getElementById('locationFilter'),
     searchBtn: document.getElementById('searchBtn'),
-    
+
     // Filtros
     clearFilters: document.getElementById('clearFilters'),
     sortBy: document.getElementById('sortBy'),
-    
+
     // Ofertas
     jobsList: document.getElementById('jobsList'),
     resultsCount: document.getElementById('resultsCount'),
     loadMoreBtn: document.getElementById('loadMoreJobs'),
     noResults: document.getElementById('noResults'),
-    
+
     // Perfil
     profileBtn: document.getElementById('profileBtn'),
     profileDropdown: document.getElementById('profileDropdown'),
     profileMenu: document.getElementById('profileMenu'),
     notificationsBtn: document.getElementById('notificationsBtn'),
     logoutBtn: document.getElementById('logoutBtn'),
-    
+
     // Modal
     applyModal: document.getElementById('applyModal'),
     modalOverlay: document.getElementById('modalOverlay'),
@@ -71,7 +73,7 @@ const DOM = {
     cancelApply: document.getElementById('cancelApply'),
     submitApplication: document.getElementById('submitApplication'),
     applyJobInfo: document.getElementById('applyJobInfo'),
-    
+
     // CV Upload
     uploadArea: document.getElementById('uploadArea'),
     cvFileInput: document.getElementById('cvFileInput'),
@@ -88,7 +90,7 @@ const DOM = {
 // ==========================================
 // UTILIDADES
 // ==========================================
-const utils = {
+export const utils = {
     // Formatear tamaño de archivo
     formatFileSize(bytes) {
         if (bytes === 0) return '0 Bytes';
@@ -97,7 +99,7 @@ const utils = {
         const i = Math.floor(Math.log(bytes) / Math.log(k));
         return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + ' ' + sizes[i];
     },
-    
+
     // Debounce para búsqueda
     debounce(func, wait) {
         let timeout;
@@ -110,12 +112,12 @@ const utils = {
             timeout = setTimeout(later, wait);
         };
     },
-    
+
     // Mostrar mensaje
     showMessage(element, text, type = 'error') {
         element.textContent = text;
         element.className = `message ${type}`;
-        
+
         if (type === 'success') {
             setTimeout(() => {
                 element.style.display = 'none';
@@ -127,35 +129,35 @@ const utils = {
 // ==========================================
 // FAVORITOS Y POSTULACIONES
 // ==========================================
-const userActions = {
+export const userActions = {
     toggleFavorite(jobId) {
         const index = appState.favorites.indexOf(jobId);
-        
+
         if (index > -1) {
             appState.favorites.splice(index, 1);
         } else {
             appState.favorites.push(jobId);
         }
-        
+
         localStorage.setItem('favorites', JSON.stringify(appState.favorites));
         return index === -1; // Retorna true si se agregó
     },
-    
+
     isFavorite(jobId) {
         return appState.favorites.includes(jobId);
     },
-    
+
     addApplication(jobId, cvData) {
         const application = {
             jobId,
             fecha: new Date().toISOString(),
             cv: cvData
         };
-        
+
         appState.applications.push(application);
         localStorage.setItem('applications', JSON.stringify(appState.applications));
     },
-    
+
     hasApplied(jobId) {
         return appState.applications.some(app => app.jobId === jobId);
     }
@@ -164,19 +166,19 @@ const userActions = {
 // ==========================================
 // TOGGLE DROPDOWN DE PERFIL
 // ==========================================
-function setupProfileDropdown() {
+export function setupProfileDropdown() {
     DOM.profileBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         DOM.profileDropdown.classList.toggle('active');
     });
-    
+
     // Cerrar al hacer click fuera
     document.addEventListener('click', (e) => {
         if (!DOM.profileDropdown.contains(e.target)) {
             DOM.profileDropdown.classList.remove('active');
         }
     });
-    
+
     // Manejar opciones del menú
     const profileLinks = DOM.profileMenu.querySelectorAll('[data-section]');
     profileLinks.forEach(link => {
@@ -190,55 +192,27 @@ function setupProfileDropdown() {
 }
 
 function handleProfileSection(section) {
-    console.log('Navegar a sección:', section);
-    
-    // Aquí puedes mostrar las secciones correspondientes
-    // Por ahora solo logging
-    
-    switch(section) {
-        case 'postulaciones':
-            showApplicationsSection();
-            break;
-        case 'favoritos':
-            showFavoritesSection();
-            break;
-        case 'alertas':
-            showNotificationsSection();
-            break;
-        case 'cv':
-            showCVSection();
-            break;
-        case 'configuracion':
-            showSettingsSection();
-            break;
-    }
+     import('./profile.js').then(module => {
+        switch(section) {
+            case 'postulaciones':
+                module.showApplicationsSection();
+                break;
+            case 'favoritos':
+                module.showFavoritesSection();
+                break;
+            case 'alertas':
+                module.showNotificationsSection();
+                break;
+            case 'cv':
+                module.showCVSection();
+                break;
+            case 'configuracion':
+                module.showSettingsSection();
+                break;
+        }
+    });
 }
 
-// Funciones de sección (placeholder)
-function showApplicationsSection() {
-    console.log('Mostrando postulaciones');
-    // Implementar lógica
-}
-
-function showFavoritesSection() {
-    console.log('Mostrando favoritos');
-    // Implementar lógica
-}
-
-function showNotificationsSection() {
-    console.log('Mostrando notificaciones');
-    // Implementar lógica
-}
-
-function showCVSection() {
-    console.log('Mostrando CV');
-    // Implementar lógica
-}
-
-function showSettingsSection() {
-    console.log('Mostrando configuración');
-    // Implementar lógica
-}
 
 // ==========================================
 // LOGOUT
@@ -260,12 +234,12 @@ document.addEventListener('DOMContentLoaded', () => {
     console.log('📊 Total de ofertas:', jobsData.length);
     console.log('⭐ Favoritos:', appState.favorites.length);
     console.log('📄 Postulaciones:', appState.applications.length);
-    
+
     // Configurar dropdown de perfil
     setupProfileDropdown();
-    
+
     // Inicializar ofertas filtradas
     appState.filteredJobs = [...appState.allJobs];
-    
+
     console.log('✅ Inicialización completada');
 });

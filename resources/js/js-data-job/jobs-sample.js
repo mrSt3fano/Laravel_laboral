@@ -1,10 +1,10 @@
 /* ==========================================
    DATOS DE OFERTAS LABORALES - EJEMPLO
-   ========================================== 
-   
+   ==========================================
+
    En producción, estos datos vendrían de:
    GET /api/jobs
-   
+
    Respuesta esperada del backend Laravel:
    {
      "data": [...ofertas],
@@ -14,7 +14,7 @@
    }
    ========================================== */
 
-const jobsData = [
+export const jobsData = [
     {
         id: 1,
         titulo: "Vendedor de Campo",
@@ -601,7 +601,7 @@ jobsData.forEach(job => {
     const publicado = new Date(job.fecha_publicacion);
     const hoy = new Date();
     const diff = Math.floor((hoy - publicado) / (1000 * 60 * 60 * 24));
-    
+
     if (diff === 0) {
         job.tiempo_publicado = "Hace unas horas";
     } else if (diff === 1) {

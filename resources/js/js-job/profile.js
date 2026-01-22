@@ -10,14 +10,17 @@
 // ==========================================
 // MOSTRAR SECCIÓN DE POSTULACIONES
 // ==========================================
-function showApplicationsSection() {
+import { appState, userActions } from './app.js'
+import { renderJobs } from './jobs.js'
+
+export function showApplicationsSection() {
     const section = document.getElementById('postulacionesSection');
     if (!section) return;
-    
+
     const applications = appState.applications;
-    
+
     const content = section.querySelector('.section-content');
-    
+
     if (applications.length === 0) {
         content.innerHTML = `
             <div style="text-align: center; padding: 3rem; color: #6b7280;">
@@ -30,7 +33,7 @@ function showApplicationsSection() {
         const applicationsHTML = applications.map(app => {
             const job = appState.allJobs.find(j => j.id === app.jobId);
             if (!job) return '';
-            
+
             return `
                 <div style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
                     <h4 style="font-weight: 600; margin-bottom: 0.5rem;">${job.titulo}</h4>
@@ -41,12 +44,12 @@ function showApplicationsSection() {
                 </div>
             `;
         }).join('');
-        
+
         content.innerHTML = applicationsHTML;
     }
-    
+
     section.style.display = 'block';
-    
+
     // Event listener para cerrar
     const closeBtn = section.querySelector('.close-section');
     closeBtn.onclick = () => {
@@ -57,16 +60,16 @@ function showApplicationsSection() {
 // ==========================================
 // MOSTRAR SECCIÓN DE FAVORITOS
 // ==========================================
-function showFavoritesSection() {
+export function showFavoritesSection() {
     const section = document.getElementById('favoritosSection');
     if (!section) return;
-    
-    const favoriteJobs = appState.allJobs.filter(job => 
+
+    const favoriteJobs = appState.allJobs.filter(job =>
         appState.favorites.includes(job.id)
     );
-    
+
     const content = section.querySelector('.section-content');
-    
+
     if (favoriteJobs.length === 0) {
         content.innerHTML = `
             <div style="text-align: center; padding: 3rem; color: #6b7280;">
@@ -86,8 +89,8 @@ function showFavoritesSection() {
                             📍 ${job.ubicacion} • 💰 ${job.salario}
                         </p>
                     </div>
-                    <button 
-                        onclick="removeFavorite(${job.id})" 
+                    <button
+                        onclick="removeFavorite(${job.id})"
                         style="background: #fee2e2; border: none; padding: 0.5rem; border-radius: 6px; cursor: pointer; color: #ef4444;"
                         title="Eliminar de favoritos"
                     >
@@ -96,12 +99,12 @@ function showFavoritesSection() {
                 </div>
             </div>
         `).join('');
-        
+
         content.innerHTML = favoritesHTML;
     }
-    
+
     section.style.display = 'block';
-    
+
     // Event listener para cerrar
     const closeBtn = section.querySelector('.close-section');
     closeBtn.onclick = () => {
@@ -112,20 +115,20 @@ function showFavoritesSection() {
 // ==========================================
 // ELIMINAR DE FAVORITOS
 // ==========================================
-function removeFavorite(jobId) {
+export function removeFavorite(jobId) {
     userActions.toggleFavorite(jobId);
     showFavoritesSection(); // Recargar la sección
     renderJobs(); // Actualizar tarjetas principales
-    
+
     console.log('❌ Oferta removida de favoritos:', jobId);
 }
 
 // ==========================================
 // MOSTRAR SECCIÓN DE NOTIFICACIONES
 // ==========================================
-function showNotificationsSection() {
+export function showNotificationsSection() {
     alert('Funcionalidad de notificaciones en desarrollo');
-    
+
     // Placeholder para futuras notificaciones
     const notifications = [
         {
@@ -145,36 +148,36 @@ function showNotificationsSection() {
             leida: true
         }
     ];
-    
+
     console.log('🔔 Notificaciones:', notifications);
 }
 
 // ==========================================
 // MOSTRAR SECCIÓN DE CV
 // ==========================================
-function showCVSection() {
+export function showCVSection() {
     alert('Funcionalidad de gestión de CV en desarrollo');
-    
+
     // Aquí se podría mostrar:
     // - CV actual del usuario
     // - Opción para subir nuevo CV
     // - Opción para editar CV en línea
-    
+
     console.log('📝 Gestión de CV');
 }
 
 // ==========================================
 // MOSTRAR SECCIÓN DE CONFIGURACIÓN
 // ==========================================
-function showSettingsSection() {
+export function showSettingsSection() {
     alert('Funcionalidad de configuración en desarrollo');
-    
+
     // Aquí se podrían configurar:
     // - Preferencias de notificaciones
     // - Alertas de empleo
     // - Privacidad
     // - Cambiar contraseña
-    
+
     console.log('⚙️ Configuración');
 }
 
@@ -183,7 +186,7 @@ function showSettingsSection() {
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
     console.log('👤 Sistema de perfil inicializado');
-    
+
     // Actualizar contadores en el menú de perfil
     updateProfileCounters();
 });
@@ -191,19 +194,19 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================
 // ACTUALIZAR CONTADORES EN MENÚ
 // ==========================================
-function updateProfileCounters() {
+export function updateProfileCounters() {
     // Actualizar contador de postulaciones
     const postulacionesCount = document.querySelector('[data-section="postulaciones"] .count');
     if (postulacionesCount) {
         postulacionesCount.textContent = appState.applications.length;
     }
-    
+
     // Actualizar contador de favoritos
     const favoritosCount = document.querySelector('[data-section="favoritos"] .count');
     if (favoritosCount) {
         favoritosCount.textContent = appState.favorites.length;
     }
-    
+
     // Actualizar contador de notificaciones (simulado)
     const alertasCount = document.querySelector('[data-section="alertas"] .count');
     if (alertasCount) {
@@ -213,3 +216,8 @@ function updateProfileCounters() {
 
 // Exponer función globalmente para uso en HTML inline
 window.removeFavorite = removeFavorite;
+
+document.addEventListener('DOMContentLoaded', () => {
+    console.log('👤 Sistema de perfil inicializado');
+    updateProfileCounters();
+});
