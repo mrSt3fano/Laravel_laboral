@@ -43,6 +43,20 @@ export function renderJobs() {
     attachJobCardEvents();
 }
 
+//
+
+export function updateResultsCount() {
+    const count = appState.filteredJobs.length;
+    const text = count === 1
+        ? '1 oferta encontrada'
+        : `${count.toLocaleString('es-PE')} ofertas encontradas`;
+
+    DOM.resultsCount.textContent = text;
+}
+//
+
+
+
 // ==========================================
 // CREAR HTML DE TARJETA DE OFERTA
 // ==========================================

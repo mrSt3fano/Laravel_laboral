@@ -412,6 +412,26 @@
     <!-- ========================================
          SCRIPTS
          ======================================== -->
+        <script>
+            // DEBUG: Verificar estado del DOM
+            document.addEventListener('DOMContentLoaded', () => {
+                 console.log("----------------views/view-job/jobs.blade.php-------------------")
+                console.log('🔍 DEBUG - Verificando DOM:');
+                console.log('Inputs fecha:', document.querySelectorAll('input[name="fecha"]').length);
+                console.log('Inputs categoria:', document.querySelectorAll('input[name="categoria"]').length);
+                console.log('Inputs modalidad:', document.querySelectorAll('input[name="modalidad"]').length);
 
+                // Probar un listener directo
+                const testInput = document.querySelector('input[name="fecha"]');
+                if (testInput) {
+                    testInput.addEventListener('change', () => {
+                        console.log('✅ Listener directo funciona');
+                    });
+                } else {
+                    console.error('❌ No se encontró ningún input con name="fecha"');
+                }
+                console.log("----------------views/view-job/jobs.blade.php-------------------")
+            });
+        </script>
 </body>
 </html>

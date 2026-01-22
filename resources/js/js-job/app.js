@@ -230,6 +230,7 @@ DOM.logoutBtn?.addEventListener('click', (e) => {
 // INICIALIZACIÓN
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
+    console.log("----------------js/js-job/app.js-------------------")
     console.log('🚀 Aplicación Job Portal iniciada');
     console.log('📊 Total de ofertas:', jobsData.length);
     console.log('⭐ Favoritos:', appState.favorites.length);
@@ -242,4 +243,5 @@ document.addEventListener('DOMContentLoaded', () => {
     appState.filteredJobs = [...appState.allJobs];
 
     console.log('✅ Inicialización completada');
+     console.log("----------------js/js-job/app.js-------------------")
 });

@@ -5,6 +5,30 @@
 import { appState, DOM, utils } from './app.js';
 import { renderJobs, updateResultsCount } from './jobs.js';
 
+
+// DEBUG TEMPORAL - Agregar al inicio del archivo después de los imports
+console.log('📝 filters.js cargado');
+console.log('📊 appState inicial:', appState);
+console.log('🎯 DOM elements:', {
+    mainSearch: !!DOM.mainSearch,
+    locationFilter: !!DOM.locationFilter,
+    sortBy: !!DOM.sortBy
+});
+
+// Verificar que existan los inputs de filtros
+setTimeout(() => {
+    const fechaInputs = document.querySelectorAll('input[name="fecha"]');
+    const categoriaInputs = document.querySelectorAll('input[name="categoria"]');
+    const modalidadInputs = document.querySelectorAll('input[name="modalidad"]');
+
+    console.log('🔍 Inputs encontrados:', {
+        fecha: fechaInputs.length,
+        categoria: categoriaInputs.length,
+        modalidad: modalidadInputs.length
+    });
+}, 1000);
+
+
 // ==========================================
 // APLICAR TODOS LOS FILTROS
 // ==========================================
@@ -114,112 +138,132 @@ function sortJobs(jobs, sortType) {
 }
 
 // ==========================================
-// EVENTOS
+// FUNCIÓN PARA INICIALIZAR EVENT LISTENERS
 // ==========================================
-const debouncedSearch = utils.debounce(() => {
-    appState.activeFilters.search = DOM.mainSearch.value.trim();
-    applyFilters();
-}, 300);
+function initializeFilterEventListeners() {
+    // Búsqueda con debounce
+    const debouncedSearch = utils.debounce(() => {
+        appState.activeFilters.search = DOM.mainSearch.value.trim();
+        applyFilters();
+    }, 300);
 
-DOM.mainSearch.addEventListener('input', debouncedSearch);
+    DOM.mainSearch.addEventListener('input', debouncedSearch);
 
-DOM.searchBtn.addEventListener('click', () => {
-    appState.activeFilters.search = DOM.mainSearch.value.trim();
-    appState.activeFilters.location = DOM.locationFilter.value;
-    applyFilters();
-});
-
-DOM.locationFilter.addEventListener('change', () => {
-    appState.activeFilters.location = DOM.locationFilter.value;
-    applyFilters();
-});
-
-DOM.sortBy.addEventListener('change', (e) => {
-    appState.sortBy = e.target.value;
-    applyFilters();
-});
-
-document.querySelectorAll('input[name="fecha"]').forEach(radio => {
-    radio.addEventListener('change', (e) => {
-        if (e.target.checked) {
-            appState.activeFilters.fecha = e.target.value;
-            applyFilters();
-        }
-    });
-});
-
-document.querySelectorAll('input[name="categoria"]').forEach(checkbox => {
-    checkbox.addEventListener('change', (e) => {
-        const categoria = e.target.value;
-
-        if (e.target.checked) {
-            if (!appState.activeFilters.categorias.includes(categoria)) {
-                appState.activeFilters.categorias.push(categoria);
-            }
-        } else {
-            appState.activeFilters.categorias = appState.activeFilters.categorias.filter(
-                c => c !== categoria
-            );
-        }
-
+    // Botón de búsqueda
+    DOM.searchBtn.addEventListener('click', () => {
+        appState.activeFilters.search = DOM.mainSearch.value.trim();
+        appState.activeFilters.location = DOM.locationFilter.value;
         applyFilters();
     });
-});
 
-document.querySelectorAll('input[name="modalidad"]').forEach(checkbox => {
-    checkbox.addEventListener('change', (e) => {
-        const modalidad = e.target.value;
-
-        if (e.target.checked) {
-            if (!appState.activeFilters.modalidades.includes(modalidad)) {
-                appState.activeFilters.modalidades.push(modalidad);
-            }
-        } else {
-            appState.activeFilters.modalidades = appState.activeFilters.modalidades.filter(
-                m => m !== modalidad
-            );
-        }
-
+    // Filtro de ubicación
+    DOM.locationFilter.addEventListener('change', () => {
+        appState.activeFilters.location = DOM.locationFilter.value;
         applyFilters();
     });
-});
 
-DOM.clearFilters.addEventListener('click', () => {
-    DOM.mainSearch.value = '';
-    DOM.locationFilter.value = '';
+    // Ordenamiento
+    DOM.sortBy.addEventListener('change', (e) => {
+        appState.sortBy = e.target.value;
+        applyFilters();
+    });
 
+    // Filtros de FECHA (radio buttons)
     document.querySelectorAll('input[name="fecha"]').forEach(radio => {
-        radio.checked = false;
+        radio.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                appState.activeFilters.fecha = e.target.value;
+                applyFilters();
+                console.log('✅ Filtro de fecha aplicado:', e.target.value);
+            }
+        });
     });
 
+    // Filtros de CATEGORÍA (checkboxes)
     document.querySelectorAll('input[name="categoria"]').forEach(checkbox => {
-        checkbox.checked = false;
+        checkbox.addEventListener('change', (e) => {
+            const categoria = e.target.value;
+
+            if (e.target.checked) {
+                if (!appState.activeFilters.categorias.includes(categoria)) {
+                    appState.activeFilters.categorias.push(categoria);
+                }
+            } else {
+                appState.activeFilters.categorias = appState.activeFilters.categorias.filter(
+                    c => c !== categoria
+                );
+            }
+
+            applyFilters();
+            console.log('✅ Filtro de categoría aplicado:', appState.activeFilters.categorias);
+        });
     });
 
+    // Filtros de MODALIDAD (checkboxes)
     document.querySelectorAll('input[name="modalidad"]').forEach(checkbox => {
-        checkbox.checked = false;
+        checkbox.addEventListener('change', (e) => {
+            const modalidad = e.target.value;
+
+            if (e.target.checked) {
+                if (!appState.activeFilters.modalidades.includes(modalidad)) {
+                    appState.activeFilters.modalidades.push(modalidad);
+                }
+            } else {
+                appState.activeFilters.modalidades = appState.activeFilters.modalidades.filter(
+                    m => m !== modalidad
+                );
+            }
+
+            applyFilters();
+            console.log('✅ Filtro de modalidad aplicado:', appState.activeFilters.modalidades);
+        });
     });
 
-    DOM.sortBy.value = 'relevancia';
+    // Botón limpiar filtros
+    DOM.clearFilters.addEventListener('click', () => {
+        DOM.mainSearch.value = '';
+        DOM.locationFilter.value = '';
 
-    appState.activeFilters = {
-        search: '',
-        location: '',
-        fecha: '',
-        categorias: [],
-        modalidades: []
-    };
-    appState.sortBy = 'relevancia';
+        document.querySelectorAll('input[name="fecha"]').forEach(radio => {
+            radio.checked = false;
+        });
 
-    applyFilters();
+        document.querySelectorAll('input[name="categoria"]').forEach(checkbox => {
+            checkbox.checked = false;
+        });
 
-    console.log('✨ Filtros limpiados');
-});
+        document.querySelectorAll('input[name="modalidad"]').forEach(checkbox => {
+            checkbox.checked = false;
+        });
+
+        DOM.sortBy.value = 'relevancia';
+
+        appState.activeFilters = {
+            search: '',
+            location: '',
+            fecha: '',
+            categorias: [],
+            modalidades: []
+        };
+        appState.sortBy = 'relevancia';
+
+        applyFilters();
+
+        console.log('✨ Filtros limpiados');
+    });
+
+    console.log('🔍 Event listeners de filtros inicializados');
+}
 
 // ==========================================
 // INICIALIZACIÓN
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
     console.log('🔍 Sistema de filtros inicializado');
+
+    // Inicializar event listeners DESPUÉS de que el DOM esté listo
+    initializeFilterEventListeners();
+
+    // Aplicar filtros iniciales
     applyFilters();
 });
