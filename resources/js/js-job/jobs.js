@@ -60,7 +60,7 @@ export function updateResultsCount() {
 // ==========================================
 // CREAR HTML DE TARJETA DE OFERTA
 // ==========================================
-export function createJobCard(job) {
+function createJobCard(job) {
     const isFavorite = userActions.isFavorite(job.id);
     const hasApplied = userActions.hasApplied(job.id);
 
@@ -69,30 +69,21 @@ export function createJobCard(job) {
             ${createJobBadges(job)}
 
             <div class="job-main">
-                <div class="job-company-logo">
-                    <img src="${job.logo_empresa}" alt="${job.empresa}">
-                </div>
                 <div class="job-info">
                     <h3 class="job-title">${job.titulo}</h3>
-                    <p class="job-company">${job.empresa}</p>
+                    <p class="job-company">${job.ubicacion}</p>
                     <div class="job-meta">
-                        <span class="meta-item">📍 ${job.ubicacion}</span>
-                        <span class="meta-item">💰 ${job.salario}</span>
-                        <span class="meta-item">🕒 ${job.tiempo_publicado}</span>
+                        <span class="meta-item">${job.categoria}</span>
+                    </div>
+                    <div class="job-tags">
+                        <span class="job-tag">${job.tipo_contrato}</span>
+                        <span class="job-tag">${job.modalidad}</span>
+                        ${job.nuevo ? '<span class="badge nuevo">Nuevo</span>' : ''}
+                        <span class="meta-item" style="margin-left: auto;">${job.tiempo_publicado}</span>
                     </div>
                 </div>
             </div>
 
-            <div class="job-actions">
-                <button class="btn-save ${isFavorite ? 'saved' : ''}" data-action="save">
-                    ${isFavorite ? '⭐ Guardado' : '⭐ Guardar'}
-                </button>
-                <button class="btn-apply ${hasApplied ? 'disabled' : ''}" data-action="apply" ${hasApplied ? 'disabled' : ''}>
-                    ${hasApplied ? '✓ Postulado' : '📄 Aplicar'}
-                </button>
-            </div>
-
-            <!-- Detalles expandibles (ocultos por defecto) -->
             <div class="job-details" style="display: none;">
                 <div class="job-description">
                     <h4>Descripción del puesto</h4>
@@ -114,6 +105,15 @@ export function createJobCard(job) {
                         </ul>
                     </div>
                 ` : ''}
+
+                <div class="job-actions" style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <button class="btn-save ${isFavorite ? 'saved' : ''}" data-action="save" style="flex: 1;">
+                        ${isFavorite ? '⭐ Guardado' : '⭐ Guardar'}
+                    </button>
+                    <button class="btn-apply ${hasApplied ? 'disabled' : ''}" data-action="apply" ${hasApplied ? 'disabled' : ''} style="flex: 1;">
+                        ${hasApplied ? '✓ Postulado' : '📄 Aplicar'}
+                    </button>
+                </div>
             </div>
         </article>
     `;

@@ -5,8 +5,7 @@
 import { appState, DOM, utils } from './app.js';
 import { renderJobs, updateResultsCount } from './jobs.js';
 
-
-// DEBUG TEMPORAL - Agregar al inicio del archivo después de los imports
+// DEBUG TEMPORAL
 console.log('📝 filters.js cargado');
 console.log('📊 appState inicial:', appState);
 console.log('🎯 DOM elements:', {
@@ -14,20 +13,6 @@ console.log('🎯 DOM elements:', {
     locationFilter: !!DOM.locationFilter,
     sortBy: !!DOM.sortBy
 });
-
-// Verificar que existan los inputs de filtros
-setTimeout(() => {
-    const fechaInputs = document.querySelectorAll('input[name="fecha"]');
-    const categoriaInputs = document.querySelectorAll('input[name="categoria"]');
-    const modalidadInputs = document.querySelectorAll('input[name="modalidad"]');
-
-    console.log('🔍 Inputs encontrados:', {
-        fecha: fechaInputs.length,
-        categoria: categoriaInputs.length,
-        modalidad: modalidadInputs.length
-    });
-}, 1000);
-
 
 // ==========================================
 // APLICAR TODOS LOS FILTROS
@@ -141,32 +126,104 @@ function sortJobs(jobs, sortType) {
 // FUNCIÓN PARA INICIALIZAR EVENT LISTENERS
 // ==========================================
 function initializeFilterEventListeners() {
-    // Búsqueda con debounce
-    const debouncedSearch = utils.debounce(() => {
-        appState.activeFilters.search = DOM.mainSearch.value.trim();
-        applyFilters();
-    }, 300);
 
-    DOM.mainSearch.addEventListener('input', debouncedSearch);
+    // ==========================================
+    // NUEVOS DROPDOWNS (DENTRO DE LA FUNCIÓN)
+    // ==========================================
 
-    // Botón de búsqueda
-    DOM.searchBtn.addEventListener('click', () => {
-        appState.activeFilters.search = DOM.mainSearch.value.trim();
-        appState.activeFilters.location = DOM.locationFilter.value;
-        applyFilters();
-    });
+    // Filtro: Ubicación (dropdown)
+    const filterUbicacion = document.getElementById('filterUbicacion');
+    if (filterUbicacion) {
+        filterUbicacion.addEventListener('change', (e) => {
+            appState.activeFilters.location = e.target.value;
+            applyFilters();
+            console.log('✅ Filtro ubicación:', e.target.value);
+        });
+        console.log('✅ Event listener Ubicación agregado');
+    } else {
+        console.warn('⚠️ No se encontró #filterUbicacion');
+    }
 
-    // Filtro de ubicación
-    DOM.locationFilter.addEventListener('change', () => {
-        appState.activeFilters.location = DOM.locationFilter.value;
-        applyFilters();
-    });
+    // Filtro: Área (dropdown)
+    const filterArea = document.getElementById('filterArea');
+    if (filterArea) {
+        filterArea.addEventListener('change', (e) => {
+            appState.activeFilters.categorias = e.target.value ? [e.target.value] : [];
+            applyFilters();
+            console.log('✅ Filtro área:', e.target.value);
+        });
+        console.log('✅ Event listener Área agregado');
+    } else {
+        console.warn('⚠️ No se encontró #filterArea');
+    }
+
+    // Filtro: Tipo de empleo (dropdown)
+    const filterTipo = document.getElementById('filterTipo');
+    if (filterTipo) {
+        filterTipo.addEventListener('change', (e) => {
+            appState.activeFilters.tipo = e.target.value;
+            applyFilters();
+            console.log('✅ Filtro tipo:', e.target.value);
+        });
+        console.log('✅ Event listener Tipo agregado');
+    } else {
+        console.warn('⚠️ No se encontró #filterTipo');
+    }
+
+    // Filtro: Modalidad (dropdown)
+    const filterModalidad = document.getElementById('filterModalidad');
+    if (filterModalidad) {
+        filterModalidad.addEventListener('change', (e) => {
+            appState.activeFilters.modalidades = e.target.value ? [e.target.value] : [];
+            applyFilters();
+            console.log('✅ Filtro modalidad:', e.target.value);
+        });
+        console.log('✅ Event listener Modalidad agregado');
+    } else {
+        console.warn('⚠️ No se encontró #filterModalidad');
+    }
+
+    // ==========================================
+    // BÚSQUEDA Y ORDENAMIENTO (EXISTENTES)
+    // ==========================================
+
+    // Búsqueda con debounce (si existe)
+    if (DOM.mainSearch) {
+        const debouncedSearch = utils.debounce(() => {
+            appState.activeFilters.search = DOM.mainSearch.value.trim();
+            applyFilters();
+        }, 300);
+        DOM.mainSearch.addEventListener('input', debouncedSearch);
+    }
+
+    // Botón de búsqueda (si existe)
+    if (DOM.searchBtn) {
+        DOM.searchBtn.addEventListener('click', () => {
+            appState.activeFilters.search = DOM.mainSearch.value.trim();
+            appState.activeFilters.location = DOM.locationFilter.value;
+            applyFilters();
+        });
+    }
+
+    // Filtro de ubicación (si existe)
+    if (DOM.locationFilter) {
+        DOM.locationFilter.addEventListener('change', () => {
+            appState.activeFilters.location = DOM.locationFilter.value;
+            applyFilters();
+        });
+    }
 
     // Ordenamiento
-    DOM.sortBy.addEventListener('change', (e) => {
-        appState.sortBy = e.target.value;
-        applyFilters();
-    });
+    if (DOM.sortBy) {
+        DOM.sortBy.addEventListener('change', (e) => {
+            appState.sortBy = e.target.value;
+            applyFilters();
+        });
+    }
+
+    // ==========================================
+    // FILTROS ANTIGUOS (RADIOS Y CHECKBOXES)
+    // ==========================================
 
     // Filtros de FECHA (radio buttons)
     document.querySelectorAll('input[name="fecha"]').forEach(radio => {
@@ -219,38 +276,74 @@ function initializeFilterEventListeners() {
         });
     });
 
-    // Botón limpiar filtros
-    DOM.clearFilters.addEventListener('click', () => {
-        DOM.mainSearch.value = '';
-        DOM.locationFilter.value = '';
+    // ==========================================
+    // BOTÓN BORRAR TODO - INCLUYE NUEVOS DROPDOWNS
+    // ==========================================
+    if (DOM.clearFilters) {
+        DOM.clearFilters.addEventListener('click', () => {
+            console.log('🧹 Limpiando todos los filtros...');
 
-        document.querySelectorAll('input[name="fecha"]').forEach(radio => {
-            radio.checked = false;
+            // Resetear campos de búsqueda antiguos (si existen)
+            if (DOM.mainSearch) DOM.mainSearch.value = '';
+            if (DOM.locationFilter) DOM.locationFilter.value = '';
+
+            // Resetear radios de fecha
+            document.querySelectorAll('input[name="fecha"]').forEach(radio => {
+                radio.checked = false;
+            });
+
+            // Resetear checkboxes de categoría
+            document.querySelectorAll('input[name="categoria"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+
+            // Resetear checkboxes de modalidad
+            document.querySelectorAll('input[name="modalidad"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+
+            // ✅ RESETEAR NUEVOS DROPDOWNS
+            if (filterUbicacion) {
+                filterUbicacion.value = '';
+                console.log('✅ Dropdown Ubicación reseteado');
+            }
+            if (filterArea) {
+                filterArea.value = '';
+                console.log('✅ Dropdown Área reseteado');
+            }
+            if (filterTipo) {
+                filterTipo.value = '';
+                console.log('✅ Dropdown Tipo reseteado');
+            }
+            if (filterModalidad) {
+                filterModalidad.value = '';
+                console.log('✅ Dropdown Modalidad reseteado');
+            }
+
+            // Resetear ordenamiento
+            if (DOM.sortBy) DOM.sortBy.value = 'relevancia';
+
+            // Resetear estado de filtros
+            appState.activeFilters = {
+                search: '',
+                location: '',
+                fecha: '',
+                categorias: [],
+                modalidades: [],
+                tipo: ''
+            };
+            appState.sortBy = 'relevancia';
+
+            // Aplicar filtros (mostrará todas las ofertas)
+            applyFilters();
+
+            console.log('✨ Filtros limpiados completamente');
         });
 
-        document.querySelectorAll('input[name="categoria"]').forEach(checkbox => {
-            checkbox.checked = false;
-        });
-
-        document.querySelectorAll('input[name="modalidad"]').forEach(checkbox => {
-            checkbox.checked = false;
-        });
-
-        DOM.sortBy.value = 'relevancia';
-
-        appState.activeFilters = {
-            search: '',
-            location: '',
-            fecha: '',
-            categorias: [],
-            modalidades: []
-        };
-        appState.sortBy = 'relevancia';
-
-        applyFilters();
-
-        console.log('✨ Filtros limpiados');
-    });
+        console.log('✅ Event listener Borrar Todo agregado');
+    } else {
+        console.error('❌ No se encontró el botón #clearFilters');
+    }
 
     console.log('🔍 Event listeners de filtros inicializados');
 }
@@ -260,6 +353,26 @@ function initializeFilterEventListeners() {
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
     console.log('🔍 Sistema de filtros inicializado');
+
+    // Verificar que existan los inputs de filtros
+    setTimeout(() => {
+        const fechaInputs = document.querySelectorAll('input[name="fecha"]');
+        const categoriaInputs = document.querySelectorAll('input[name="categoria"]');
+        const modalidadInputs = document.querySelectorAll('input[name="modalidad"]');
+
+        console.log('🔍 Inputs antiguos encontrados:', {
+            fecha: fechaInputs.length,
+            categoria: categoriaInputs.length,
+            modalidad: modalidadInputs.length
+        });
+
+        console.log('🔍 Dropdowns encontrados:', {
+            ubicacion: !!document.getElementById('filterUbicacion'),
+            area: !!document.getElementById('filterArea'),
+            tipo: !!document.getElementById('filterTipo'),
+            modalidad: !!document.getElementById('filterModalidad')
+        });
+    }, 500);
 
     // Inicializar event listeners DESPUÉS de que el DOM esté listo
     initializeFilterEventListeners();

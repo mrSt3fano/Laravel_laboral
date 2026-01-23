@@ -15,7 +15,7 @@
     --success: #10b981;
     --warning: #f59e0b;
     --danger: #ef4444;
-    
+
     /* Grises */
     --gray-50: #f9fafb;
     --gray-100: #f3f4f6;
@@ -27,13 +27,13 @@
     --gray-700: #374151;
     --gray-800: #1f2937;
     --gray-900: #111827;
-    
+
     /* Sombras */
     --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
     --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
     --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-    
+
     /* Espaciado */
     --spacing-xs: 0.25rem;
     --spacing-sm: 0.5rem;
@@ -66,33 +66,31 @@ html {
    HEADER / NAVBAR
    ========================================== */
 .main-header {
-    background: white;
-    border-bottom: 1px solid var(--gray-200);
+    background: #1e3a8a; /* Azul sólido */
+    border-bottom: none;
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: var(--shadow-sm);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 .header-content {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 1.5rem;
     padding: 1rem 0;
 }
 
 .logo h1 {
     font-size: 1.5rem;
-    color: var(--primary);
+    color: white; /* Logo en blanco */
     font-weight: 700;
 }
 
 /* Barra de búsqueda principal */
 .search-bar-main {
-    flex: 1;
-    display: flex;
-    gap: 0.5rem;
-    max-width: 600px;
+    display: none;
 }
 
 .search-input {
@@ -151,17 +149,14 @@ html {
     padding: 0.5rem;
     border-radius: 8px;
     transition: background 0.2s;
-}
-
-.notifications-btn:hover {
-    background: var(--gray-100);
+    color: white;
 }
 
 .notifications-btn .badge {
     position: absolute;
     top: 4px;
     right: 4px;
-    background: var(--danger);
+    background: #ef4444;
     color: white;
     font-size: 0.625rem;
     padding: 0.125rem 0.375rem;
@@ -175,31 +170,28 @@ html {
 .main-content {
     padding: 2rem 0;
     min-height: calc(100vh - 80px);
+    background: #f3f4f6;
 }
 
 .content-grid {
     display: grid;
-    grid-template-columns: 280px 1fr;
+    grid-template-columns: 1fr 400px; /* 70% ofertas + 30% sidebar */
     gap: 2rem;
+    align-items: start;
 }
 
 /* ==========================================
-   SECCIÓN DE OFERTAS
+   SECCIÓN DE OFERTAS - IZQUIERDA
    ========================================== */
 .jobs-section {
-    background: white;
-    border-radius: 12px;
-    padding: 1.5rem;
-    box-shadow: var(--shadow-sm);
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
 }
 
 .jobs-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1.5rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--gray-200);
+    display: none; /* Ocultar header "X ofertas encontradas" */
 }
 
 .results-info h2 {
@@ -234,23 +226,25 @@ html {
 }
 
 .job-card {
-    border: 1px solid var(--gray-200);
+    border: 1px solid #e5e7eb;
     border-radius: 8px;
-    padding: 1.25rem;
+    padding: 1.5rem;
     transition: all 0.2s;
     cursor: pointer;
+    background: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .job-card:hover {
-    border-color: var(--primary);
-    box-shadow: var(--shadow-md);
+    border-color: #1e3a8a;
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
     transform: translateY(-2px);
 }
 
 .job-badges {
     display: flex;
     gap: 0.5rem;
-    margin-bottom: 0.75rem;
+    margin-bottom: 1rem;
 }
 
 .badge {
@@ -277,20 +271,14 @@ html {
 
 .job-main {
     display: flex;
-    gap: 1rem;
+    flex-direction: column;
+    gap: 0.75rem;
     margin-bottom: 1rem;
 }
 
+/* Ocultar logo en tarjeta */
 .job-company-logo {
-    width: 60px;
-    height: 60px;
-    flex-shrink: 0;
-    background: var(--gray-100);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
+    display: none;
 }
 
 .job-company-logo img {
@@ -306,22 +294,22 @@ html {
 .job-title {
     font-size: 1.125rem;
     font-weight: 600;
-    color: var(--gray-900);
-    margin-bottom: 0.25rem;
+    color: #1e3a8a;
+    margin-bottom: 0.5rem;
 }
 
 .job-company {
-    color: var(--gray-600);
+    color: #6b7280;
     font-size: 0.875rem;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
 }
 
 .job-meta {
     display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
+    flex-direction: column;
+    gap: 0.5rem;
     font-size: 0.875rem;
-    color: var(--gray-500);
+    color: #6b7280;
 }
 
 .meta-item {
@@ -330,11 +318,53 @@ html {
     gap: 0.25rem;
 }
 
-.job-actions {
+/* Tags de tipo y modalidad */
+.job-tags {
     display: flex;
-    gap: 0.75rem;
-    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
 }
+
+.job-tag {
+    padding: 0.25rem 0.75rem;
+    background: #f3f4f6;
+    color: #4b5563;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.job-actions {
+    display: none; /* Ocultar botones en vista lista */
+}
+
+.job-details {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.job-details h4 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.job-details p,
+.job-details ul {
+    font-size: 0.875rem;
+    color: #6b7280;
+    line-height: 1.6;
+}
+
+.job-details ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+}
+
+
+
 
 .btn-save,
 .btn-apply {
@@ -370,36 +400,15 @@ html {
     background: var(--primary-dark);
 }
 
-/* Detalles expandibles */
-.job-details {
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--gray-200);
-}
+
 
 .job-description,
 .job-requirements {
     margin-bottom: 1rem;
 }
 
-.job-details h4 {
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--gray-700);
-    margin-bottom: 0.5rem;
-}
 
-.job-details p,
-.job-details ul {
-    font-size: 0.875rem;
-    color: var(--gray-600);
-    line-height: 1.6;
-}
 
-.job-details ul {
-    list-style: disc;
-    padding-left: 1.5rem;
-}
 
 /* ==========================================
    BOTÓN CARGAR MÁS
@@ -751,15 +760,7 @@ html {
    ========================================== */
 @media (max-width: 1024px) {
     .content-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .filters-sidebar {
-        order: 2;
-    }
-    
-    .jobs-section {
-        order: 1;
+        gap: 1.5rem;
     }
 }
 
@@ -767,34 +768,38 @@ html {
     .header-content {
         flex-wrap: wrap;
     }
-    
+
     .search-bar-main {
         order: 3;
         width: 100%;
         max-width: none;
     }
-    
+
     .logo {
         order: 1;
     }
-    
+
     .header-nav {
         order: 2;
         margin-left: auto;
     }
-    
+
     .jobs-header {
         flex-direction: column;
         align-items: flex-start;
         gap: 1rem;
     }
-    
+
     .job-main {
         flex-direction: column;
     }
-    
+
     .job-company-logo {
         width: 100%;
         height: 100px;
+    }
+
+    .filters-container {
+        gap: 1rem;
     }
 }

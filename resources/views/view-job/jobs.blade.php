@@ -6,10 +6,11 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Portal de Empleo - Encuentra tu trabajo ideal</title>
 
+    <!-- Vite Assets -->
     @vite([
         'resources/css/css_job/main.css',
         'resources/css/css_job/filters.css',
-        'resources/css/css_job/profile.css' ,
+        'resources/css/css_job/profile.css',
 
         'resources/js/js-data-job/jobs-sample.js',
 
@@ -18,40 +19,21 @@
         'resources/js/js-job/jobs.js',
         'resources/js/js-job/profile.js',
         'resources/js/js-job/cv-upload.js'
-
-        ])
+    ])
 </head>
 <body>
 
     <!-- ========================================
-         HEADER / NAVBAR
+         HEADER / NAVBAR - ESTILO MANDOMEDIO
          ======================================== -->
     <header class="main-header">
-        <div class="container">
+        <nav class="navbar fixed-top navbar-expand-lg navbar-dark scrolling-navbar"
+                style="background-color:#071e40;">
+            <div class="container">
             <div class="header-content">
                 <!-- Logo -->
-                <div class="logo">
-                    <h1>JobPortal</h1>
-                </div>
-
-                <!-- Barra de búsqueda principal -->
-                <div class="search-bar-main">
-                    <input
-                        type="text"
-                        id="mainSearch"
-                        placeholder="Cargo, empresa, palabra clave..."
-                        class="search-input"
-                    >
-                    <select id="locationFilter" class="location-select">
-                        <option value="">Todas las ubicaciones</option>
-                        <option value="Lima">Lima</option>
-                        <option value="Arequipa">Arequipa</option>
-                        <option value="Cusco">Cusco</option>
-                        <option value="Piura">Piura</option>
-                        <option value="Trujillo">Trujillo</option>
-                    </select>
-                    <button class="search-btn" id="searchBtn">Buscar</button>
-                </div>
+                <a class="navbar-brand" href="/"><img src="img/executivesearch.png" width="185" height="50"
+                            class="d-inline-block align-top" alt=""></a>
 
                 <!-- Navegación derecha -->
                 <nav class="header-nav">
@@ -63,17 +45,17 @@
                     <!-- Mini Perfil Dropdown -->
                     <div class="profile-dropdown" id="profileDropdown">
                         <button class="profile-btn" id="profileBtn">
-                            <img src="https://ui-avatars.com/api/?name=Juan+Perez&background=667eea&color=fff" alt="Perfil" class="profile-img">
-                            <span class="profile-name">Stefano Carlitos</span>
+                            <img src="https://pbs.twimg.com/profile_images/1458226278096531457/L1BCstph_400x400.jpg" alt="Perfil" class="profile-img">
+                            <span class="profile-name">Cosme Fulanito</span>
                             <span class="icon-arrow">▼</span>
                         </button>
 
                         <!-- Dropdown Menu -->
                         <div class="profile-menu" id="profileMenu">
                             <div class="profile-header">
-                                <img src="https://ui-avatars.com/api/?name=Juan+Perez&background=667eea&color=fff" alt="Perfil">
+                                <img src="https://pbs.twimg.com/profile_images/1458226278096531457/L1BCstph_400x400.jpg" alt="Perfil">
                                 <div class="profile-info">
-                                    <strong>Stefano Carlitos</strong>
+                                    <strong>Cosme Fulanito</strong>
                                     <span>usuario@email.com</span>
                                 </div>
                             </div>
@@ -82,14 +64,14 @@
                                     <a href="#" data-section="postulaciones">
                                         <span class="icon">📄</span>
                                         Mis Postulaciones
-                                        <span class="count">5</span>
+                                        <span class="count">0</span>
                                     </a>
                                 </li>
                                 <li>
                                     <a href="#" data-section="favoritos">
                                         <span class="icon">⭐</span>
                                         Mis Favoritos
-                                        <span class="count">12</span>
+                                        <span class="count">0</span>
                                     </a>
                                 </li>
                                 <li>
@@ -124,194 +106,167 @@
                 </nav>
             </div>
         </div>
+        </nav>
+
+
     </header>
 
     <!-- ========================================
-         CONTENIDO PRINCIPAL
+         CONTENIDO PRINCIPAL - LAYOUT 2 COLUMNAS
          ======================================== -->
     <main class="main-content">
         <div class="container">
             <div class="content-grid">
 
                 <!-- ========================================
-                     SIDEBAR IZQUIERDO - FILTROS
+                     COLUMNA IZQUIERDA: Filtros + Ofertas
                      ======================================== -->
-                <aside class="filters-sidebar">
-                    <div class="filters-container">
-                        <h3 class="filters-title">Filtros</h3>
+                <div>
 
-                        <!-- Filtro: Fecha de Publicación -->
-                        <div class="filter-group">
-                            <h4 class="filter-heading">📅 Fecha de publicación</h4>
-                            <div class="filter-options">
-                                <label class="filter-option">
-                                    <input type="radio" name="fecha" value="urgente">
-                                    <span>Urgente</span>
-                                </label>
-                                <label class="filter-option">
-                                    <input type="radio" name="fecha" value="ayer">
-                                    <span>Desde ayer</span>
-                                </label>
-                                <label class="filter-option">
-                                    <input type="radio" name="fecha" value="3dias">
-                                    <span>Últimos 3 días</span>
-                                </label>
-                                <label class="filter-option">
-                                    <input type="radio" name="fecha" value="semana">
-                                    <span>Última semana</span>
-                                </label>
-                                <label class="filter-option">
-                                    <input type="radio" name="fecha" value="15dias">
-                                    <span>Últimos 15 días</span>
-                                </label>
-                                <label class="filter-option">
-                                    <input type="radio" name="fecha" value="mes">
-                                    <span>Último mes</span>
-                                </label>
+                    <!-- FILTROS HORIZONTALES CON DROPDOWNS -->
+                    <aside class="filters-sidebar">
+    <h3 class="filters-title">Filtrar por:</h3>
+
+    <div style="display: flex; gap: 1rem; align-items: end; flex-wrap: wrap;">
+
+        <div class="filters-container" style="flex: 1;">
+
+            <!-- Filtro: Ubicación -->
+            <div class="filter-group">
+                <label class="filter-heading" for="filterUbicacion">Ubicación</label>
+                <select id="filterUbicacion" class="filter-select">
+                    <option value="">Todas</option>
+                    <option value="Lima">Lima</option>
+                    <option value="Arequipa">Arequipa</option>
+                    <option value="Cusco">Cusco</option>
+                    <option value="Piura">Piura</option>
+                    <option value="Trujillo">Trujillo</option>
+                </select>
+            </div>
+
+            <!-- Filtro: Área -->
+            <div class="filter-group">
+                <label class="filter-heading" for="filterArea">Área</label>
+                <select id="filterArea" class="filter-select">
+                    <option value="">Todas</option>
+                    <option value="ventas">Ventas</option>
+                    <option value="callcenter">CallCenter/Telemercadeo</option>
+                    <option value="atencion">Atención a clientes</option>
+                    <option value="almacen">Almacén/Logística</option>
+                    <option value="produccion">Producción/Operarios</option>
+                    <option value="administracion">Administración/Oficina</option>
+                </select>
+            </div>
+
+            <!-- Filtro: Tipo de empleo -->
+            <div class="filter-group">
+                <label class="filter-heading" for="filterTipo">Todos</label>
+                <select id="filterTipo" class="filter-select">
+                    <option value="">Todos</option>
+                    <option value="Tiempo completo">Tiempo completo</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Freelance">Freelance</option>
+                    <option value="Practica">Práctica</option>
+                </select>
+            </div>
+
+            <!-- Filtro: Modalidad -->
+            <div class="filter-group">
+                <label class="filter-heading" for="filterModalidad">Todas</label>
+                <select id="filterModalidad" class="filter-select">
+                    <option value="">Todas</option>
+                    <option value="Presencial">Presencial</option>
+                    <option value="Remoto">Remoto</option>
+                    <option value="Híbrido">Híbrido</option>
+                </select>
+            </div>
+
+        </div>
+
+        <!-- Botón Borrar todo - EN LA MISMA FILA -->
+        <div class="filter-actions">
+            <button class="btn-clear-filters" id="clearFilters">Borrar todo</button>
+        </div>
+
+    </div>
+</aside>
+
+                    <!-- OFERTAS LABORALES -->
+                    <section class="jobs-section">
+
+                        <!-- Header de resultados (oculto en CSS) -->
+                        <div class="jobs-header">
+                            <div class="results-info">
+                                <h2 id="resultsCount">0 ofertas encontradas</h2>
+                            </div>
+                            <div class="sort-options">
+                                <label for="sortBy">Ordenar por:</label>
+                                <select id="sortBy">
+                                    <option value="relevancia">Relevancia</option>
+                                    <option value="fecha">Más recientes</option>
+                                    <option value="salario">Salario</option>
+                                </select>
                             </div>
                         </div>
 
-                        <!-- Filtro: Categoría -->
-                        <div class="filter-group">
-                            <h4 class="filter-heading">🏢 Categoría</h4>
-                            <div class="filter-options">
-                                <label class="filter-option">
-                                    <input type="checkbox" name="categoria" value="ventas">
-                                    <span>Ventas</span>
-                                </label>
-                                <label class="filter-option">
-                                    <input type="checkbox" name="categoria" value="callcenter">
-                                    <span>CallCenter/Telemercadeo</span>
-                                </label>
-                                <label class="filter-option">
-                                    <input type="checkbox" name="categoria" value="atencion">
-                                    <span>Atención a clientes</span>
-                                </label>
-                                <label class="filter-option">
-                                    <input type="checkbox" name="categoria" value="almacen">
-                                    <span>Almacén/Logística</span>
-                                </label>
-                                <label class="filter-option">
-                                    <input type="checkbox" name="categoria" value="produccion">
-                                    <span>Producción/Operarios</span>
-                                </label>
-                                <label class="filter-option">
-                                    <input type="checkbox" name="categoria" value="administracion">
-                                    <span>Administración/Oficina</span>
-                                </label>
+                        <!-- Lista de ofertas laborales -->
+                        <div class="jobs-list" id="jobsList">
+                            <!-- Las ofertas se generarán dinámicamente con JavaScript -->
+                        </div>
+
+                        <!-- Mensaje cuando no hay resultados -->
+                        <div class="no-results" id="noResults" style="display: none;">
+                            <div class="no-results-content">
+                                <span class="icon">🔍</span>
+                                <h3>No se encontraron ofertas</h3>
+                                <p>Intenta ajustar tus filtros de búsqueda</p>
                             </div>
                         </div>
 
-                        <!-- Filtro: Modalidad -->
-                        <div class="filter-group">
-                            <h4 class="filter-heading">💼 Modalidad</h4>
-                            <div class="filter-options">
-                                <label class="filter-option">
-                                    <input type="checkbox" name="modalidad" value="presencial">
-                                    <span>Presencial</span>
-                                </label>
-                                <label class="filter-option">
-                                    <input type="checkbox" name="modalidad" value="remoto">
-                                    <span>Remoto</span>
-                                </label>
-                                <label class="filter-option">
-                                    <input type="checkbox" name="modalidad" value="hibrido">
-                                    <span>Híbrido</span>
-                                </label>
-                            </div>
+                        <!-- Botón cargar más -->
+                        <div class="load-more-container">
+                            <button class="btn-load-more" id="loadMoreJobs">
+                                Cargar más ofertas
+                                <span class="icon">▼</span>
+                            </button>
                         </div>
+                    </section>
 
-                        <!-- Botones de acción -->
-                        <div class="filter-actions">
-                            <button class="btn-clear-filters" id="clearFilters">Limpiar filtros</button>
-                        </div>
-                    </div>
-                </aside>
+                </div>
 
                 <!-- ========================================
-                     ÁREA PRINCIPAL - OFERTAS LABORALES
+                     COLUMNA DERECHA: Información Estática
                      ======================================== -->
-                <section class="jobs-section">
+                <aside class="info-sidebar">
+                    <!-- Logo de la Empresa -->
+                    <img src="img/IBGroup.png"
+                         alt="Logo Empresa"
+                         class="company-logo">
 
-                    <!-- Header de resultados -->
-                    <div class="jobs-header">
-                        <div class="results-info">
-                            <h2 id="resultsCount">50,006 ofertas encontradas</h2>
-                        </div>
-                        <div class="sort-options">
-                            <label for="sortBy">Ordenar por:</label>
-                            <select id="sortBy">
-                                <option value="relevancia">Relevancia</option>
-                                <option value="fecha">Más recientes</option>
-                                <option value="salario">Salario</option>
-                            </select>
-                        </div>
+                    <!-- Nombre de la Empresa -->
+                    <h2 class="company-name">Explora Nuestras Ofertas Laborales</h2>
+                    <p class="company-subtitle">
+                    Como parte de nuestro compromiso con la excelencia,
+                    hemos habilitado esta sección de ofertas laborales para profesionales de alto impacto en búsqueda de
+                    un nuevo desafío en sectores de infraestructura o tecnología.</p>
+
+                    <!-- Acciones principales -->
+                    <div class="info-sidebar-actions">
+                        <a href="#" class="btn-primary-sidebar">Subir CV a base general</a>
+                        <button class="btn-secondary-sidebar" onclick="alert('Función de compartir')">Compartir</button>
                     </div>
 
-                    <!-- Lista de ofertas laborales -->
-                    <div class="jobs-list" id="jobsList">
-                        Las ofertas se generarán dinámicamente con JavaScript
-                        Ejemplo de estructura de una oferta:
-
-                        <article class="job-card" data-job-id="1">
-                            <div class="job-badges">
-                                <span class="badge urgente">URGENTE</span>
-                                <span class="badge nuevo">NUEVO</span>
-                            </div>
-                            <div class="job-main">
-                                <div class="job-company-logo">
-                                    <img src="logo.png" alt="Empresa">
-                                </div>
-                                <div class="job-info">
-                                    <h3 class="job-title">Vendedor de Campo</h3>
-                                    <p class="job-company">RETAIL S.A.C.</p>
-                                    <div class="job-meta">
-                                        <span class="meta-item">📍 Lima, Lima</span>
-                                        <span class="meta-item">💰 S/. 1,500.00</span>
-                                        <span class="meta-item">🕒 Hace 2 horas</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="job-actions">
-                                <button class="btn-save">⭐ Guardar</button>
-                                <button class="btn-apply">📄 Aplicar</button>
-                            </div>
-
-                            Detalles expandibles (oculto por defecto)
-                            <div class="job-details" style="display: none;">
-                                <div class="job-description">
-                                    <h4>Descripción del puesto</h4>
-                                    <p>Importante empresa del sector retail...</p>
-                                </div>
-                                <div class="job-requirements">
-                                    <h4>Requisitos</h4>
-                                    <ul>
-                                        <li>Experiencia mínima 1 año</li>
-                                        <li>Secundaria completa</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </article>
-
+                    <!-- Preguntas frecuentes -->
+                    <div class="info-sidebar-section">
+                        <h4>Preguntas frecuentes</h4>
+                        <ul>
+                            <li><a href="#" onclick="alert('¿Cómo me postulo?')">¿Cómo me postulo?</a></li>
+                            <li><a href="#" onclick="alert('Actualiza tu perfil')">Actualiza tu perfil</a></li>
+                            <li><a href="#" onclick="alert('Recomendaciones')">Recomendaciones</a></li>
+                            <li><a href="#" onclick="alert('Contacto con soporte')">Contacto con soporte</a></li>
+                        </ul>
                     </div>
-
-                    <!-- Botón cargar más -->
-                    <div class="load-more-container">
-                        <button class="btn-load-more" id="loadMoreJobs">
-                            Cargar más ofertas
-                            <span class="icon">▼</span>
-                        </button>
-                    </div>
-
-                    <!-- Mensaje cuando no hay resultados -->
-                    <div class="no-results" id="noResults" style="display: none;">
-                        <div class="no-results-content">
-                            <span class="icon">🔍</span>
-                            <h3>No se encontraron ofertas</h3>
-                            <p>Intenta ajustar tus filtros de búsqueda</p>
-                        </div>
-                    </div>
-                </section>
+                </aside>
 
             </div>
         </div>
@@ -377,13 +332,13 @@
             </div>
             <div class="modal-footer">
                 <button class="btn-cancel" id="cancelApply">Cancelar</button>
-                <button class="btn-submit" id="submitApplication">Enviar Postulación</button>
+                <button class="btn-submit" id="submitApplication" disabled>Enviar Postulación</button>
             </div>
         </div>
     </div>
 
     <!-- ========================================
-         SECCIONES DE PERFIL (Mis Postulaciones, Favoritos, etc.)
+         SECCIONES DE PERFIL (Postulaciones, Favoritos)
          ======================================== -->
     <section class="profile-section" id="postulacionesSection" style="display: none;">
         <div class="container">
@@ -410,28 +365,65 @@
     </section>
 
     <!-- ========================================
-         SCRIPTS
+         FOOTER (OPCIONAL)
          ======================================== -->
-        <script>
-            // DEBUG: Verificar estado del DOM
-            document.addEventListener('DOMContentLoaded', () => {
-                 console.log("----------------views/view-job/jobs.blade.php-------------------")
-                console.log('🔍 DEBUG - Verificando DOM:');
-                console.log('Inputs fecha:', document.querySelectorAll('input[name="fecha"]').length);
-                console.log('Inputs categoria:', document.querySelectorAll('input[name="categoria"]').length);
-                console.log('Inputs modalidad:', document.querySelectorAll('input[name="modalidad"]').length);
+    <footer class="main-footer" style="background: #1f2937; color: white; padding: 3rem 0; margin-top: 4rem;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                <div>
+                    <h3 style="font-size: 1.25rem; font-weight: bold; margin-bottom: 1rem;">JobPortal</h3>
+                    <p style="color: #9ca3af; font-size: 0.875rem;">
+                        Tu directorio de empleos. Encuentra y conecta con las mejores oportunidades laborales.
+                    </p>
+                </div>
+                <div>
+                    <h4 style="font-weight: 600; margin-bottom: 1rem;">Enlaces Rápidos</h4>
+                    <ul style="list-style: none; padding: 0; color: #9ca3af; font-size: 0.875rem;">
+                        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Acerca de</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Contacto</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Términos de Uso</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Privacidad</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-weight: 600; margin-bottom: 1rem;">Contacto</h4>
+                    <ul style="list-style: none; padding: 0; color: #9ca3af; font-size: 0.875rem;">
+                        <li style="margin-bottom: 0.5rem;">Email: info@jobportal.com</li>
+                        <li style="margin-bottom: 0.5rem;">Teléfono: +51 999 888 777</li>
+                        <li style="margin-bottom: 0.5rem;">Dirección: Lima, Perú</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="border-top: 1px solid #374151; margin-top: 2rem; padding-top: 1.5rem; text-align: center; color: #6b7280; font-size: 0.875rem;">
+                <p>&copy; 2025 JobPortal. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
 
-                // Probar un listener directo
-                const testInput = document.querySelector('input[name="fecha"]');
-                if (testInput) {
-                    testInput.addEventListener('change', () => {
-                        console.log('✅ Listener directo funciona');
-                    });
-                } else {
-                    console.error('❌ No se encontró ningún input con name="fecha"');
-                }
-                console.log("----------------views/view-job/jobs.blade.php-------------------")
-            });
-        </script>
+    <!-- ========================================
+         SCRIPT DE DEBUG (TEMPORAL)
+         ======================================== -->
+    <script>
+        // DEBUG: Verificar estado del DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('----------------views/view-job/jobs.blade.php-------------------');
+            console.log('🔍 DEBUG - Verificando DOM:');
+            console.log('Filtro Ubicación:', !!document.getElementById('filterUbicacion'));
+            console.log('Filtro Área:', !!document.getElementById('filterArea'));
+            console.log('Filtro Tipo:', !!document.getElementById('filterTipo'));
+            console.log('Filtro Modalidad:', !!document.getElementById('filterModalidad'));
+
+            // Verificar que los dropdowns existan
+            const filterUbicacion = document.getElementById('filterUbicacion');
+            if (filterUbicacion) {
+                console.log('✅ Dropdown Ubicación encontrado');
+            } else {
+                console.error('❌ No se encontró dropdown de Ubicación');
+            }
+
+            console.log('----------------views/view-job/jobs.blade.php-------------------');
+        });
+    </script>
+
 </body>
 </html>
