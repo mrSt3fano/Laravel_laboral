@@ -21,7 +21,7 @@
             </div>
 
             <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                @livewire('chat-app')
+                @include('view-job.SubirCV')
             </div>
 
 

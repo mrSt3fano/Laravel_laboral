@@ -1,4 +1,4 @@
-@extedns('livewire.chat-app')
+@extends('livewire.chat-app')
 
 @section('respuesta')
 

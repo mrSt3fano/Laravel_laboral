@@ -17,6 +17,7 @@
         'resources/js/js-job/app.js',
         'resources/js/js-job/filters.js',
         'resources/js/js-job/jobs.js',
+        'resources/js/js-job/jobs-info.js',
         'resources/js/js-job/profile.js',
         'resources/js/js-job/cv-upload.js'
     ])
@@ -82,11 +83,9 @@
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="#" data-section="alertas">
-                                                    <span class="icon">🔔</span>
-                                                    Notificaciones
-                                                    <span class="count badge-alert">3</span>
-                                                </a>
+                                                <x-dropdown-link :href="route('notificaciones')">
+                                                    {{ __('Mis alertas') }}
+                                                </x-dropdown-link>
                                             </li>
                                             <li>
                                                 <x-dropdown-link :href="route('chat.app')">
