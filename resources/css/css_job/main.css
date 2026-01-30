@@ -47,6 +47,7 @@ body {
     background: var(--gray-50);
     color: var(--gray-900);
     line-height: 1.6;
+     overflow-y: auto;
 }
 
 html {
@@ -169,9 +170,11 @@ html {
    ========================================== */
 .main-content {
     padding: 2rem 0;
-    min-height: calc(100vh - 80px);
+    height: auto;
+    overflow-y: visible;
     background: #f3f4f6;
 }
+
 
 .content-grid {
     display: grid;
@@ -754,6 +757,32 @@ html {
     border: 1px solid #6ee7b7;
     display: block;
 }
+
+
+.info-sidebar {
+    position: sticky;
+    top: 100px; /* debajo del header */
+    height: calc(100vh - 120px);
+    overflow-y: auto;
+    background: white;
+}
+
+
+
+
+/* Opcional: Personaliza la barra de scroll para que sea elegante */
+.info-sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.info-sidebar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+
+
+
 
 /* ==========================================
    RESPONSIVE

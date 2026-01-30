@@ -39,7 +39,7 @@
 
 
             @if (Route::has('login'))
-            <h2 style="color: white;">¡Hola {{ Auth::user()->name }}!</h2>
+
                 <nav class="flex items-center justify-end gap-4">
                     @auth
 
@@ -294,38 +294,50 @@
                 </div>
 
                 <!-- ========================================
-                     COLUMNA DERECHA: Información Estática
+                     COLUMNA DERECHA: Información Dinámica
                      ======================================== -->
-                <aside class="info-sidebar">
-                    <!-- Logo de la Empresa -->
-                    <img src="img/IBGroup.png"
-                         alt="Logo Empresa"
-                         class="company-logo">
 
-                    <!-- Nombre de la Empresa -->
-                    <h2 class="company-name">Explora Nuestras Ofertas Laborales</h2>
-                    <p class="company-subtitle">
-                    Como parte de nuestro compromiso con la excelencia,
-                    hemos habilitado esta sección de ofertas laborales para profesionales de alto impacto en búsqueda de
-                    un nuevo desafío en sectores de infraestructura o tecnología.</p>
+<div style="display: flex; align-items: flex-start; gap: 20px; min-height: 100vh;">
+    <main style="flex: 1;"> </main>
+    <aside id="infoSidebar" class="info-sidebar"  style="width: 350px;">
 
-                    <!-- Acciones principales -->
-                    <div class="info-sidebar-actions">
-                        <button class="btn-enviar">Subir CV a base general</button>
-                        <button class="btn-secondary-sidebar" onclick="alert('Función de compartir')">Compartir</button>
-                    </div>
+    <!-- Logo de la Empresa -->
+    <img src="img/IBGroup.png"
+         alt="Logo Empresa"
+         class="company-logo">
 
-                    <!-- Preguntas frecuentes -->
-                    <div class="info-sidebar-section">
-                        <h4>Preguntas frecuentes</h4>
-                        <ul>
-                            <li><a href="#" onclick="alert('¿Cómo me postulo?')">¿Cómo me postulo?</a></li>
-                            <li><a href="#" onclick="alert('Actualiza tu perfil')">Actualiza tu perfil</a></li>
-                            <li><a href="#" onclick="alert('Recomendaciones')">Recomendaciones</a></li>
-                            <li><a href="#" onclick="alert('Contacto con soporte')">Contacto con soporte</a></li>
-                        </ul>
-                    </div>
-                </aside>
+
+    <!-- Nombre de la Empresa -->
+    <h2 class="company-name">Explora Nuestras Ofertas Laborales</h2>
+    <p class="company-subtitle">
+        Como parte de nuestro compromiso con la excelencia,
+        hemos habilitado esta sección de ofertas laborales para profesionales de alto impacto en búsqueda de
+        un nuevo desafío en sectores de infraestructura o tecnología.
+    </p>
+
+    <!-- Acciones principales -->
+    <div class="info-sidebar-actions">
+        <button id="btnSubirCVGeneral" class="btn-primary-sidebar" style="border: none; width: 100%; display: block; text-align: center;">
+            Subir CV a base general
+        </button>
+        <button class="btn-secondary-sidebar" onclick="alert('Función de compartir')">Compartir</button>
+    </div>
+
+    <!-- Preguntas frecuentes -->
+    <div class="info-sidebar-section">
+        <h4>Preguntas frecuentes</h4>
+        <ul>
+            <li><a href="#" onclick="alert('¿Cómo me postulo?')">¿Cómo me postulo?</a></li>
+            <li><a href="#" onclick="alert('Actualiza tu perfil')">Actualiza tu perfil</a></li>
+            <li><a href="#" onclick="alert('Recomendaciones')">Recomendaciones</a></li>
+            <li><a href="#" onclick="alert('Contacto con soporte')">Contacto con soporte</a></li>
+        </ul>
+    </div>
+
+    </aside>
+</div>
+
+
 
             </div>
         </div>

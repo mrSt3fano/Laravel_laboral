@@ -13,6 +13,7 @@
 // ==========================================
 import { appState, DOM, APP_CONFIG, userActions } from "./app";
 import { updateProfileCounters } from "./profile";
+import { renderJobSidebar } from "./jobs-info.js";
 
 export function renderJobs() {
     const startIdx = 0;
@@ -177,39 +178,39 @@ export function attachJobCardEvents() {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // ==========================================
 // EXPANDIR/COLAPSAR DETALLES
 // ==========================================
-export function toggleJobDetails(card) {
+function toggleJobDetails(card) {
     const details = card.querySelector('.job-details');
+    const jobId = parseInt(card.dataset.jobId);
+    const job = appState.allJobs.find(j => j.id === jobId);
 
     if (details.style.display === 'none') {
         // Colapsar otros detalles abiertos
         document.querySelectorAll('.job-details').forEach(d => {
-            d.style.display = 'none';
+           d.style.display = 'none';
+        });
+        document.querySelectorAll('.job-card').forEach(c => {
+            c.style.background = 'white';
         });
 
         // Expandir este
-        details.style.display = 'block';
-        card.style.background = '#f9fafb';
+        //details.style.display = 'block';
+        //card.style.background = '#f9fafb';
+
+        // ✅ ACTUALIZAR SIDEBAR CON INFO DE LA OFERTA
+        if (job) {
+            renderJobSidebar(job);
+        }
     } else {
         details.style.display = 'none';
         card.style.background = 'white';
+
+        // ✅ LIMPIAR SIDEBAR (volver a estado inicial)
+        import('./jobs-info.js').then(module => {
+            module.clearJobSidebar();
+        });
     }
 }
 
