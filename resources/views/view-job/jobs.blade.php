@@ -35,11 +35,45 @@
                 <a class="navbar-brand" href="/"><img src="img/executivesearch.png" width="185" height="50"
                             class="d-inline-block align-top" alt=""></a>
 
+
+
+
+            @if (Route::has('login'))
+                <nav class="flex items-center justify-end gap-4">
+                    @auth
+                        <h2 style="color: white;">¡Hola {{ Auth::user()->name }}!</h2>
+                    @else
+                        <a
+                            href="{{ route('login') }}"
+                            class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] text-[#1b1b18] border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal"
+                        >
+                            Iniciar sesión
+                        </a>
+                        <p>&nbsp;&nbsp;O&nbsp;&nbsp;</p>
+                        @if (Route::has('register'))
+                            <a
+                                href="{{ route('register') }}"
+                                class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] border-[#19140035] hover:border-[#1915014a] border text-[#1b1b18] dark:border-[#3E3E3A] dark:hover:border-[#62605b] rounded-sm text-sm leading-normal">
+                                Register
+                            </a>
+                        @endif
+                    @endauth
+                </nav>
+            @endif
+
+
+
+
+
+
+
+
+
+
                 <!-- Navegación derecha -->
                 <nav class="header-nav">
                     <button class="notifications-btn" id="notificationsBtn">
-                        <span class="icon">🔔</span>
-                        <span class="badge">3</span>
+
                     </button>
 
                     <!-- Mini Perfil Dropdown -->
@@ -82,10 +116,10 @@
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="#" data-section="cv">
-                                        <span class="icon">📝</span>
-                                        Mi CV
-                                    </a>
+                                    <x-dropdown-link :href="route('chat.app')">
+                                        {{ __('Mi CV') }}
+                                    </x-dropdown-link>
+
                                 </li>
                                 <li class="divider"></li>
                                 <li>
@@ -95,11 +129,24 @@
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="#" id="logoutBtn" class="logout">
-                                        <span class="icon">🚪</span>
-                                        Cerrar Sesión
-                                    </a>
+                                    <x-dropdown-link :href="route('profile.edit')">
+                                        {{ __('Usuario') }}
+                                    </x-dropdown-link>
+
                                 </li>
+                                <li>
+                                    <form method="POST" action="{{ route('logout') }}">
+                                        @csrf
+
+                                        <x-dropdown-link :href="route('logout')"
+                                                onclick="event.preventDefault();
+                                                            this.closest('form').submit();">
+                                            {{ __('Cerrar Sesión') }}
+                                        </x-dropdown-link>
+                                    </form>
+                                </li>
+
+
                             </ul>
                         </div>
                     </div>
@@ -252,7 +299,7 @@
 
                     <!-- Acciones principales -->
                     <div class="info-sidebar-actions">
-                        <a href="#" class="btn-primary-sidebar">Subir CV a base general</a>
+                        <button class="btn-enviar">Subir CV a base general</button>
                         <button class="btn-secondary-sidebar" onclick="alert('Función de compartir')">Compartir</button>
                     </div>
 
