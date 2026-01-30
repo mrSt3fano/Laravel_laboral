@@ -16,6 +16,11 @@
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.2s;
+
+    text-decoration: none; /* Elimina el subrayado */
+    display: inline-block;
+    text-decoration: none;
+    color: black; /* O el color que prefieras */
 }
 
 

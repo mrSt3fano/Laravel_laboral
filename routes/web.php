@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Livewire\ChatApp;
 use App\Http\Controllers\EnvioController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Http;
 
 /*
 |--------------------------------------------------------------------------
@@ -38,6 +39,26 @@ Route::get('/trabajos',function(){
 
 Route::post('/',[EnvioController::class,'store'])->name('contact');
 Route::get('/LectorIA',ChatApp::class)->name("chat.app");
+
+Route::get('/test-gemini', function () {
+
+    $response = Http::withHeaders([
+        'Content-Type' => 'application/json',
+    ])->post(
+        'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='.env('GEMINI_API_KEY'),
+        [
+            'contents' => [
+                [
+                    'parts' => [
+                        ['text' => 'Responde solo con la palabra OK'],
+                    ],
+                ],
+            ],
+        ]
+    );
+
+    return $response->json();
+});
 
 
 require __DIR__.'/auth.php';

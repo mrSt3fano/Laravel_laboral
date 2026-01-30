@@ -167,7 +167,30 @@ export function attachJobCardEvents() {
             }
         });
     });
+
+
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // ==========================================
 // EXPANDIR/COLAPSAR DETALLES

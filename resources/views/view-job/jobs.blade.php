@@ -39,23 +39,115 @@
 
 
             @if (Route::has('login'))
+            <h2 style="color: white;">¡Hola {{ Auth::user()->name }}!</h2>
                 <nav class="flex items-center justify-end gap-4">
                     @auth
-                        <h2 style="color: white;">¡Hola {{ Auth::user()->name }}!</h2>
-                    @else
-                        <a
+
+
+                    <!-- Navegación derecha -->
+                            <nav class="header-nav">
+                                <button class="notifications-btn" id="notificationsBtn">
+
+                                </button>
+
+                                <!-- Mini Perfil Dropdown -->
+                                <div class="profile-dropdown" id="profileDropdown">
+                                    <button class="profile-btn" id="profileBtn">
+                                        <span class="profile-name">{{ Auth::user()->name }}</span>
+                                        <span class="icon-arrow">▼</span>
+                                    </button>
+
+                                    <!-- Dropdown Menu -->
+                                    <div class="profile-menu" id="profileMenu">
+                                        <div class="profile-header">
+                                            <img src="https://pbs.twimg.com/profile_images/1458226278096531457/L1BCstph_400x400.jpg" alt="Perfil">
+                                            <div class="profile-info">
+                                                <strong>{{ Auth::user()->name }}</strong>
+                                                <span>{{ Auth::user()->email }}</span>
+                                            </div>
+                                        </div>
+                                        <ul class="profile-options">
+                                            <li>
+                                                <a href="#" data-section="postulaciones">
+                                                    <span class="icon">📄</span>
+                                                    Mis Postulaciones
+                                                    <span class="count">0</span>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="#" data-section="favoritos">
+                                                    <span class="icon">⭐</span>
+                                                    Mis Favoritos
+                                                    <span class="count">0</span>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="#" data-section="alertas">
+                                                    <span class="icon">🔔</span>
+                                                    Notificaciones
+                                                    <span class="count badge-alert">3</span>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <x-dropdown-link :href="route('chat.app')">
+                                                    {{ __('Mi CV') }}
+                                                </x-dropdown-link>
+
+                                            </li>
+                                            <li class="divider"></li>
+                                            <li>
+                                                <a href="#" data-section="configuracion">
+                                                    <span class="icon">⚙️</span>
+                                                    Configuración
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <x-dropdown-link :href="route('profile.edit')">
+                                                    {{ __('Usuario') }}
+                                                </x-dropdown-link>
+
+                                            </li>
+                                            <li>
+                                                <form method="POST" action="{{ route('logout') }}">
+                                                    @csrf
+
+                                                    <x-dropdown-link :href="route('logout')"
+                                                            onclick="event.preventDefault();
+                                                                        this.closest('form').submit();">
+                                                        {{ __('Cerrar Sesión') }}
+                                                    </x-dropdown-link>
+                                                </form>
+                                            </li>
+
+
+                                        </ul>
+                                    </div>
+                                </div>
+                            </nav>
+
+
+            @else
+                                    <a href="{{ route('login') }}">
+                                        <span class="profile-btn">Iniciar sesión</span>
+                                    </a>
+
+                        <!-- <a
                             href="{{ route('login') }}"
                             class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] text-[#1b1b18] border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal"
                         >
                             Iniciar sesión
-                        </a>
-                        <p>&nbsp;&nbsp;O&nbsp;&nbsp;</p>
+                        </a> -->
                         @if (Route::has('register'))
-                            <a
-                                href="{{ route('register') }}"
-                                class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] border-[#19140035] hover:border-[#1915014a] border text-[#1b1b18] dark:border-[#3E3E3A] dark:hover:border-[#62605b] rounded-sm text-sm leading-normal">
-                                Register
+                            <a href="{{ route('register') }}"
+                                class="profile-btn">
+                                Regístrate
                             </a>
+
+                            <!-- <div class="profile-dropdown" id="profileDropdown">
+                                    <button class="profile-btn" id="profileBtn">
+                                       <span class="profile-name">Registrarse</span>
+                                    </button>
+                                </div> -->
                         @endif
                     @endauth
                 </nav>
@@ -70,87 +162,7 @@
 
 
 
-                <!-- Navegación derecha -->
-                <nav class="header-nav">
-                    <button class="notifications-btn" id="notificationsBtn">
 
-                    </button>
-
-                    <!-- Mini Perfil Dropdown -->
-                    <div class="profile-dropdown" id="profileDropdown">
-                        <button class="profile-btn" id="profileBtn">
-                            <img src="https://pbs.twimg.com/profile_images/1458226278096531457/L1BCstph_400x400.jpg" alt="Perfil" class="profile-img">
-                            <span class="profile-name">Cosme Fulanito</span>
-                            <span class="icon-arrow">▼</span>
-                        </button>
-
-                        <!-- Dropdown Menu -->
-                        <div class="profile-menu" id="profileMenu">
-                            <div class="profile-header">
-                                <img src="https://pbs.twimg.com/profile_images/1458226278096531457/L1BCstph_400x400.jpg" alt="Perfil">
-                                <div class="profile-info">
-                                    <strong>Cosme Fulanito</strong>
-                                    <span>usuario@email.com</span>
-                                </div>
-                            </div>
-                            <ul class="profile-options">
-                                <li>
-                                    <a href="#" data-section="postulaciones">
-                                        <span class="icon">📄</span>
-                                        Mis Postulaciones
-                                        <span class="count">0</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" data-section="favoritos">
-                                        <span class="icon">⭐</span>
-                                        Mis Favoritos
-                                        <span class="count">0</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" data-section="alertas">
-                                        <span class="icon">🔔</span>
-                                        Notificaciones
-                                        <span class="count badge-alert">3</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <x-dropdown-link :href="route('chat.app')">
-                                        {{ __('Mi CV') }}
-                                    </x-dropdown-link>
-
-                                </li>
-                                <li class="divider"></li>
-                                <li>
-                                    <a href="#" data-section="configuracion">
-                                        <span class="icon">⚙️</span>
-                                        Configuración
-                                    </a>
-                                </li>
-                                <li>
-                                    <x-dropdown-link :href="route('profile.edit')">
-                                        {{ __('Usuario') }}
-                                    </x-dropdown-link>
-
-                                </li>
-                                <li>
-                                    <form method="POST" action="{{ route('logout') }}">
-                                        @csrf
-
-                                        <x-dropdown-link :href="route('logout')"
-                                                onclick="event.preventDefault();
-                                                            this.closest('form').submit();">
-                                            {{ __('Cerrar Sesión') }}
-                                        </x-dropdown-link>
-                                    </form>
-                                </li>
-
-
-                            </ul>
-                        </div>
-                    </div>
-                </nav>
             </div>
         </div>
         </nav>
