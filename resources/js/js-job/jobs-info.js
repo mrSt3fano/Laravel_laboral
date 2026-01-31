@@ -73,6 +73,9 @@ export function renderJobSidebar(job) {
             <button class="btn-primary-sidebar" onclick="window.aplicarOferta(${job.id})">
                 Aplicar a esta oferta
             </button>
+            <button class="btn-primary-sidebar" id="backend" >
+                Postularsee
+            </button>
             <button class="btn-secondary-sidebar" onclick="window.guardarOferta(${job.id})">
                 ${appState.favorites.includes(job.id) ? '⭐ Guardado' : '⭐ Guardar'}
             </button>
@@ -81,6 +84,44 @@ export function renderJobSidebar(job) {
 
     console.log('✅ Sidebar actualizado con:', job.titulo);
 }
+
+
+// ==========================================
+// ENVIAR AL BACKEND
+// ==========================================
+document.addEventListener('click', function(e) {
+    // Verificamos si lo que se clickeó es el botón 'backend'
+    if (e.target && e.target.id === 'backend') {
+        e.preventDefault();
+
+        console.log("Botón detectado, iniciando envío...");
+
+        fetch('/postulaciones', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+            },
+            body: JSON.stringify({
+
+                tipo: 'general'
+             })
+        })
+        .then(response => {
+            if (!response.ok) throw new Error('Error en el servidor');
+            return response.json();
+        })
+        .then(data => alert(data.message))
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Hubo un problema al procesar la solicitud.');
+        });
+    }
+});
+
+
+
 
 // ==========================================
 // LIMPIAR SIDEBAR (ESTADO INICIAL)

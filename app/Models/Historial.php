@@ -10,7 +10,6 @@ class Historial extends Model
     protected $table = 'historial';
 
     protected $fillable = [
-        'perfil_id',
         'empresa',
         'cargo',
         'sector',

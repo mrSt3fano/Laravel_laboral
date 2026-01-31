@@ -12,7 +12,6 @@ class Perfil extends Model
     protected $table = 'perfil';
 
     protected $fillable = [
-        'usuario_id',
         'carrera',
         'grado',
         'posgrado',

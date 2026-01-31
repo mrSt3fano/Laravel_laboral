@@ -10,7 +10,6 @@ class Contacto extends Model
     protected $table = 'contacto';
 
     protected $fillable = [
-        'usuario_id',
         'correo',
         'celular',
         'linkedin'

@@ -1,11 +1,4 @@
-@extends('livewire.chat-app')
+<div>
 
-@section('respuesta')
-
-    @if ($answer)
-        <div>
-            {{ $answer }}
-        </div>
-    @endif
-
-@endsection
+Felicidades el backend funciona
+</div>

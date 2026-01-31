@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Livewire\ChatApp;
 use App\Http\Controllers\EnvioController;
+use App\Http\Controllers\Postulaciones;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Http;
 
@@ -21,6 +22,8 @@ Route::get('/', function () {
     return view('index');
 })->name('index');
 
+//Guardar postulacion de usuario
+Route::post('/postulaciones',[Postulaciones::class,'store']);
 
 
 Route::get('/login1', function () {
