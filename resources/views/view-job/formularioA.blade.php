@@ -1,127 +1,125 @@
+<x-slot name="header">
+    <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        {{ __('Profile') }}
+    </h2>
+</x-slot>
 
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Profile') }}
-        </h2>
-    </x-slot>
+<div class="py-6">
+    <form method="POST" enctype="multipart/form-data" class="space-y-8">
+        @csrf
+        @method('PUT')
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <!-- Formulario de Identificación y Ubicación -->
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    <form method="POST">
+        <section class="space-y-4">
+            <div class="border-b border-gray-200 pb-2 flex items-center gap-2">
+                <h3 class="text-xl font-bold text-gray-700">Identificación y Ubicación</h3>
+            </div>
 
-                        @method('PUT')
-
-                        <!-- Identificación y Ubicación -->
-                        <h3 class="text-lg font-semibold">Identificación y Ubicación</h3>
-                        <div class="form-group">
-                            <label for="codigo">Código:</label>
-                            <input type="text" class="form-control" id="codigo" name="codigo"  required>
-                        </div>
-                        <div class="form-group">
-                            <label for="nombres_completos">Nombres Completos:</label>
-                            <input type="text" class="form-control" id="nombres_completos" name="nombres_completos" >
-                        </div>
-                        <div class="form-group">
-                            <label for="apellidos">Apellidos:</label>
-                            <input type="text" class="form-control" id="apellidos" name="apellidos" >
-                        </div>
-                        <div class="form-group">
-                            <label for="distrito">Distrito:</label>
-                            <input type="text" class="form-control" id="distrito" name="distrito" >
-                        </div>
-                        <div class="form-group">
-                            <label for="departamento">Departamento / Provincia:</label>
-                            <input type="text" class="form-control" id="departamento" name="departamento" >
-                        </div>
-
-                        <!-- Perfil Académico -->
-                        <h3 class="text-lg font-semibold">Perfil Académico</h3>
-                        <div class="form-group">
-                            <label for="carrera_profesional">Carrera Profesional:</label>
-                            <input type="text" class="form-control" id="carrera_profesional" name="carrera_profesional" >
-                        </div>
-                        <div class="form-group">
-                            <label for="grado_academico">Grado Académico:</label>
-                            <input type="text" class="form-control" id="grado_academico" name="grado_academico" >
-                        </div>
-                        <div class="form-group">
-                            <label for="maestria_postgrado">Maestría o Postgrados:</label>
-                            <input type="text" class="form-control" id="maestria_postgrado" name="maestria_postgrado" >
-                        </div>
-                        <div class="form-group">
-                            <label for="fecha_maestria">Fecha de Maestría/Postgrado:</label>
-                            <input type="month" class="form-control" id="fecha_maestria" name="fecha_maestria" >
-                        </div>
-                        <div class="form-group">
-                            <label for="lugar_obtenido">Lugar donde lo obtuvo:</label>
-                            <input type="text" class="form-control" id="lugar_obtenido" name="lugar_obtenido" >
-                        </div>
-
-                        <!-- Experiencia y Trayectoria Laboral -->
-                        <h3 class="text-lg font-semibold">Experiencia y Trayectoria Laboral</h3>
-                        <div class="form-group">
-                            <label for="años_experiencia_general">Años de Experiencia General:</label>
-                            <input type="number" class="form-control" id="años_experiencia_general" name="años_experiencia_general" >
-                        </div>
-                        <div class="form-group">
-                            <label for="años_experiencia_especifica">Años de Experiencia Específica en el Cargo:</label>
-                            <input type="number" class="form-control" id="años_experiencia_especifica" name="años_experiencia_especifica" >
-                        </div>
-                        <div class="form-group">
-                            <label for="ultimo_cargo">Último Cargo:</label>
-                            <input type="text" class="form-control" id="ultimo_cargo" name="ultimo_cargo" >
-                        </div>
-                        <div class="form-group">
-                            <label for="penultimo_cargo">Penúltimo Cargo:</label>
-                            <input type="text" class="form-control" id="penultimo_cargo" name="penultimo_cargo" >
-                        </div>
-                        <div class="form-group">
-                            <label for="antepenultimo_cargo">Antepenúltimo Cargo:</label>
-                            <input type="text" class="form-control" id="antepenultimo_cargo" name="antepenultimo_cargo" >
-                        </div>
-                        <div class="form-group">
-                            <label for="sector">Sector:</label>
-                            <input type="text" class="form-control" id="sector" name="sector" >
-                        </div>
-                        <div class="form-group">
-                            <label for="cargo">Cargo:</label>
-                            <input type="text" class="form-control" id="cargo" name="cargo" >
-                        </div>
-                        <div class="form-group">
-                            <label for="trabajando">¿Está trabajando?</label>
-                            <select class="form-control" id="trabajando" name="trabajando">
-                                <option value="1" >Sí</option>
-                                <option value="0" >No</option>
-                            </select>
-                        </div>
-
-                        <!-- Contacto -->
-                        <h3 class="text-lg font-semibold">Contacto</h3>
-                        <div class="form-group">
-                            <label for="correo_personal">Correo Personal:</label>
-                            <input type="email" class="form-control" id="correo_personal" name="correo_personal" >
-                        </div>
-                        <div class="form-group">
-                            <label for="celular">Celular:</label>
-                            <input type="text" class="form-control" id="celular" name="celular" >
-                        </div>
-                        <div class="form-group">
-                            <label for="linkedin">LinkedIn:</label>
-                            <input type="url" class="form-control" id="linkedin" name="linkedin" >
-                        </div>
-
-                        <!-- Subir CV -->
-                        <div class="form-group">
-                            <label for="cv">Subir CV (PDF):</label>
-                            <input type="file" class="form-control" id="cv" name="cv" accept=".pdf">
-                        </div>
-
-                        <button type="submit" class="btn btn-primary">Guardar</button>
-                    </form>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col">
+                    <label for="apellidos" class="text-sm font-medium text-gray-600 mb-1">Apellidos:</label>
+                    <input type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm transition duration-200" id="apellidos" name="apellidos">
+                </div>
+                <div class="flex flex-col">
+                    <label for="distrito" class="text-sm font-medium text-gray-600 mb-1">Distrito:</label>
+                    <input type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm transition duration-200" id="distrito" name="distrito">
+                </div>
+                <div class="flex flex-col md:col-span-2">
+                    <label for="departamento" class="text-sm font-medium text-gray-600 mb-1">Departamento / Provincia:</label>
+                    <input type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm transition duration-200" id="departamento" name="departamento">
                 </div>
             </div>
+        </section>
+
+        <section class="space-y-4">
+            <div class="border-b border-gray-200 pb-2 flex items-center gap-2">
+                <h3 class="text-xl font-bold text-gray-700">Perfil Académico</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col md:col-span-2">
+                    <label for="carrera_profesional" class="text-sm font-medium text-gray-600 mb-1">Carrera Profesional:</label>
+                    <input type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm" id="carrera_profesional" name="carrera_profesional">
+                </div>
+                <div class="flex flex-col">
+                    <label for="grado_academico" class="text-sm font-medium text-gray-600 mb-1">Grado Académico:</label>
+                    <input type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm" id="grado_academico" name="grado_academico">
+                </div>
+                <div class="flex flex-col">
+                    <label for="maestria_postgrado" class="text-sm font-medium text-gray-600 mb-1">Maestría o Postgrados:</label>
+                    <input type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm" id="maestria_postgrado" name="maestria_postgrado">
+                </div>
+                <div class="flex flex-col">
+                    <label for="fecha_maestria" class="text-sm font-medium text-gray-600 mb-1">Fecha de Maestría/Postgrado:</label>
+                    <input type="month" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm" id="fecha_maestria" name="fecha_maestria">
+                </div>
+                <div class="flex flex-col">
+                    <label for="lugar_obtenido" class="text-sm font-medium text-gray-600 mb-1">Lugar donde lo obtuvo:</label>
+                    <input type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm" id="lugar_obtenido" name="lugar_obtenido">
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-4">
+            <div class="border-b border-gray-200 pb-2 flex items-center gap-2">
+                <h3 class="text-xl font-bold text-gray-700">Experiencia y Trayectoria Laboral</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col">
+                    <label for="años_experiencia_general" class="text-sm font-medium text-gray-600 mb-1">Años de Experiencia General:</label>
+                    <input type="number" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm" id="años_experiencia_general" name="años_experiencia_general">
+                </div>
+                <div class="flex flex-col">
+                    <label for="años_experiencia_especifica" class="text-sm font-medium text-gray-600 mb-1">Experiencia Específica:</label>
+                    <input type="number" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm" id="años_experiencia_especifica" name="años_experiencia_especifica">
+                </div>
+                <div class="flex flex-col">
+                    <label for="ultimo_cargo" class="text-sm font-medium text-gray-600 mb-1">Último Cargo:</label>
+                    <input type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm" id="ultimo_cargo" name="ultimo_cargo">
+                </div>
+                <div class="flex flex-col">
+                    <label for="trabajando" class="text-sm font-medium text-gray-600 mb-1">¿Está trabajando?</label>
+                    <select class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm" id="trabajando" name="trabajando">
+                        <option value="1">Sí</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+                <div class="flex flex-col">
+                    <label for="penultimo_cargo" class="text-sm font-medium text-gray-600 mb-1">Penúltimo Cargo:</label>
+                    <input type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm" id="penultimo_cargo" name="penultimo_cargo">
+                </div>
+                <div class="flex flex-col">
+                    <label for="antepenultimo_cargo" class="text-sm font-medium text-gray-600 mb-1">Antepenúltimo Cargo:</label>
+                    <input type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm" id="antepenultimo_cargo" name="antepenultimo_cargo">
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-4">
+            <div class="border-b border-gray-200 pb-2 flex items-center gap-2">
+                <h3 class="text-xl font-bold text-gray-700">Contacto y CV</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col">
+                    <label for="celular" class="text-sm font-medium text-gray-600 mb-1">Celular:</label>
+                    <input type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm" id="celular" name="celular">
+                </div>
+                <div class="flex flex-col">
+                    <label for="linkedin" class="text-sm font-medium text-gray-600 mb-1">LinkedIn:</label>
+                    <input type="url" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm" id="linkedin" name="linkedin">
+                </div>
+                <div class="flex flex-col md:col-span-2">
+                    <label for="cv" class="text-sm font-medium text-gray-600 mb-1">Documento de CV (PDF):</label>
+                    <input type="file" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" id="cv" name="cv" accept=".pdf">
+                </div>
+            </div>
+        </section>
+
+        <div class="flex justify-end pt-4">
+            <button type="submit" class="px-8 py-3 bg-blue-600 text-white font-bold rounded-xl shadow-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-200 transition-all transform active:scale-95">
+                Guardar Cambios
+            </button>
         </div>
-    </div>
+    </form>
+</div>

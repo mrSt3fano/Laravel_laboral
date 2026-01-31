@@ -54,14 +54,14 @@
                                 <!-- Mini Perfil Dropdown -->
                                 <div class="profile-dropdown" id="profileDropdown">
                                     <button class="profile-btn" id="profileBtn">
-                                        <span class="profile-name">{{ Auth::user()->name }}</span>
+                                        <span class="profile-name">Hola {{ Auth::user()->name }}</span>
                                         <span class="icon-arrow">▼</span>
                                     </button>
 
                                     <!-- Dropdown Menu -->
                                     <div class="profile-menu" id="profileMenu">
                                         <div class="profile-header">
-                                            <img src="https://pbs.twimg.com/profile_images/1458226278096531457/L1BCstph_400x400.jpg" alt="Perfil">
+                                            <img src="img\AA1C6n0P.png" alt="Perfil">
                                             <div class="profile-info">
                                                 <strong>{{ Auth::user()->name }}</strong>
                                                 <span>{{ Auth::user()->email }}</span>
@@ -70,14 +70,12 @@
                                         <ul class="profile-options">
                                             <li>
                                                 <a href="#" data-section="postulaciones">
-                                                    <span class="icon">📄</span>
                                                     Mis Postulaciones
                                                     <span class="count">0</span>
                                                 </a>
                                             </li>
                                             <li>
                                                 <a href="#" data-section="favoritos">
-                                                    <span class="icon">⭐</span>
                                                     Mis Favoritos
                                                     <span class="count">0</span>
                                                 </a>
@@ -89,20 +87,20 @@
                                             </li>
                                             <li>
                                                 <x-dropdown-link :href="route('chat.app')">
-                                                    {{ __('Mi CV') }}
+                                                    {{ __('Mi CV con IA') }}
                                                 </x-dropdown-link>
 
                                             </li>
                                             <li class="divider"></li>
-                                            <li>
+                                            <!-- <li>
                                                 <a href="#" data-section="configuracion">
                                                     <span class="icon">⚙️</span>
                                                     Configuración
                                                 </a>
-                                            </li>
+                                            </li> -->
                                             <li>
                                                 <x-dropdown-link :href="route('profile.edit')">
-                                                    {{ __('Usuario') }}
+                                                    {{ __('Actualizar mis datos') }}
                                                 </x-dropdown-link>
 
                                             </li>
@@ -218,7 +216,7 @@
 
             <!-- Filtro: Tipo de empleo -->
             <div class="filter-group">
-                <label class="filter-heading" for="filterTipo">Todos</label>
+                <label class="filter-heading" for="filterTipo">Empleo</label>
                 <select id="filterTipo" class="filter-select">
                     <option value="">Todos</option>
                     <option value="Tiempo completo">Tiempo completo</option>
@@ -230,7 +228,7 @@
 
             <!-- Filtro: Modalidad -->
             <div class="filter-group">
-                <label class="filter-heading" for="filterModalidad">Todas</label>
+                <label class="filter-heading" for="filterModalidad">Modalidad</label>
                 <select id="filterModalidad" class="filter-select">
                     <option value="">Todas</option>
                     <option value="Presencial">Presencial</option>

@@ -71,10 +71,10 @@ export function renderJobSidebar(job) {
         <!-- Acciones -->
         <div class="info-sidebar-actions">
             <button class="btn-primary-sidebar" onclick="window.aplicarOferta(${job.id})">
-                Aplicar a esta oferta
+                Enviar CV
             </button>
-            <button class="btn-primary-sidebar" id="backend" >
-                Postularsee
+            <button class="btn-primary-sidebar" id="backend" data-jobid="${job.id}">
+                Estoy interesado
             </button>
             <button class="btn-secondary-sidebar" onclick="window.guardarOferta(${job.id})">
                 ${appState.favorites.includes(job.id) ? '⭐ Guardado' : '⭐ Guardar'}
@@ -93,8 +93,13 @@ document.addEventListener('click', function(e) {
     // Verificamos si lo que se clickeó es el botón 'backend'
     if (e.target && e.target.id === 'backend') {
         e.preventDefault();
+        const idCapturado = e.target.getAttribute('data-jobid');
 
         console.log("Botón detectado, iniciando envío...");
+        if (!idCapturado) {
+        console.error("No se pudo obtener el ID del trabajo");
+        return;
+        }
 
         fetch('/postulaciones', {
             method: 'POST',
@@ -104,8 +109,8 @@ document.addEventListener('click', function(e) {
                 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
             },
             body: JSON.stringify({
-
-                tipo: 'general'
+                trabajo_id: idCapturado,
+                tipo: 'especifico'
              })
         })
         .then(response => {

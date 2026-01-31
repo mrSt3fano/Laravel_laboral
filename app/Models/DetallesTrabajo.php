@@ -11,6 +11,7 @@ class DetallesTrabajo extends Model
     protected $table = 'detalles_trabajo';
 
     protected $fillable = [
+        'trabajo_id',
         'modalidad',
         'jornada',
         'fechaPublicacion'

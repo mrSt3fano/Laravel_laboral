@@ -32,26 +32,36 @@ class Postulaciones extends Controller
 
 public function store(Request $request)
 {
-    // 1. Validamos los datos igual que antes
-    $request->validate([
-        'trabajo_id' => 'nullable|exists:trabajos,id',
-        'experiencia' => 'nullable|integer|min:0',
-    ]);
+    try {
+        // 1. Limpiamos el ID (aseguramos que sea un número o null)
+        $id = $request->input('trabajo_id');
+        $trabajoId = ($id && $id !== 'null') ? (int)$id : null;
+        $trabajoNombre=Trabajo::all();
+        $valu='';
+            foreach ($trabajoNombre as $trabajo) {
+            if ($trabajo->id === $trabajoId) {
+                $valu=$trabajo->titulo;
+            }}
+        // 2. Creamos el registro usando la ruta completa del modelo para evitar fallos de importación
+        $aplicacion = Aplicacion::create([
+            'usuario_id' => auth()->id(),
+            'trabajo_id' => $trabajoId,
+            'estado'     => 'postulado',
+            'añosExperienciaEspecifica' => 0,
+            'mensaje'    => 'Postulación enviada',
+        ]);
 
-    // 2. CREACIÓN DIRECTA
-    // Aquí hidratamos manualmente las dos llaves foráneas
-    $aplicacion=Aplicacion::create([
-        'usuario_id' => Auth::id(), // Obtenemos el ID del usuario logueado
-        'trabajo_id' => $request->input('trabajo_id'),
-        'añosExperienciaEspecifica' => $request->input('experiencia'),
-        'mensaje'    => $request->input('mensaje') ?? 'Postulación a base general',
-        'estado'     => 'postulado',
-    ]);
-    $user = Auth::user();
+        return response()->json(['message' => '¡Trabajo '.$valu.' enviado con éxito']);
 
-    return response()->json(['message' => '¡Registrado con éxito!'], 200);
-    // return view('prueba2',compact('aplicacion','user'));
-    // return redirect('/ofertas')->with('info', 'Postulación registrada.');
+    } catch (\Exception $e) {
+        // ESTO ES LO MÁS IMPORTANTE:
+        // Nos devolverá el mensaje real: "Column 'años...' not found" o "Foreign key fails"
+        return response()->json([
+            'message' => 'Error real: ' . $e->getMessage(),
+            'file' => $e->getFile(),
+            'line' => $e->getLine()
+        ], 500);
+    }
 }
 
 
