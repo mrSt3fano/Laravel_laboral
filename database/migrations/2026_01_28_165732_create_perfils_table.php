@@ -11,10 +11,27 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('perfils', function (Blueprint $table) {
+        Schema::create('perfil', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('usuario_id')->nullable();
+
+            $table->string('carrera', 100)->nullable();
+            $table->string('grado', 100)->nullable();
+            $table->string('posgrado', 100)->nullable();
+            $table->date('fechaPosgrado')->nullable();
+            $table->string('universidad', 100)->nullable();
+            $table->boolean('disponibilidad')->nullable();
+            $table->unsignedTinyInteger('añosExperienciaGeneral')->nullable();
+
             $table->timestamps();
-        });
+
+            $table->foreign('usuario_id')
+                ->references('id')
+                ->unique()
+                ->on('users')
+                ->cascadeOnDelete();
+});
+
     }
 
     /**

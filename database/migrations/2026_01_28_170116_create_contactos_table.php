@@ -11,10 +11,20 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('contactos', function (Blueprint $table) {
+        Schema::create('contacto', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('usuario_id')->unique()->nullable();
+            $table->string('correo', 100)->nullable();
+            $table->string('celular', 30)->nullable();
+            $table->string('linkedin', 100)->nullable();
             $table->timestamps();
-        });
+
+            $table->foreign('usuario_id')
+                ->references('id')
+                ->on('users')
+                ->cascadeOnDelete();
+});
+
     }
 
     /**

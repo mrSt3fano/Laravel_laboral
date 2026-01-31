@@ -11,10 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('ubicacions', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
+        Schema::create('ubicacion', function (Blueprint $table) {
+    $table->id();
+    $table->string('distrito', 100)->nullable();
+    $table->string('departamento', 100)->nullable();
+    $table->timestamps();
+});
+
     }
 
     /**

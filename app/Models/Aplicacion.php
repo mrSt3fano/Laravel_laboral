@@ -2,10 +2,30 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Aplicacion extends Model
 {
-    use HasFactory;
+    protected $table = 'aplicacion';
+
+    protected $fillable = [
+        'usuario_id',
+        'trabajo_id',
+        'estado',
+        'añosExperienciaEspecifica',
+        'mensaje'
+    ];
+
+    //relacion N:1 con user
+    public function usuario(): BelongsTo
+    {
+        return $this->belongsTo(Usuario::class, 'usuario_id','id');
+    }
+
+    //relacion N:1 con trabajo
+    public function trabajo(): BelongsTo
+    {
+        return $this->belongsTo(Trabajo::class, 'trabajo_id','id');
+    }
 }

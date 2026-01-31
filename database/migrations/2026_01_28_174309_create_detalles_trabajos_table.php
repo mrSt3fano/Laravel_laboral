@@ -11,10 +11,23 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('detalles_trabajos', function (Blueprint $table) {
+        Schema::create('detalles_trabajo', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('trabajo_id')->nullable();
+
+            $table->enum('modalidad', ['presencial', 'remoto', 'hibrido'])->nullable();
+            $table->enum('jornada', ['tiempo_completo', 'medio_tiempo'])->nullable();
+            $table->dateTime('fechaPublicacion')->nullable();
+
             $table->timestamps();
-        });
+
+            $table->foreign('trabajo_id')
+                ->unique()
+                ->references('id')
+                ->on('trabajo')
+                ->cascadeOnDelete();
+});
+
     }
 
     /**

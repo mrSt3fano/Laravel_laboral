@@ -11,10 +11,24 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('historials', function (Blueprint $table) {
+        Schema::create('historial', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('perfil_id')->nullable();
+
+            $table->string('empresa', 100)->nullable();
+            $table->string('cargo', 100)->nullable();
+            $table->string('sector', 50)->nullable();
+            $table->date('fecha_inicio')->nullable();
+            $table->date('fecha_fin')->nullable();
+
             $table->timestamps();
-        });
+
+            $table->foreign('perfil_id')
+                ->references('id')
+                ->on('perfil')
+                ->cascadeOnDelete();
+});
+
     }
 
     /**

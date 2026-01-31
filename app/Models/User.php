@@ -7,6 +7,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\Relations\{
+    HasOne, HasMany, BelongsTo, BelongsToMany
+};
+
 
 class User extends Authenticatable
 {
@@ -21,6 +25,11 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'codigo',
+        'apellidos',
+        'enabled',
+        'id_ubicacion',
+        'pdf'
     ];
 
     /**
@@ -41,5 +50,47 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
+        'enabled' => 'boolean',
     ];
+
+
+
+/** Relaciones */
+
+    //relacion N:1 con ubicacion
+    public function ubicacion(): BelongsTo
+    {
+        return $this->belongsTo(Ubicacion::class, 'id_ubicacion','id');
+    }
+
+    //relacion 1:N con contacto
+    public function contacto(): HasMany
+    {
+        return $this->hasMany(Contacto::class, 'usuario_id','id');
+    }
+
+    //relacion 1:1 con perfil
+    public function perfil(): HasOne
+    {
+        return $this->hasOne(Perfil::class, 'usuario_id','id');
+    }
+
+    //relacion 1:N con aplicaciones
+    public function aplicaciones(): HasMany
+    {
+        return $this->hasMany(Aplicacion::class, 'usuario_id');
+    }
+
+
+    // public function roles(): BelongsToMany
+    // {
+    //     return $this->belongsToMany(
+    //         Rol::class,
+    //         'usuario_rol',
+    //         'usuario_id',
+    //         'rol_id'
+    //     );
+    // }
+
+
 }
