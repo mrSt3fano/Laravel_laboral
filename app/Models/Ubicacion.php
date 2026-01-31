@@ -17,6 +17,6 @@ class Ubicacion extends Model
     //relacion 1:N con usuario
     public function usuarios(): HasMany
     {
-        return $this->hasMany(Usuario::class, 'id_ubicacion','id');
+        return $this->hasMany(User::class, 'id_ubicacion','id');
     }
 }

@@ -20,7 +20,7 @@ class Aplicacion extends Model
     //relacion N:1 con user
     public function usuario(): BelongsTo
     {
-        return $this->belongsTo(Usuario::class, 'usuario_id','id');
+        return $this->belongsTo(User::class, 'usuario_id','id');
     }
 
     //relacion N:1 con trabajo

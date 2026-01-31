@@ -19,6 +19,6 @@ class Contacto extends Model
     //relacion N:1 con usuario
     public function usuario(): BelongsTo
     {
-        return $this->belongsTo(Usuario::class, 'usuario_id');
+        return $this->belongsTo(User::class, 'usuario_id');
     }
 }
