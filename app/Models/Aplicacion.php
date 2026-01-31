@@ -13,7 +13,6 @@ class Aplicacion extends Model
         'usuario_id',
         'trabajo_id',
         'estado',
-        'añosExperienciaEspecifica',
         'mensaje'
     ];
 

@@ -326,6 +326,36 @@
     text-decoration: none;
 }
 
+.btn-primary-postular {
+    padding: 0.875rem 1.5rem;
+    /* Verde claro pero profesional */
+    background: #10b981;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block; /* Asegura que el padding funcione si es un <a> */
+
+    /* Animación suave */
+    transition: background-color 0.3s ease, transform 0.1s;
+}
+
+.btn-primary-postular:hover {
+    /* Se aclara un poco al pasar el mouse */
+    background: #34d399;
+    /* Opcional: un ligero efecto de elevación */
+    transform: translateY(-1px);
+}
+
+.btn-primary-postular:active {
+    /* Efecto de pulsado */
+    transform: translateY(0px);
+}
+
+
 .btn-primary-sidebar:hover {
     background: #1e40af;
 }

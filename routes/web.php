@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Livewire\ChatApp;
 use App\Http\Controllers\EnvioController;
 use App\Http\Controllers\Postulaciones;
+use App\Http\Controllers\Formulario;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Http;
 
@@ -24,6 +25,12 @@ Route::get('/', function () {
 
 //Guardar postulacion de usuario
 Route::post('/postulaciones',[Postulaciones::class,'store']);
+
+//Actualizar datos de formulario
+Route::put('/reenvia',[Formulario::class,'store']);
+
+//Rellenar datos de formulario
+Route::put('/reenvia2',[Formulario::class,'store2']);
 
 
 Route::get('/login1', function () {

@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('contacto', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('usuario_id')->unique()->nullable();
+            $table->unsignedBigInteger('usuario_id')->nullable();//muchos contactos para un usuario
             $table->string('correo', 100)->nullable();
             $table->string('celular', 30)->nullable();
             $table->string('linkedin', 100)->nullable();

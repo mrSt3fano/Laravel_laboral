@@ -2,7 +2,7 @@
    SIDEBAR DINÁMICO - DETALLE DE OFERTA
    ========================================== */
 
-import { appState } from './app.js';
+import { DOM, appState } from './app.js';
 
 // ==========================================
 // RENDERIZAR DETALLE DE OFERTA EN SIDEBAR
@@ -29,9 +29,9 @@ export function renderJobSidebar(job) {
 
         <div class="job-main">
                 <div class="job-info">
-                    <p class="job-company"><strong>📍 Ubicación:</strong> ${job.ubicacion}</p>
+                    <p class="job-company"><strong>Ubicación:</strong> ${job.ubicacion}</p>
                         <div class="job-meta">
-                            <span class="meta-item"><strong>💰 Salario:</strong> ${job.salario}</span>
+                            <span class="meta-item"><strong>Salario:</strong> ${job.salario}</span>
                         </div>
                         <div class="job-tags">
                             <span class="job-tag">${job.tipo_contrato}</span>
@@ -73,16 +73,16 @@ export function renderJobSidebar(job) {
             <button class="btn-primary-sidebar" onclick="window.aplicarOferta(${job.id})">
                 Enviar CV
             </button>
-            <button class="btn-primary-sidebar" id="backend" data-jobid="${job.id}">
-                Estoy interesado
+            <button class="btn-primary-postular" id="backend" data-jobid="${job.id}">
+                Quiero postular
             </button>
             <button class="btn-secondary-sidebar" onclick="window.guardarOferta(${job.id})">
-                ${appState.favorites.includes(job.id) ? '⭐ Guardado' : '⭐ Guardar'}
+                ${appState.favorites.includes(job.id) ? ' Guardado' : ' Guardar'}
             </button>
         </div>
     `;
 
-    console.log('✅ Sidebar actualizado con:', job.titulo);
+    console.log(' Sidebar actualizado con:', job.titulo);
 }
 
 
@@ -182,6 +182,13 @@ window.aplicarOferta = function(jobId) {
             module.openApplyModal(job);
         });
     }
+};
+
+window.subirCV = function() {
+        // Importar dinámicamente la función de jobs.js
+        DOM.applyModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+
 };
 
 window.guardarOferta = function(jobId) {

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,20 +9,21 @@
 
     <!-- Vite Assets -->
     @vite([
-        'resources/css/css_job/main.css',
-        'resources/css/css_job/filters.css',
-        'resources/css/css_job/profile.css',
+    'resources/css/css_job/main.css',
+    'resources/css/css_job/filters.css',
+    'resources/css/css_job/profile.css',
 
-        'resources/js/js-data-job/jobs-sample.js',
+    'resources/js/js-data-job/jobs-sample.js',
 
-        'resources/js/js-job/app.js',
-        'resources/js/js-job/filters.js',
-        'resources/js/js-job/jobs.js',
-        'resources/js/js-job/jobs-info.js',
-        'resources/js/js-job/profile.js',
-        'resources/js/js-job/cv-upload.js'
+    'resources/js/js-job/app.js',
+    'resources/js/js-job/filters.js',
+    'resources/js/js-job/jobs.js',
+    'resources/js/js-job/jobs-info.js',
+    'resources/js/js-job/profile.js',
+    'resources/js/js-job/cv-upload.js'
     ])
 </head>
+
 <body>
 
     <!-- ========================================
@@ -29,104 +31,104 @@
          ======================================== -->
     <header class="main-header">
         <nav class="navbar fixed-top navbar-expand-lg navbar-dark scrolling-navbar"
-                style="background-color:#071e40;">
+            style="background-color:#071e40;">
             <div class="container">
-            <div class="header-content">
-                <!-- Logo -->
-                <a class="navbar-brand" href="/"><img src="img/executivesearch.png" width="185" height="50"
+                <div class="header-content">
+                    <!-- Logo -->
+                    <a class="navbar-brand" href="/"><img src="img/executivesearch.png" width="185" height="50"
                             class="d-inline-block align-top" alt=""></a>
 
 
 
 
-            @if (Route::has('login'))
+                    @if (Route::has('login'))
 
-                <nav class="flex items-center justify-end gap-4">
-                    @auth
+                    <nav class="flex items-center justify-end gap-4">
+                        @auth
 
 
-                    <!-- Navegación derecha -->
-                            <nav class="header-nav">
-                                <button class="notifications-btn" id="notificationsBtn">
+                        <!-- Navegación derecha -->
+                        <nav class="header-nav">
+                            <button class="notifications-btn" id="notificationsBtn">
 
+                            </button>
+
+                            <!-- Mini Perfil Dropdown -->
+                            <div class="profile-dropdown" id="profileDropdown">
+                                <button class="profile-btn" id="profileBtn">
+                                    <span class="profile-name">Hola {{ Auth::user()->name }}</span>
+                                    <span class="icon-arrow">▼</span>
                                 </button>
 
-                                <!-- Mini Perfil Dropdown -->
-                                <div class="profile-dropdown" id="profileDropdown">
-                                    <button class="profile-btn" id="profileBtn">
-                                        <span class="profile-name">Hola {{ Auth::user()->name }}</span>
-                                        <span class="icon-arrow">▼</span>
-                                    </button>
-
-                                    <!-- Dropdown Menu -->
-                                    <div class="profile-menu" id="profileMenu">
-                                        <div class="profile-header">
-                                            <img src="img\AA1C6n0P.png" alt="Perfil">
-                                            <div class="profile-info">
-                                                <strong>{{ Auth::user()->name }}</strong>
-                                                <span>{{ Auth::user()->email }}</span>
-                                            </div>
+                                <!-- Dropdown Menu -->
+                                <div class="profile-menu" id="profileMenu">
+                                    <div class="profile-header">
+                                        <img src="img\AA1C6n0P.png" alt="Perfil">
+                                        <div class="profile-info">
+                                            <strong>{{ Auth::user()->name }}</strong>
+                                            <span>{{ Auth::user()->email }}</span>
                                         </div>
-                                        <ul class="profile-options">
-                                            <li>
-                                                <a href="#" data-section="postulaciones">
-                                                    Mis Postulaciones
-                                                    <span class="count">0</span>
-                                                </a>
-                                            </li>
-                                            <li>
-                                                <a href="#" data-section="favoritos">
-                                                    Mis Favoritos
-                                                    <span class="count">0</span>
-                                                </a>
-                                            </li>
-                                            <li>
-                                                <x-dropdown-link :href="route('notificaciones')">
-                                                    {{ __('Mis alertas') }}
-                                                </x-dropdown-link>
-                                            </li>
-                                            <li>
-                                                <x-dropdown-link :href="route('chat.app')">
-                                                    {{ __('Mi CV con IA') }}
-                                                </x-dropdown-link>
+                                    </div>
+                                    <ul class="profile-options">
+                                        <li>
+                                            <a href="#" data-section="postulaciones">
+                                                Mis Postulaciones
+                                                <span class="count">0</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#" data-section="favoritos">
+                                                Mis Favoritos
+                                                <span class="count">0</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <x-dropdown-link :href="route('notificaciones')">
+                                                {{ __('Mis alertas') }}
+                                            </x-dropdown-link>
+                                        </li>
+                                        <li>
+                                            <x-dropdown-link :href="route('chat.app')">
+                                                {{ __('Mi CV con IA') }}
+                                            </x-dropdown-link>
 
-                                            </li>
-                                            <li class="divider"></li>
-                                            <!-- <li>
+                                        </li>
+                                        <li class="divider"></li>
+                                        <!-- <li>
                                                 <a href="#" data-section="configuracion">
                                                     <span class="icon">⚙️</span>
                                                     Configuración
                                                 </a>
                                             </li> -->
-                                            <li>
-                                                <x-dropdown-link :href="route('profile.edit')">
-                                                    {{ __('Actualizar mis datos') }}
-                                                </x-dropdown-link>
+                                        <li>
+                                            <x-dropdown-link :href="route('profile.edit')">
+                                                {{ __('Actualizar mis datos') }}
+                                            </x-dropdown-link>
 
-                                            </li>
-                                            <li>
-                                                <form method="POST" action="{{ route('logout') }}">
-                                                    @csrf
+                                        </li>
+                                        <li>
+                                            <form method="POST" action="{{ route('logout') }}">
+                                                @csrf
 
-                                                    <x-dropdown-link :href="route('logout')"
-                                                            onclick="event.preventDefault();
+                                                <x-dropdown-link :href="route('logout')"
+                                                    onclick="event.preventDefault();
                                                                         this.closest('form').submit();">
-                                                        {{ __('Cerrar Sesión') }}
-                                                    </x-dropdown-link>
-                                                </form>
-                                            </li>
+                                                    {{ __('Cerrar Sesión') }}
+                                                </x-dropdown-link>
+                                            </form>
+                                        </li>
 
 
-                                        </ul>
-                                    </div>
+                                    </ul>
                                 </div>
-                            </nav>
+                            </div>
+                        </nav>
 
 
-            @else
-                                    <a href="{{ route('login') }}">
-                                        <span class="profile-btn">Iniciar sesión</span>
-                                    </a>
+                        @else
+                        <a href="{{ route('login') }}">
+                            <span class="profile-btn">Iniciar sesión</span>
+                        </a>
 
                         <!-- <a
                             href="{{ route('login') }}"
@@ -135,20 +137,20 @@
                             Iniciar sesión
                         </a> -->
                         @if (Route::has('register'))
-                            <a href="{{ route('register') }}"
-                                class="profile-btn">
-                                Regístrate
-                            </a>
+                        <a href="{{ route('register') }}"
+                            class="profile-btn">
+                            Regístrate
+                        </a>
 
-                            <!-- <div class="profile-dropdown" id="profileDropdown">
+                        <!-- <div class="profile-dropdown" id="profileDropdown">
                                     <button class="profile-btn" id="profileBtn">
                                        <span class="profile-name">Registrarse</span>
                                     </button>
                                 </div> -->
                         @endif
-                    @endauth
-                </nav>
-            @endif
+                        @endauth
+                    </nav>
+                    @endif
 
 
 
@@ -160,8 +162,8 @@
 
 
 
+                </div>
             </div>
-        </div>
         </nav>
 
 
@@ -181,71 +183,71 @@
 
                     <!-- FILTROS HORIZONTALES CON DROPDOWNS -->
                     <aside class="filters-sidebar">
-    <h3 class="filters-title">Filtrar por:</h3>
+                        <h3 class="filters-title">Filtrar por:</h3>
 
-    <div style="display: flex; gap: 1rem; align-items: end; flex-wrap: wrap;">
+                        <div style="display: flex; gap: 1rem; align-items: end; flex-wrap: wrap;">
 
-        <div class="filters-container" style="flex: 1;">
+                            <div class="filters-container" style="flex: 1;">
 
-            <!-- Filtro: Ubicación -->
-            <div class="filter-group">
-                <label class="filter-heading" for="filterUbicacion">Ubicación</label>
-                <select id="filterUbicacion" class="filter-select">
-                    <option value="">Todas</option>
-                    <option value="Lima">Lima</option>
-                    <option value="Arequipa">Arequipa</option>
-                    <option value="Cusco">Cusco</option>
-                    <option value="Piura">Piura</option>
-                    <option value="Trujillo">Trujillo</option>
-                </select>
-            </div>
+                                <!-- Filtro: Ubicación -->
+                                <div class="filter-group">
+                                    <label class="filter-heading" for="filterUbicacion">Ubicación</label>
+                                    <select id="filterUbicacion" class="filter-select">
+                                        <option value="">Todas</option>
+                                        <option value="Lima">Lima</option>
+                                        <option value="Arequipa">Arequipa</option>
+                                        <option value="Cusco">Cusco</option>
+                                        <option value="Piura">Piura</option>
+                                        <option value="Trujillo">Trujillo</option>
+                                    </select>
+                                </div>
 
-            <!-- Filtro: Área -->
-            <div class="filter-group">
-                <label class="filter-heading" for="filterArea">Área</label>
-                <select id="filterArea" class="filter-select">
-                    <option value="">Todas</option>
-                    <option value="ventas">Ventas</option>
-                    <option value="callcenter">CallCenter/Telemercadeo</option>
-                    <option value="atencion">Atención a clientes</option>
-                    <option value="almacen">Almacén/Logística</option>
-                    <option value="produccion">Producción/Operarios</option>
-                    <option value="administracion">Administración/Oficina</option>
-                </select>
-            </div>
+                                <!-- Filtro: Área -->
+                                <div class="filter-group">
+                                    <label class="filter-heading" for="filterArea">Área</label>
+                                    <select id="filterArea" class="filter-select">
+                                        <option value="">Todas</option>
+                                        <option value="ventas">Ventas</option>
+                                        <option value="callcenter">CallCenter/Telemercadeo</option>
+                                        <option value="atencion">Atención a clientes</option>
+                                        <option value="almacen">Almacén/Logística</option>
+                                        <option value="produccion">Producción/Operarios</option>
+                                        <option value="administracion">Administración/Oficina</option>
+                                    </select>
+                                </div>
 
-            <!-- Filtro: Tipo de empleo -->
-            <div class="filter-group">
-                <label class="filter-heading" for="filterTipo">Empleo</label>
-                <select id="filterTipo" class="filter-select">
-                    <option value="">Todos</option>
-                    <option value="Tiempo completo">Tiempo completo</option>
-                    <option value="Part-time">Part-time</option>
-                    <option value="Freelance">Freelance</option>
-                    <option value="Practica">Práctica</option>
-                </select>
-            </div>
+                                <!-- Filtro: Tipo de empleo -->
+                                <div class="filter-group">
+                                    <label class="filter-heading" for="filterTipo">Empleo</label>
+                                    <select id="filterTipo" class="filter-select">
+                                        <option value="">Todos</option>
+                                        <option value="Tiempo completo">Tiempo completo</option>
+                                        <option value="Part-time">Part-time</option>
+                                        <option value="Freelance">Freelance</option>
+                                        <option value="Practica">Práctica</option>
+                                    </select>
+                                </div>
 
-            <!-- Filtro: Modalidad -->
-            <div class="filter-group">
-                <label class="filter-heading" for="filterModalidad">Modalidad</label>
-                <select id="filterModalidad" class="filter-select">
-                    <option value="">Todas</option>
-                    <option value="Presencial">Presencial</option>
-                    <option value="Remoto">Remoto</option>
-                    <option value="Híbrido">Híbrido</option>
-                </select>
-            </div>
+                                <!-- Filtro: Modalidad -->
+                                <div class="filter-group">
+                                    <label class="filter-heading" for="filterModalidad">Modalidad</label>
+                                    <select id="filterModalidad" class="filter-select">
+                                        <option value="">Todas</option>
+                                        <option value="Presencial">Presencial</option>
+                                        <option value="Remoto">Remoto</option>
+                                        <option value="Híbrido">Híbrido</option>
+                                    </select>
+                                </div>
 
-        </div>
+                            </div>
 
-        <!-- Botón Borrar todo - EN LA MISMA FILA -->
-        <div class="filter-actions">
-            <button class="btn-clear-filters" id="clearFilters">Borrar todo</button>
-        </div>
+                            <!-- Botón Borrar todo - EN LA MISMA FILA -->
+                            <div class="filter-actions">
+                                <button class="btn-clear-filters" id="clearFilters">Borrar todo</button>
+                            </div>
 
-    </div>
-</aside>
+                        </div>
+                    </aside>
 
                     <!-- OFERTAS LABORALES -->
                     <section class="jobs-section">
@@ -294,45 +296,45 @@
                      COLUMNA DERECHA: Información Dinámica
                      ======================================== -->
 
-<div style="display: flex; align-items: flex-start; gap: 20px; min-height: 100vh;">
-    <main style="flex: 1;"> </main>
-    <aside id="infoSidebar" class="info-sidebar"  style="width: 350px;">
+                <div style="display: flex; align-items: flex-start; gap: 20px; min-height: 100vh;">
+                    <main style="flex: 1;"> </main>
+                    <aside id="infoSidebar" class="info-sidebar" style="width: 350px;">
 
-    <!-- Logo de la Empresa -->
-    <img src="img/IBGroup.png"
-         alt="Logo Empresa"
-         class="company-logo">
+                        <!-- Logo de la Empresa -->
+                        <img src="img/IBGroup.png"
+                            alt="Logo Empresa"
+                            class="company-logo">
 
 
-    <!-- Nombre de la Empresa -->
-    <h2 class="company-name">Explora Nuestras Ofertas Laborales</h2>
-    <p class="company-subtitle">
-        Como parte de nuestro compromiso con la excelencia,
-        hemos habilitado esta sección de ofertas laborales para profesionales de alto impacto en búsqueda de
-        un nuevo desafío en sectores de infraestructura o tecnología.
-    </p>
+                        <!-- Nombre de la Empresa -->
+                        <h2 class="company-name">Explora Nuestras Ofertas Laborales</h2>
+                        <p class="company-subtitle">
+                            Como parte de nuestro compromiso con la excelencia,
+                            hemos habilitado esta sección de ofertas laborales para profesionales de alto impacto en búsqueda de
+                            un nuevo desafío en sectores de infraestructura o tecnología.
+                        </p>
 
-    <!-- Acciones principales -->
-    <div class="info-sidebar-actions">
-        <button id="btnSubirCVGeneral" class="btn-primary-sidebar" style="border: none; width: 100%; display: block; text-align: center;">
-            Subir CV a base general
-        </button>
-        <button class="btn-secondary-sidebar" onclick="alert('Función de compartir')">Compartir</button>
-    </div>
+                        <!-- Acciones principales -->
+                        <div class="info-sidebar-actions">
+                            <button id="btnSubirCVGeneral" class="btn-primary-sidebar" style="border: none; width: 100%; display: block; text-align: center;">
+                                Subir CV a base general
+                            </button>
+                            <button class="btn-secondary-sidebar" onclick="alert('Función de compartir')">Compartir</button>
+                        </div>
 
-    <!-- Preguntas frecuentes -->
-    <div class="info-sidebar-section">
-        <h4>Preguntas frecuentes</h4>
-        <ul>
-            <li><a href="#" onclick="alert('¿Cómo me postulo?')">¿Cómo me postulo?</a></li>
-            <li><a href="#" onclick="alert('Actualiza tu perfil')">Actualiza tu perfil</a></li>
-            <li><a href="#" onclick="alert('Recomendaciones')">Recomendaciones</a></li>
-            <li><a href="#" onclick="alert('Contacto con soporte')">Contacto con soporte</a></li>
-        </ul>
-    </div>
+                        <!-- Preguntas frecuentes -->
+                        <div class="info-sidebar-section">
+                            <h4>Preguntas frecuentes</h4>
+                            <ul>
+                                <li><a href="#" onclick="alert('¿Cómo me postulo?')">¿Cómo me postulo?</a></li>
+                                <li><a href="#" onclick="alert('Actualiza tu perfil')">Actualiza tu perfil</a></li>
+                                <li><a href="#" onclick="alert('Recomendaciones')">Recomendaciones</a></li>
+                                <li><a href="#" onclick="alert('Contacto con soporte')">Contacto con soporte</a></li>
+                            </ul>
+                        </div>
 
-    </aside>
-</div>
+                    </aside>
+                </div>
 
 
 
@@ -494,4 +496,5 @@
     </script>
 
 </body>
+
 </html>

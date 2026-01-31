@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('perfil', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('usuario_id')->nullable();
+            $table->unsignedBigInteger('usuario_id')->unique()->nullable();
 
             $table->string('carrera', 100)->nullable();
             $table->string('grado', 100)->nullable();
@@ -27,7 +27,6 @@ return new class extends Migration
 
             $table->foreign('usuario_id')
                 ->references('id')
-                ->unique()
                 ->on('users')
                 ->cascadeOnDelete();
 });

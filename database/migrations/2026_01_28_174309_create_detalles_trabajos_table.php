@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('detalles_trabajo', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('trabajo_id')->nullable();
+            $table->unsignedBigInteger('trabajo_id')->unique()->nullable();
 
             $table->enum('modalidad', ['presencial', 'remoto', 'hibrido'])->nullable();
             $table->enum('jornada', ['tiempo_completo', 'medio_tiempo'])->nullable();
@@ -22,7 +22,6 @@ return new class extends Migration
             $table->timestamps();
 
             $table->foreign('trabajo_id')
-                ->unique()
                 ->references('id')
                 ->on('trabajo')
                 ->cascadeOnDelete();

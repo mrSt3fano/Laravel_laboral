@@ -10,11 +10,13 @@ class Historial extends Model
     protected $table = 'historial';
 
     protected $fillable = [
+        'perfil_id',
         'empresa',
         'cargo',
         'sector',
         'fecha_inicio',
-        'fecha_fin'
+        'fecha_fin',
+        'añosExperienciaEspecifica'
     ];
 
     protected $casts = [

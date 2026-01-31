@@ -42,12 +42,13 @@ public function store(Request $request)
             if ($trabajo->id === $trabajoId) {
                 $valu=$trabajo->titulo;
             }}
+
+            $user = Auth::user();
         // 2. Creamos el registro usando la ruta completa del modelo para evitar fallos de importación
         $aplicacion = Aplicacion::create([
             'usuario_id' => auth()->id(),
             'trabajo_id' => $trabajoId,
             'estado'     => 'postulado',
-            'añosExperienciaEspecifica' => 0,
             'mensaje'    => 'Postulación enviada',
         ]);
 

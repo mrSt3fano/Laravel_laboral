@@ -17,14 +17,13 @@ return new class extends Migration
             $table->unsignedBigInteger('trabajo_id')->nullable();
 
             $table->enum('estado', ['postulado', 'aceptado', 'rechazado'])->nullable();
-            $table->unsignedTinyInteger('añosExperienciaEspecifica')->nullable();
+
             $table->text('mensaje')->nullable();
 
             $table->timestamps();
 
             $table->foreign('usuario_id')
                 ->references('id')
-                ->nullable()
                 ->on('users')
                 ->cascadeOnDelete();
 

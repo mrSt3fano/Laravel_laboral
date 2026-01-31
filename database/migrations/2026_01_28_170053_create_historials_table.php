@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('sector', 50)->nullable();
             $table->date('fecha_inicio')->nullable();
             $table->date('fecha_fin')->nullable();
+            $table->unsignedTinyInteger('añosExperienciaEspecifica')->nullable();
 
             $table->timestamps();
 

@@ -20,12 +20,16 @@
                 </div>
             </div>
 
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
+            <!-- <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
                 @include('view-job.SubirCV')
-            </div>
+            </div> -->
 
             <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
                 @include('view-job.formularioA')
+            </div>
+
+            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
+                @include('view-job.Historial')
             </div>
 
 
