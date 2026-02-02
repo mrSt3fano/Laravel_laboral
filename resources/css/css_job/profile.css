@@ -413,15 +413,3 @@
 /* ==========================================
    RESPONSIVE
    ========================================== */
-@media (max-width: 1024px) {
-    .content-grid {
-        grid-template-columns: 1fr !important;
-    }
-
-    .info-sidebar {
-        position: static;
-        margin-top: 2rem;
-    }
-}
-
-

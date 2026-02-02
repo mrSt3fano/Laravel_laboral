@@ -186,4 +186,15 @@ return [
         // 'Example' => App\Facades\Example::class,
     ])->toArray(),
 
+
+    /*
+    |--------------------------------------------------------------------------
+    | Correo administrador
+    |--------------------------------------------------------------------------
+    |
+    | El correo se obtiene del archivo .env para mayor seguridad.Con el nombre de  CORREO_ADMINISTRADOR
+    |
+    */
+    'correo_administrador' => env('CORREO_ADMINISTRADOR' ),
+
 ];
