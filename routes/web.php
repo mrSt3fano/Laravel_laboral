@@ -7,6 +7,8 @@ use App\Http\Controllers\Postulaciones;
 use App\Http\Controllers\Formulario;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Http;
+use App\Http\Controllers\PostulacionController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -75,6 +77,15 @@ Route::get('/test-gemini', function () {
 
     return $response->json();
 });
+;
+
+
+Route::get('/exportar-postulaciones', [PostulacionController::class, 'exportarExcel'])
+    ->name('exportar.postulaciones')
+    ->middleware('auth');
+
+//Route::get('/exportar-postulaciones', [PostulacionController::class, 'exportarExcel'])
+   // ->name('exportar.postulaciones');
 
 
 require __DIR__.'/auth.php';
