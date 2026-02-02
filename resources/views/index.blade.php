@@ -27,20 +27,20 @@
     <title>IBHunters - Executive Search</title>
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
         integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous">
-    </script>
+        </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
         integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous">
-    </script>
+        </script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
         integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous">
-    </script>
+        </script>
 
     <script>
-        $(document).ready(function() {
-            $("ul#menu").click(function() {
+        $(document).ready(function () {
+            $("ul#menu").click(function () {
                 $("#navbarNavDropdown").hide();
             });
-            $("#bn").click(function() {
+            $("#bn").click(function () {
                 $("#navbarNavDropdown").show();
             });
 
@@ -48,10 +48,10 @@
     </script>
 
     <script>
-        $(document).ready(function() {
-            $('.effect').hover(function() {
+        $(document).ready(function () {
+            $('.effect').hover(function () {
                 $(this).addClass('transition');
-            }, function() {
+            }, function () {
                 $(this).removeClass('transition');
             });
         });
@@ -75,31 +75,31 @@
     </script>
 
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
             $(".ver-cont-PMBC").hide(); //Potente Modelo de Búsqueda de Candidatos
             $(".ver-cont-GCC").hide(); //Gran Capacidad Consultiva
             $(".ver-cont-BRS").hide(); //Busqueda con reclutadores en simultaneo
             $(".ver-cont-AC").hide(); //Assessment center
-            $(".mas-infoPMBC").click(function() {
-                $(".ver-cont-PMBC").toggle().attr('href', function(_, currHref) {
+            $(".mas-infoPMBC").click(function () {
+                $(".ver-cont-PMBC").toggle().attr('href', function (_, currHref) {
                     return currHref === '#verMas' ? '#verMas' : '#verMas';
                 });
             });
 
-            $(".mas-infoGCC").click(function() {
-                $(".ver-cont-GCC").toggle().attr('href', function(_, currHref) {
+            $(".mas-infoGCC").click(function () {
+                $(".ver-cont-GCC").toggle().attr('href', function (_, currHref) {
                     return currHref === '#verMas-GCC' ? '#verMas-GCC' : '#verMas-GCC';
                 });
             });
 
-            $(".mas-infoBRS").click(function() {
-                $(".ver-cont-BRS").toggle().attr('href', function(_, currHref) {
+            $(".mas-infoBRS").click(function () {
+                $(".ver-cont-BRS").toggle().attr('href', function (_, currHref) {
                     return currHref === '#verMas-BRS' ? '#verMas-BRS' : '#verMas-BRS';
                 });
             });
 
-            $(".mas-infoAC").click(function() {
-                $(".ver-cont-AC").toggle().attr('href', function(_, currHref) {
+            $(".mas-infoAC").click(function () {
+                $(".ver-cont-AC").toggle().attr('href', function (_, currHref) {
                     return currHref === '#verMas-AC' ? '#verMas-AC' : '#verMas-AC';
                 });
             });
@@ -117,11 +117,10 @@
                 style="background-color:#071e40;">
                 <div class="container">
 
-                    <a class="navbar-brand" href="#"><img src="img/executivesearch.png" width="185"
-                            height="50" class="d-inline-block align-top" alt=""></a>
-                    <button class="navbar-toggler" type="button" data-toggle="" data-target="#navbarNavDropdown"
-                        id="bn" aria-controls="navbarNavDropdown" aria-expanded="false"
-                        aria-label="Toggle navigation">
+                    <a class="navbar-brand" href="#"><img src="img/executivesearch.png" width="185" height="50"
+                            class="d-inline-block align-top" alt=""></a>
+                    <button class="navbar-toggler" type="button" data-toggle="" data-target="#navbarNavDropdown" id="bn"
+                        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
                         <span class="navbar-toggler-icon" id="buttonnav"></span>
                     </button>
                     <div class="collapse navbar-collapse" id="navbarNavDropdown">
@@ -131,7 +130,7 @@
                             <li class="nav-item"><a class="nav-link" href="#metodologia">METODOLOGÍA</a></li>
                             <li class="nav-item"><a class="nav-link" href="#diferencia">¿QUÉ NOS DIFERENCIA?</a></li>
                             <li class="nav-item"><a class="nav-link" href="#contacto">CONTACTO</a></li>
-                            <li class="nav-item px-5"></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ route('jobs.index') }}">TRABAJOS</a></li>
                             <li class="nav-item px-5"></li>
 
                             <li class="nav-item pt-1 text-center"><a href="https://www.facebook.com/ibgcorpoficial/"
@@ -155,10 +154,10 @@
         <div class="carousel-inner">
             <div class="carousel-item active" data-interval="2500"><img src="img/slider2.jpg" class="d-block w-100"
                     alt=""></div>
-            <div class="carousel-item" data-interval="2500"><img src="img/slider3.jpg" class="d-block w-100"
-                    alt=""></div>
-            <div class="carousel-item" data-interval="2500"><img src="img/slider4.jpg" class="d-block w-100"
-                    alt=""></div>
+            <div class="carousel-item" data-interval="2500"><img src="img/slider3.jpg" class="d-block w-100" alt="">
+            </div>
+            <div class="carousel-item" data-interval="2500"><img src="img/slider4.jpg" class="d-block w-100" alt="">
+            </div>
         </div>
     </div>
 
@@ -345,22 +344,22 @@
                         <input type="text" class="form-control inp" name="nombape"
                             pattern="[A-Za-z][a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]{2,48}"
                             title="Ingrese su Nombre y APellido" id="nombape"
-                            placeholder = "Ingrese sus Nombres y Apellidos" required><br>
+                            placeholder="Ingrese sus Nombres y Apellidos" required><br>
                     </div>
 
                     <div class="col-lg-5">
                         <label for="tlfFijo" class="pt-3">Teléfono Fijo</label>
-                        <input type="text" class="form-control inp" id="tlfFijo" name="tlfFijo" minlength="6"
-                            maxlength="9" placeholder= "Ingrese su teléfono fijo"><br>
+                        <input type="text" class="form-control inp" id="tlfFijo" name="tlfFijo" pattern="[0-9]{7,10}"
+                            title="Ingrese solo números del teléfono fijo" maxlength="10" minlength="7"
+                            placeholder="Ingrese su teléfono fijo" required><br>
                     </div>
                     <!-- /1era fila -->
 
                     <!-- 2da fila -->
                     <div class="col-lg-5">
                         <label for="telefono" class="pt-3">Celular</label>
-                        <input type = "tel" class = "form-control inp" id = "telefono" name="telefono"
-                            minlength="9" maxlength="9" placeholder = "Ingrese su Teléfono"
-                            onkeypress="return SoloNumeros(event);"
+                        <input type="text" class="form-control inp" id="telefono" name="telefono" minlength="9"
+                            maxlength="9" placeholder="Ingrese su Teléfono" onkeypress="return SoloNumeros(event);"
                             pattern="[9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]"
                             title="El formato debe ser similar a 946696666" required><br>
                     </div>
@@ -368,7 +367,7 @@
                     <div class="col-lg-5">
                         <label for="email" class="pt-3">Email</label>
                         <input type="email" class="form-control inp" id="email" name="email"
-                            placeholder = "nombre@ejemplo.com" required><br>
+                            placeholder="nombre@ejemplo.com" required><br>
                     </div>
                     <!-- /2da fila -->
 
@@ -376,7 +375,7 @@
                     <div class="col-lg-5">
                         <label for="empresa" class="pt-3">Empresa</label>
                         <input type="empresa" class="form-control inp" id="empresa" name="empresa"
-                            placeholder = "Ingrese el nombre de su empresa" required><br>
+                            placeholder="Ingrese el nombre de su empresa" required><br>
                     </div>
 
 
@@ -397,22 +396,24 @@
                     <!-- 4ta fila -->
                     <div class="col-lg-5">
                         <label for="ruc" class="pt-3">RUC</label>
-                        <input type="text" class="form-control inp" id="ruc" name="ruc" maxlength="11"
-                            minlength="11" placeholder = "Ingrese el número RUC de su empresa" required><br>
+                        <input type="text" class="form-control inp" id="ruc" name="ruc" maxlength="11" minlength="11"
+                            pattern="[0-9]{11}" title="Ingrese un RUC válido de 11 dígitos"
+                            placeholder="Ingrese el número RUC de su empresa" onkeypress="return SoloNumeros(event);"
+                            required><br>
                     </div>
 
 
                     <div class="col-lg-5">
                         <label for="cargo" class="pt-3">Cargo</label>
                         <input type="text" class="form-control inp" id="cargo" name="cargo" minlength="3"
-                            placeholder = "Ingrese su cargo" required><br>
+                            placeholder="Ingrese su cargo" required><br>
                     </div>
 
                     <!-- 5ta fila -->
                     <div class="col-lg-5">
                         <label for="cntPuestos" class="pt-3">Cantidad de puestos a buscar</label>
-                        <input type="text" class="form-control inp" id="cntPuestos" minlength="1"
-                            name="cntPuestos" placeholder = "Ingrese la cantidad de puestos a buscar"><br>
+                        <input type="number" class="form-control inp" id="cntPuestos" minlength="1" name="cntPuestos"
+                            placeholder="Ingrese la cantidad de puestos a buscar" required><br>
                     </div>
 
 
@@ -437,8 +438,7 @@
                         <br>
 
                         <div class="col text-center">
-                            <span class="help-block"><button id="submit" type="submit" name="submit"
-                                    value="Enviar"
+                            <span class="help-block"><button id="submit" type="submit" name="submit" value="Enviar"
                                     class="btn btn-warning btn-lg marginlastmin justify-content-center"> <span
                                         class="glyphicon icon-envelope"></span> <strong>
                                         Enviar</strong></button></span>
@@ -468,8 +468,8 @@
                     <div class="text-center"><br>
                         <a href="https://www.facebook.com/ibgcorpoficial/"><span class="fab fa-facebook"
                                 style="color:#FFFFFF;"></span></a>&nbsp;&nbsp;&nbsp;
-                        <a href="https://www.linkedin.com/company/corporacion-ibgroup/"><span
-                                class="fab fa-linkedin-in" style="color:#FFFFFF;"></span></a>&nbsp;&nbsp;&nbsp;
+                        <a href="https://www.linkedin.com/company/corporacion-ibgroup/"><span class="fab fa-linkedin-in"
+                                style="color:#FFFFFF;"></span></a>&nbsp;&nbsp;&nbsp;
                         <a href="https://twitter.com/IBGroupConsulto"><span class="fab fa-twitter"
                                 style="color:#FFFFFF;"></span></a>
                         <!--<a href="https://fab.com"><span class="fab fa-youtube"></span></a>-->

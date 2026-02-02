@@ -19,7 +19,7 @@ class MessageRecive extends Mailable
     public function __construct($mensaje)
     {
         //
-        $this->mensaje=$mensaje;    
+        $this->mensaje = $mensaje;
     }
 
     /**
@@ -30,8 +30,8 @@ class MessageRecive extends Mailable
     public function build()
     {
         return $this
-            ->from('your-email@example.com', 'Your Name') // Especifica la dirección del remitente y el nombre
-            ->subject('Message Recive')
+            // ->from(address: 'your-email@example.com', 'Your Name')
+            ->subject('Message Received')
             ->view('emails.message-recive');
-    }
+            }
 }

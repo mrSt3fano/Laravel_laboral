@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Portal de Empleo - Encuentra tu trabajo ideal</title>
+
+    <!-- Vite Assets -->
+    @vite([
+    'resources/css/css_job/main.css',
+    'resources/css/css_job/filters.css',
+    'resources/css/css_job/profile.css',
+
+    'resources/js/js-data-job/jobs-sample.js',
+
+    'resources/js/js-job/app.js',
+    'resources/js/js-job/filters.js',
+    'resources/js/js-job/jobs.js',
+    'resources/js/js-job/jobs-info.js',
+    'resources/js/js-job/profile.js',
+    'resources/js/js-job/cv-upload.js'
+    ])
+</head>
+
+<body>
+
+    <!-- ========================================
+         HEADER / NAVBAR - ESTILO MANDOMEDIO
+         ======================================== -->
+    <header class="main-header">
+        <nav class="navbar fixed-top navbar-expand-lg navbar-dark scrolling-navbar"
+            style="background-color:#071e40;">
+            <div class="container">
+                <div class="header-content">
+                    <!-- Logo -->
+                    <a class="navbar-brand" href="/"><img src="img/executivesearch.png" width="185" height="50"
+                            class="d-inline-block align-top" alt=""></a>
+
+
+
+
+                    @if (Route::has('login'))
+
+                    <nav class="flex items-center justify-end gap-4">
+                        @auth
+
+
+                        <!-- Navegación derecha -->
+                        <nav class="header-nav">
+                            <button class="notifications-btn" id="notificationsBtn">
+
+                            </button>
+
+                            <!-- Mini Perfil Dropdown -->
+                            <div class="profile-dropdown" id="profileDropdown">
+                                <button class="profile-btn" id="profileBtn">
+                                    <span class="profile-name">Hola {{ Auth::user()->name }}</span>
+                                    <span class="icon-arrow">▼</span>
+                                </button>
+
+                                <!-- Dropdown Menu -->
+                                <div class="profile-menu" id="profileMenu">
+                                    <div class="profile-header">
+                                        <img src="img\AA1C6n0P.png" alt="Perfil">
+                                        <div class="profile-info">
+                                            <strong>{{ Auth::user()->name }}</strong>
+                                            <span>{{ Auth::user()->email }}</span>
+                                        </div>
+                                    </div>
+                                    <ul class="profile-options">
+                                        <li>
+                                            <a href="#" data-section="postulaciones">
+                                                Mis Postulaciones
+                                                <span class="count">0</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#" data-section="favoritos">
+                                                Mis Favoritos
+                                                <span class="count">0</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <x-dropdown-link :href="route('notificaciones')">
+                                                {{ __('Mis alertas') }}
+                                            </x-dropdown-link>
+                                        </li>
+                                        <li>
+                                            <x-dropdown-link :href="route('chat.app')">
+                                                {{ __('Mi CV con IA') }}
+                                            </x-dropdown-link>
+
+                                        </li>
+                                        <li class="divider"></li>
+                                        <!-- <li>
+                                                <a href="#" data-section="configuracion">
+                                                    <span class="icon">⚙️</span>
+                                                    Configuración
+                                                </a>
+                                            </li> -->
+                                        <li>
+                                            <x-dropdown-link :href="route('profile.edit')">
+                                                {{ __('Actualizar mis datos') }}
+                                            </x-dropdown-link>
+
+                                        </li>
+                                        <li>
+                                            <form method="POST" action="{{ route('logout') }}">
+                                                @csrf
+
+                                                <x-dropdown-link :href="route('logout')"
+                                                    onclick="event.preventDefault();
+                                                                        this.closest('form').submit();">
+                                                    {{ __('Cerrar Sesión') }}
+                                                </x-dropdown-link>
+                                            </form>
+                                        </li>
+
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </nav>
+
+
+                        @else
+                        <a href="{{ route('login') }}">
+                            <span class="profile-btn">Iniciar sesión</span>
+                        </a>
+
+                        <!-- <a
+                            href="{{ route('login') }}"
+                            class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] text-[#1b1b18] border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal"
+                        >
+                            Iniciar sesión
+                        </a> -->
+                        @if (Route::has('register'))
+                        <a href="{{ route('register') }}"
+                            class="profile-btn">
+                            Regístrate
+                        </a>
+
+                        <!-- <div class="profile-dropdown" id="profileDropdown">
+                                    <button class="profile-btn" id="profileBtn">
+                                       <span class="profile-name">Registrarse</span>
+                                    </button>
+                                </div> -->
+                        @endif
+                        @endauth
+                    </nav>
+                    @endif
+
+
+
+
+
+
+
+
+
+
+
+                </div>
+            </div>
+        </nav>
+
+
+    </header>
+
+    <!-- ========================================
+         CONTENIDO PRINCIPAL - LAYOUT 2 COLUMNAS
+         ======================================== -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-grid">
+
+                <!-- ========================================
+                     COLUMNA IZQUIERDA: Filtros + Ofertas
+                     ======================================== -->
+                <div>
+
+                    <!-- FILTROS HORIZONTALES CON DROPDOWNS -->
+                    <aside class="filters-sidebar">
+                        <h3 class="filters-title">Filtrar por:</h3>
+
+                        <div style="display: flex; gap: 1rem; align-items: end; flex-wrap: wrap;">
+
+                            <div class="filters-container" style="flex: 1;">
+
+                                <!-- Filtro: Ubicación -->
+                                <div class="filter-group">
+                                    <label class="filter-heading" for="filterUbicacion">Ubicación</label>
+                                    <select id="filterUbicacion" class="filter-select">
+                                        <option value="">Todas</option>
+                                        <option value="Lima">Lima</option>
+                                        <option value="Arequipa">Arequipa</option>
+                                        <option value="Cusco">Cusco</option>
+                                        <option value="Piura">Piura</option>
+                                        <option value="Trujillo">Trujillo</option>
+                                    </select>
+                                </div>
+
+                                <!-- Filtro: Área -->
+                                <div class="filter-group">
+                                    <label class="filter-heading" for="filterArea">Área</label>
+                                    <select id="filterArea" class="filter-select">
+                                        <option value="">Todas</option>
+                                        <option value="ventas">Ventas</option>
+                                        <option value="callcenter">CallCenter/Telemercadeo</option>
+                                        <option value="atencion">Atención a clientes</option>
+                                        <option value="almacen">Almacén/Logística</option>
+                                        <option value="produccion">Producción/Operarios</option>
+                                        <option value="administracion">Administración/Oficina</option>
+                                    </select>
+                                </div>
+
+                                <!-- Filtro: Tipo de empleo -->
+                                <div class="filter-group">
+                                    <label class="filter-heading" for="filterTipo">Empleo</label>
+                                    <select id="filterTipo" class="filter-select">
+                                        <option value="">Todos</option>
+                                        <option value="Tiempo completo">Tiempo completo</option>
+                                        <option value="Part-time">Part-time</option>
+                                        <option value="Freelance">Freelance</option>
+                                        <option value="Practica">Práctica</option>
+                                    </select>
+                                </div>
+
+                                <!-- Filtro: Modalidad -->
+                                <div class="filter-group">
+                                    <label class="filter-heading" for="filterModalidad">Modalidad</label>
+                                    <select id="filterModalidad" class="filter-select">
+                                        <option value="">Todas</option>
+                                        <option value="Presencial">Presencial</option>
+                                        <option value="Remoto">Remoto</option>
+                                        <option value="Híbrido">Híbrido</option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+                            <!-- Botón Borrar todo - EN LA MISMA FILA -->
+                            <div class="filter-actions">
+                                <button class="btn-clear-filters" id="clearFilters">Borrar todo</button>
+                            </div>
+
+                        </div>
+                    </aside>
+
+                    <!-- OFERTAS LABORALES -->
+                    <section class="jobs-section">
+
+                        <!-- Header de resultados (oculto en CSS) -->
+                        <div class="jobs-header">
+                            <div class="results-info">
+                                <h2 id="resultsCount">0 ofertas encontradas</h2>
+                            </div>
+                            <div class="sort-options">
+                                <label for="sortBy">Ordenar por:</label>
+                                <select id="sortBy">
+                                    <option value="relevancia">Relevancia</option>
+                                    <option value="fecha">Más recientes</option>
+                                    <option value="salario">Salario</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Lista de ofertas laborales -->
+                        <div class="jobs-list" id="jobsList">
+                            <!-- Las ofertas se generarán dinámicamente con JavaScript -->
+                        </div>
+
+                        <!-- Mensaje cuando no hay resultados -->
+                        <div class="no-results" id="noResults" style="display: none;">
+                            <div class="no-results-content">
+                                <span class="icon">🔍</span>
+                                <h3>No se encontraron ofertas</h3>
+                                <p>Intenta ajustar tus filtros de búsqueda</p>
+                            </div>
+                        </div>
+
+                        <!-- Botón cargar más -->
+                        <div class="load-more-container">
+                            <button class="btn-load-more" id="loadMoreJobs">
+                                Cargar más ofertas
+                                <span class="icon">▼</span>
+                            </button>
+                        </div>
+                    </section>
+
+                </div>
+
+                <!-- ========================================
+                     COLUMNA DERECHA: Información Dinámica
+                     ======================================== -->
+
+                <div style="display: flex; align-items: flex-start; gap: 20px; min-height: 100vh;">
+                    <main style="flex: 1;"> </main>
+                    <aside id="infoSidebar" class="info-sidebar" style="width: 350px;">
+
+                        <!-- Logo de la Empresa -->
+                        <img src="img/IBGroup.png"
+                            alt="Logo Empresa"
+                            class="company-logo">
+
+
+                        <!-- Nombre de la Empresa -->
+                        <h2 class="company-name">Explora Nuestras Ofertas Laborales</h2>
+                        <p class="company-subtitle">
+                            Como parte de nuestro compromiso con la excelencia,
+                            hemos habilitado esta sección de ofertas laborales para profesionales de alto impacto en búsqueda de
+                            un nuevo desafío en sectores de infraestructura o tecnología.
+                        </p>
+
+                        <!-- Acciones principales -->
+                        <div class="info-sidebar-actions">
+                            <button id="btnSubirCVGeneral" class="btn-primary-sidebar" style="border: none; width: 100%; display: block; text-align: center;">
+                                Subir CV a base general
+                            </button>
+                            <button class="btn-secondary-sidebar" onclick="alert('Función de compartir')">Compartir</button>
+                        </div>
+
+                        <!-- Preguntas frecuentes -->
+                        <div class="info-sidebar-section">
+                            <h4>Preguntas frecuentes</h4>
+                            <ul>
+                                <li><a href="#" onclick="alert('¿Cómo me postulo?')">¿Cómo me postulo?</a></li>
+                                <li><a href="#" onclick="alert('Actualiza tu perfil')">Actualiza tu perfil</a></li>
+                                <li><a href="#" onclick="alert('Recomendaciones')">Recomendaciones</a></li>
+                                <li><a href="#" onclick="alert('Contacto con soporte')">Contacto con soporte</a></li>
+                            </ul>
+                        </div>
+
+                    </aside>
+                </div>
+
+
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================
+         MODAL DE APLICACIÓN (con CV Upload)
+         ======================================== -->
+    <div class="modal" id="applyModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Aplicar a la oferta</h3>
+                <button class="modal-close" id="closeModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <!-- Información de la oferta seleccionada -->
+                <div class="apply-job-info" id="applyJobInfo">
+                    <!-- Se llenará dinámicamente -->
+                </div>
+
+                <!-- Componente de carga de CV (integrado) -->
+                <div class="cv-upload-section">
+                    <h4>Sube tu CV</h4>
+                    <p class="subtitle">Formatos aceptados: PDF, DOC, DOCX (máx. 5MB)</p>
+
+                    <!-- Área de carga -->
+                    <div class="upload-area" id="uploadArea">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                        </svg>
+                        <p class="upload-text">
+                            <strong>Haz clic para seleccionar</strong> o arrastra tu CV aquí
+                        </p>
+                        <input type="file" id="cvFileInput" accept=".pdf,.doc,.docx">
+                    </div>
+
+                    <!-- Vista previa del archivo -->
+                    <div class="file-preview" id="cvFilePreview" style="display: none;">
+                        <div class="file-info">
+                            <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            <div class="file-details">
+                                <p class="file-name" id="cvFileName"></p>
+                                <p class="file-size" id="cvFileSize"></p>
+                            </div>
+                            <button class="remove-btn" id="removeCvBtn">✕</button>
+                        </div>
+
+                        <!-- Barra de progreso -->
+                        <div class="progress-container" id="cvProgressContainer" style="display: none;">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="cvProgressFill"></div>
+                            </div>
+                            <p class="progress-text" id="cvProgressText">0%</p>
+                        </div>
+                    </div>
+
+                    <!-- Mensaje de error/éxito -->
+                    <div class="message" id="cvMessage"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" id="cancelApply">Cancelar</button>
+                <button class="btn-submit" id="submitApplication" disabled>Enviar Postulación</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         SECCIONES DE PERFIL (Postulaciones, Favoritos)
+         ======================================== -->
+    <section class="profile-section" id="postulacionesSection" style="display: none;">
+        <div class="container">
+            <div class="section-header">
+                <h2>📄 Mis Postulaciones</h2>
+                <button class="close-section">✕</button>
+            </div>
+            <div class="section-content">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </section>
+
+    <section class="profile-section" id="favoritosSection" style="display: none;">
+        <div class="container">
+            <div class="section-header">
+                <h2>⭐ Mis Favoritos</h2>
+                <button class="close-section">✕</button>
+            </div>
+            <div class="section-content">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         FOOTER (OPCIONAL)
+         ======================================== -->
+    <footer class="main-footer" style="background: #1f2937; color: white; padding: 3rem 0; margin-top: 4rem;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                <div>
+                    <h3 style="font-size: 1.25rem; font-weight: bold; margin-bottom: 1rem;">JobPortal</h3>
+                    <p style="color: #9ca3af; font-size: 0.875rem;">
+                        Tu directorio de empleos. Encuentra y conecta con las mejores oportunidades laborales.
+                    </p>
+                </div>
+                <div>
+                    <h4 style="font-weight: 600; margin-bottom: 1rem;">Enlaces Rápidos</h4>
+                    <ul style="list-style: none; padding: 0; color: #9ca3af; font-size: 0.875rem;">
+                        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Acerca de</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Contacto</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Términos de Uso</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Privacidad</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-weight: 600; margin-bottom: 1rem;">Contacto</h4>
+                    <ul style="list-style: none; padding: 0; color: #9ca3af; font-size: 0.875rem;">
+                        <li style="margin-bottom: 0.5rem;">Email: info@jobportal.com</li>
+                        <li style="margin-bottom: 0.5rem;">Teléfono: +51 999 888 777</li>
+                        <li style="margin-bottom: 0.5rem;">Dirección: Lima, Perú</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="border-top: 1px solid #374151; margin-top: 2rem; padding-top: 1.5rem; text-align: center; color: #6b7280; font-size: 0.875rem;">
+                <p>&copy; 2025 JobPortal. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================
+         SCRIPT DE DEBUG (TEMPORAL)
+         ======================================== -->
+    <script>
+        // DEBUG: Verificar estado del DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('----------------views/view-job/jobs.blade.php-------------------');
+            console.log('🔍 DEBUG - Verificando DOM:');
+            console.log('Filtro Ubicación:', !!document.getElementById('filterUbicacion'));
+            console.log('Filtro Área:', !!document.getElementById('filterArea'));
+            console.log('Filtro Tipo:', !!document.getElementById('filterTipo'));
+            console.log('Filtro Modalidad:', !!document.getElementById('filterModalidad'));
+
+            // Verificar que los dropdowns existan
+            const filterUbicacion = document.getElementById('filterUbicacion');
+            if (filterUbicacion) {
+                console.log('✅ Dropdown Ubicación encontrado');
+            } else {
+                console.error('❌ No se encontró dropdown de Ubicación');
+            }
+
+            console.log('----------------views/view-job/jobs.blade.php-------------------');
+        });
+    </script>
+
+</body>
+
+</html>
