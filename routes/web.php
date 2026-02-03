@@ -33,7 +33,7 @@ Route::put('/reenvia',[Formulario::class,'store']);
 Route::put('/reenvia2',[Formulario::class,'store2']);
 
 
-Route::get('/login1', function () {
+Route::get('/notificaciones', function () {
     return view('notificaciones');
 })->middleware(['auth', 'verified'])->name('notificaciones');
 
@@ -50,10 +50,6 @@ Route::get('/trabajos',function(){
 
 Route::post('/',[EnvioController::class,'store'])->name('contact');
 Route::get('/LectorIA',ChatApp::class)->name("chat.app");
-
-Route::get('/Subir',function(){
-    return view('view-job.SubirCV');
-})->name("subir.cv");
 
 
 Route::get('/test-gemini', function () {
