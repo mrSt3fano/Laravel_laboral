@@ -58,7 +58,7 @@ class User extends Authenticatable
 
 /** Relaciones */
 
-    //relacion N:1 con ubicacion
+    //relacion 1:1 con ubicacion
     public function ubicacion(): BelongsTo
     {
         return $this->belongsTo(Ubicacion::class, 'id_ubicacion','id');
@@ -80,6 +80,12 @@ class User extends Authenticatable
     public function aplicaciones(): HasMany
     {
         return $this->hasMany(Aplicacion::class, 'usuario_id');
+    }
+
+    //relacion 1:N con trabajo
+    public function trabajo():HasMany
+    {
+        return $this->hasMany(Trabajo::class,'usuario_id','id');
     }
 
 

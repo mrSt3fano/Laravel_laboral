@@ -19,7 +19,8 @@ class Trabajo extends Model
         'area',
         'web',
         'numContacto',
-        'estado'
+        'estado',
+        'usuario_id'
     ];
 
     //relacion 1:1 con detallestrabajo
@@ -32,5 +33,11 @@ class Trabajo extends Model
     public function aplicaciones(): HasMany
     {
         return $this->hasMany(Aplicacion::class, 'trabajo_id','id');
+    }
+
+    //relacion N:1 con user
+    public function usuarios():BelongsTo
+    {
+        return $this->belongsTo(User::class,'usuario_id','id');
     }
 }

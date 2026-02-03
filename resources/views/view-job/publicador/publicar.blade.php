@@ -1,70 +1,112 @@
-<x-slot name="header">
-    <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-        Postulación a Vacante
-    </h2>
-    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Nombre del Usuario</p>
-</x-slot>
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Panel de Administración de Vacantes') }}
+        </h2>
+        </h2 </x-slot>
 
-<div class="py-10 max-w-4xl mx-auto px-4">
-    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-8 flex flex-col md:flex-row gap-6 items-start">
-        <div class="w-20 h-20 bg-gray-200 rounded-xl flex items-center justify-center text-gray-400 font-bold">LOGO</div>
-        <div class="flex-1">
-            <div class="flex items-center gap-2 mb-1">
-                <span class="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded-md uppercase">Presencial</span>
-                <span class="px-2 py-1 bg-red-100 text-red-700 text-xs font-bold rounded-md uppercase">Urgente</span>
-            </div>
-            <h1 class="text-2xl font-black text-gray-900">Desarrollador Web Junior</h1>
-            <p class="text-lg font-medium text-blue-600">Empresa de Tecnología S.A.</p>
-            <div class="flex gap-4 mt-2 text-sm text-gray-500 font-medium">
-                <span>Lima, Perú</span>
-                <span>S/. 2,500 - S/. 3,000</span>
-            </div>
-        </div>
-    </div>
+        <form method="POST" action="/publicar" enctype="multipart/form-data" class="space-y-8">
+            @csrf
+            @method('POST')
+            <div class="py-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white overflow-hidden shadow-xl sm:rounded-2xl border border-gray-100 p-8">
 
-    <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 space-y-10">
+                    <div class="mb-10">
+                        <h2 class="font-black text-2xl text-gray-900 tracking-tight uppercase">Configuración de Nueva Oferta</h2>
+                        <p class="text-sm text-gray-500 mt-1">Complete los campos informativos para previsualizar la publicación en el portal.</p>
+                    </div>
 
-        <section class="space-y-6">
-            <div class="border-b border-gray-100 pb-3 flex items-center gap-3">
-                <div class="w-2 h-8 bg-blue-600 rounded-full"></div>
-                <h3 class="text-xl font-extrabold text-gray-800">Identificación y Residencia</h3>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="flex flex-col">
-                    <label class="text-sm font-bold text-gray-700 mb-2 uppercase">Apellidos Completos:</label>
-                    <input type="text" placeholder="Ej: Pérez García" class="rounded-xl border-gray-200 bg-gray-50 py-3">
+                    <div class="space-y-12">
+                        <section class="space-y-6">
+                            <div class="border-b border-gray-100 pb-3 flex items-center gap-3">
+                                <div class="w-1.5 h-6 bg-blue-600 rounded-full"></div>
+                                <h3 class="text-lg font-extrabold text-gray-800 uppercase tracking-wider">Información de la Vacante</h3>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div class="flex flex-col md:col-span-2">
+                                    <label class="text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Título del Empleo:</label>
+                                    <input type="text" placeholder="Ej: Desarrollador Backend Senior"
+                                        class="rounded-xl border-gray-200 bg-gray-50 text-gray-400 py-3 shadow-sm"
+                                        id="ubicacion" name="ubicacion">
+                                </div>
+
+                                <div class="flex flex-col md:col-span-2">
+                                    <label class="text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Descripción del Puesto:</label>
+                                    <textarea rows="4" placeholder="Detalle las responsabilidades y requisitos..."
+                                        class="rounded-xl border-gray-200 bg-gray-50 text-gray-400  shadow-sm"
+                                        id="descripcion" name="descripcion"></textarea>
+                                </div>
+
+                                <div class="flex flex-col">
+                                    <label class="text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Ubicación (Sede):</label>
+                                    <input type="text" placeholder="Lima, Perú"
+                                        class="rounded-xl border-gray-200 bg-gray-50 text-gray-400  py-3 shadow-sm"
+                                        id="ubicacion" name="ubicacion">
+                                </div>
+
+                                <div class="flex flex-col">
+                                    <label class="text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Área / Departamento:</label>
+                                    <input type="text" placeholder="Tecnología e Innovación"
+                                        class="rounded-xl border-gray-200 bg-gray-50 text-gray-400  py-3 shadow-sm"
+                                        id="area" name="area">
+                                </div>
+
+                                <div class="flex flex-col">
+                                    <label class="text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Sitio Web Corporativo:</label>
+                                    <input type="text" placeholder="https://empresa.com"
+                                        class="rounded-xl border-gray-200 bg-gray-50 text-gray-400  py-3 shadow-sm"
+                                        id="web" name="web">
+                                </div>
+
+                                <div class="flex flex-col">
+                                    <label class="text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Número de Contacto:</label>
+                                    <input type="text" placeholder="+51 999 000 000"
+                                        class="rounded-xl border-gray-200 bg-gray-50 text-gray-400  py-3 shadow-sm"
+                                        id="numContacto" name="numContacto">
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="space-y-6">
+                            <div class="border-b border-gray-100 pb-3 flex items-center gap-3">
+                                <div class="w-1.5 h-6 bg-green-500 rounded-full"></div>
+                                <h3 class="text-lg font-extrabold text-gray-800 uppercase tracking-wider">Configuración de Jornada</h3>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                <div class="flex flex-col">
+                                    <label for="modalidad" class="text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Modalidad:</label>
+                                    <select name="modalidad" id="modalidad" class="rounded-xl border-gray-200 bg-white text-gray-700 py-3 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                                        <option value="presencial">Presencial</option>
+                                        <option value="remoto">Remoto</option>
+                                        <option value="hibrido">Hibrido</option>
+                                    </select>
+                                </div>
+
+                                <div class="flex flex-col">
+                                    <label for="jornada" class="text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Jornada Laboral:</label>
+                                    <select name="jornada" id="jornada" class="rounded-xl border-gray-200 bg-white text-gray-700 py-3 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                                        <option value="tiempo_completo">Tiempo Completo</option>
+                                        <option value="medio_tiempo">Medio Tiempo</option>
+                                    </select>
+                                </div>
+
+                                <div class="flex flex-col">
+                                    <label for="fechaPublicacion" class="text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Fecha de Publicación:</label>
+                                    <input type="date" name="fechaPublicacion" id="fechaPublicacion"
+                                        class="rounded-xl border-gray-200 bg-white text-gray-700 py-3 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                            </div>
+                        </section>
+
+                        <div class="flex justify-end pt-4">
+                            <button type="submit" class="px-8 py-3 bg-blue-600 text-white font-bold rounded-xl shadow-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-200 transition-all transform active:scale-95">
+                                Publicar Oferta
+                            </button>
+                        </div>
+                    </div>
                 </div>
-                <div class="flex flex-col">
-                    <label class="text-sm font-bold text-gray-700 mb-2 uppercase">Distrito Actual:</label>
-                    <input type="text" placeholder="Ej: Miraflores" class="rounded-xl border-gray-200 bg-gray-50 py-3">
-                </div>
             </div>
-        </section>
-
-        <section class="space-y-6">
-            <div class="border-b border-gray-100 pb-3 flex items-center gap-3">
-                <div class="w-2 h-8 bg-green-500 rounded-full"></div>
-                <h3 class="text-xl font-extrabold text-gray-800">Medios de Contacto</h3>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="flex flex-col">
-                    <label class="text-sm font-bold text-gray-700 mb-2 uppercase">Número de Celular:</label>
-                    <input type="tel" placeholder="999888777" class="rounded-xl border-gray-200 bg-gray-50 py-3">
-                </div>
-                <div class="flex flex-col">
-                    <label class="text-sm font-bold text-gray-700 mb-2 uppercase">LinkedIn:</label>
-                    <input type="text" placeholder="https://linkedin.com/in/usuario" class="rounded-xl border-gray-200 bg-gray-50 py-3">
-                </div>
-            </div>
-        </section>
-
-        <div class="flex flex-col gap-4 pt-6">
-            <button class="w-full py-4 bg-blue-600 text-white text-lg font-black rounded-2xl shadow-lg uppercase tracking-widest">
-                Enviar mi Postulación
-            </button>
-            <p class="text-center text-xs text-gray-400 font-medium">
-                Al postular, tus datos serán compartidos con el equipo de reclutamiento.
-            </p>
-        </div>
-    </div>
-</div>
+        </form>
+</x-app-layout>

@@ -22,7 +22,7 @@ return new class extends Migration
             $table->foreign('usuario_id')
                 ->references('id')
                 ->on('users')
-                ->cascadeOnDelete();
+                ->cascadeOnDelete();//para que si se elimina el usuario se eliminen sus datos de contactos
 });
 
     }
