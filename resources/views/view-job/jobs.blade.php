@@ -7,6 +7,9 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Portal de Empleo - Encuentra tu trabajo ideal</title>
 
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.1/css/all.min.css">
+
     <!-- Vite Assets -->
     @vite([
     'resources/css/css_job/main.css',
@@ -22,48 +25,69 @@
     'resources/js/js-job/profile.js',
     'resources/js/js-job/cv-upload.js'
     ])
+    
+    <style>
+        /* Variables CSS */
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-700: #374151;
+            --gray-900: #111827;
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            padding-top: 60px;
+        }
+    </style>
 </head>
 
 <body>
 
     <!-- ========================================
-         HEADER / NAVBAR - ESTILO MANDOMEDIO
+         HEADER / NAVBAR - ESTILO COMPACTO
          ======================================== -->
     <header class="main-header">
-        <nav class="navbar fixed-top navbar-expand-lg navbar-dark scrolling-navbar"
-            style="background-color:#071e40;">
-            <div class="container">
-                <div class="header-content">
-                    <!-- Logo -->
-                    <a class="navbar-brand" href="/"><img src="img/executivesearch.png" width="185" height="50"
-                            class="d-inline-block align-top" alt=""></a>
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <a class="navbar-brand" href="/" style="min-width: 200px;">
+                    <img src="img/executivesearch.png" width="180" height="45" class="d-inline-block align-top" alt="">
+                </a>
 
+                <!-- Menú de navegación - Centro -->
+                <nav style="flex: 1; display: flex; justify-content: center;">
+                    <ul style="list-style: none; display: flex; gap: 1.5rem; margin: 0; padding: 0; align-items: center; flex-wrap: nowrap;">
+                        <li><a href="/#" style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">INICIO</a></li>
+                        <li><a href="/#nosotros" style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">NOSOTROS</a></li>
+                        <li><a href="/#metodologia" style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">METODOLOGÍA</a></li>
+                        <li><a href="/#diferencia" style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">¿QUÉ NOS DIFERENCIA?</a></li>
+                        <li><a href="/#contacto" style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">CONTACTO</a></li>
+                        <li><a href="{{ route('jobs.index') }}" style="color: #3b82f6; text-decoration: none; font-weight: 600; font-size: 0.85rem; white-space: nowrap;">TRABAJOS</a></li>
+                    </ul>
+                </nav>
 
-
-
+                <!-- Navegación derecha -->
+                <nav class="header-nav" style="gap: 1rem; flex-shrink: 0;">
                     @if (Route::has('login'))
-
-                    <nav class="flex items-center justify-end gap-4">
                         @auth
-
-
-                        <!-- Navegación derecha -->
-                        <nav class="header-nav">
-                            <button class="notifications-btn" id="notificationsBtn">
-
-                            </button>
-
-                            <!-- Mini Perfil Dropdown -->
-                            <div class="profile-dropdown" id="profileDropdown">
-                                <button class="profile-btn" id="profileBtn">
-                                    <span class="profile-name">Hola {{ Auth::user()->name }}</span>
+                            <!-- Dropdown de perfil -->
+                            <div class="profile-dropdown" id="profileDropdown" style="position: relative;">
+                                <button class="profile-btn" id="profileBtn" style="color: var(--gray-700); font-size: 0.85rem;">
+                                    <span class="profile-name">{{ Auth::user()->name }}</span>
                                     <span class="icon-arrow">▼</span>
                                 </button>
 
                                 <!-- Dropdown Menu -->
                                 <div class="profile-menu" id="profileMenu">
                                     <div class="profile-header">
-                                        <img src="img\AA1C6n0P.png" alt="Perfil">
+                                        <img src="img/AA1C6n0P.png" alt="Perfil">
                                         <div class="profile-info">
                                             <strong>{{ Auth::user()->name }}</strong>
                                             <span>{{ Auth::user()->email }}</span>
@@ -83,74 +107,61 @@
                                             </a>
                                         </li>
                                         <li>
-                                            <x-dropdown-link :href="route('notificaciones')">
-                                                {{ __('Mis alertas') }}
-                                            </x-dropdown-link>
+                                            <a href="{{ route('notificaciones') }}">
+                                                Mis alertas
+                                            </a>
                                         </li>
                                         <li>
-                                            <x-dropdown-link :href="route('chat.app')">
-                                                {{ __('Mi CV con IA') }}
-                                            </x-dropdown-link>
-
+                                            <a href="{{ route('chat.app') }}">
+                                                Mi CV con IA
+                                            </a>
                                         </li>
                                         <li class="divider"></li>
-                                        <!-- <li>
-                                                <a href="#" data-section="configuracion">
-                                                    <span class="icon">⚙️</span>
-                                                    Configuración
-                                                </a>
-                                            </li> -->
                                         <li>
-                                            <x-dropdown-link :href="route('profile.edit')">
-                                                {{ __('Actualizar mis datos') }}
-                                            </x-dropdown-link>
-
+                                            <a href="{{ route('profile.edit') }}">
+                                                Actualizar mis datos
+                                            </a>
                                         </li>
                                         <li>
-                                            <form method="POST" action="{{ route('logout') }}">
+                                            <form method="POST" action="{{ route('logout') }}" style="display: inline;">
                                                 @csrf
-
-                                                <x-dropdown-link :href="route('logout')"
-                                                    onclick="event.preventDefault();
-                                                                        this.closest('form').submit();">
-                                                    {{ __('Cerrar Sesión') }}
-                                                </x-dropdown-link>
+                                                <a href="{{ route('logout') }}" onclick="event.preventDefault(); this.closest('form').submit();">
+                                                    Cerrar Sesión
+                                                </a>
                                             </form>
                                         </li>
-
-
                                     </ul>
                                 </div>
                             </div>
-                        </nav>
-
-
                         @else
-                        <a href="{{ route('login') }}">
-                            <span class="profile-btn">Iniciar sesión</span>
-                        </a>
-
-                        <!-- <a
-                            href="{{ route('login') }}"
-                            class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] text-[#1b1b18] border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal"
-                        >
-                            Iniciar sesión
-                        </a> -->
-                        @if (Route::has('register'))
-                        <a href="{{ route('register') }}"
-                            class="profile-btn">
-                            Regístrate
-                        </a>
-
-                        <!-- <div class="profile-dropdown" id="profileDropdown">
-                                    <button class="profile-btn" id="profileBtn">
-                                       <span class="profile-name">Registrarse</span>
-                                    </button>
-                                </div> -->
-                        @endif
+                            <!-- Login/Registro para usuarios no autenticados -->
+                            <a href="{{ route('login') }}" class="profile-btn" style="font-size: 0.85rem; padding: 0.4rem 0.6rem;">
+                                <span class="profile-name">Iniciar sesión</span>
+                            </a>
+                            @if (Route::has('register'))
+                                <a href="{{ route('register') }}" class="profile-btn" style="background: #3b82f6; color: white; border: none; font-size: 0.85rem; padding: 0.4rem 0.8rem;">
+                                    <span class="profile-name" style="color: white;">Regístrate</span>
+                                </a>
+                            @endif
                         @endauth
-                    </nav>
                     @endif
+                    
+                    <!-- Redes sociales -->
+                    <div style="display: flex; gap: 0.8rem; align-items: center;">
+                        <a href="https://www.facebook.com/ibgcorpoficial/" title="Síguenos en Facebook" style="color: white; font-size: 1rem;">
+                            <span class="fab fa-facebook"></span>
+                        </a>
+                        <a href="https://www.linkedin.com/company/corporacion-ibgroup/" title="Síguenos en LinkedIn" style="color: white; font-size: 1rem;">
+                            <span class="fab fa-linkedin-in"></span>
+                        </a>
+                        <a href="https://twitter.com/IBGroupConsulto" title="Síguenos en Twitter" style="color: white; font-size: 1rem;">
+                            <span class="fab fa-twitter"></span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
 
 
 
@@ -474,6 +485,25 @@
          SCRIPT DE DEBUG (TEMPORAL)
          ======================================== -->
     <script>
+        // Dropdown de perfil
+        const profileDropdown = document.getElementById('profileDropdown');
+        const profileBtn = document.getElementById('profileBtn');
+        const profileMenu = document.getElementById('profileMenu');
+
+        if (profileBtn && profileDropdown) {
+            profileBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                profileDropdown.classList.toggle('active');
+            });
+
+            // Cerrar dropdown cuando se hace click fuera
+            document.addEventListener('click', (e) => {
+                if (!profileDropdown.contains(e.target)) {
+                    profileDropdown.classList.remove('active');
+                }
+            });
+        }
+
         // DEBUG: Verificar estado del DOM
         document.addEventListener('DOMContentLoaded', () => {
             console.log('----------------views/view-job/jobs.blade.php-------------------');

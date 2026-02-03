@@ -67,25 +67,47 @@ html {
    HEADER / NAVBAR
    ========================================== */
 .main-header {
-    background: #1e3a8a; /* Azul sólido */
+    background: #071e40;
     border-bottom: none;
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 100;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    padding: 0.8rem 0;
+    font-family: "Montserrat", sans-serif;
 }
 
 .header-content {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
-    padding: 1rem 0;
+    gap: 1rem;
+}
+
+.header-content .navbar-brand {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.header-content nav {
+    flex: 0 1 auto;
+    display: flex;
+    align-items: center;
+}
+
+.header-content nav ul li a {
+    transition: color 0.3s, opacity 0.3s;
+}
+
+.header-content nav ul li a:hover {
+    opacity: 0.8;
 }
 
 .logo h1 {
     font-size: 1.5rem;
-    color: white; /* Logo en blanco */
+    color: white;
     font-weight: 700;
 }
 
@@ -138,7 +160,8 @@ html {
 .header-nav {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.5rem;
+    flex-shrink: 0;
 }
 
 .notifications-btn {
@@ -811,6 +834,27 @@ html {
     .header-nav {
         order: 2;
         margin-left: auto;
+    }
+
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header-content nav {
+        width: 100%;
+        order: 3;
+    }
+
+    .header-content nav ul {
+        flex-direction: column !important;
+        gap: 0.5rem !important;
+    }
+
+    .header-nav {
+        width: 100%;
+        order: 4;
+        justify-content: flex-start;
     }
 
     .jobs-header {
