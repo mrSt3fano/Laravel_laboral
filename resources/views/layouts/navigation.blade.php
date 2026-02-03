@@ -20,7 +20,7 @@
                     <x-nav-link :href="route('index')" :active="request()->routeIs('index')">
                         {{ __('IBHunter') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('jobs.index')" :active="request()->routeIs('dashboajobs.indexrd')">
+                    <x-nav-link :href="route('usuarioName')" :active="request()->routeIs('dashboajobs.indexrd')">
                         {{ __('Empleabilidad') }}
                     </x-nav-link>
                 </div>

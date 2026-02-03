@@ -130,7 +130,7 @@
                             <li class="nav-item"><a class="nav-link" href="#metodologia">METODOLOGÍA</a></li>
                             <li class="nav-item"><a class="nav-link" href="#diferencia">¿QUÉ NOS DIFERENCIA?</a></li>
                             <li class="nav-item"><a class="nav-link" href="#contacto">CONTACTO</a></li>
-                            <li class="nav-item"><a class="nav-link" href="{{ route('jobs.index') }}">TRABAJOS</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ route('usuarioName') }}">TRABAJOS</a></li>
                             <li class="nav-item px-5"></li>
 
                             <li class="nav-item pt-1 text-center"><a href="https://www.facebook.com/ibgcorpoficial/"

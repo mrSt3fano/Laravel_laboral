@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('email')->nullable();
             $table->timestamp('email_verified_at');
             $table->string('password');
+            $table->integer('rol')->default(3); // 1-superadmin | 2-admin | 3-normal
             $table->string('pdf')->nullable();
             $table->unsignedTinyInteger('enabled')->nullable();
             $table->rememberToken();

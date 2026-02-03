@@ -7,6 +7,9 @@ use App\Http\Controllers\Postulaciones;
 use App\Http\Controllers\Formulario;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Http;
+use App\Http\Middleware\superAdmin;
+use App\Http\Middleware\admin;
+use App\Http\Middleware\normal;
 
 /*
 |--------------------------------------------------------------------------
@@ -42,11 +45,27 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::get('/Subir',function(){return view('view-job.SubirCV');})->name("subir.cv");
-});
 
-Route::get('/trabajos',function(){
-    return view('view-job.jobs');
-})->name('jobs.index');
+    //ruta para gerente
+    Route::view( 'gerencia' , 'view-job.gerencia.gerente' )
+    ->middleware( [ /* 'verified' */superAdmin::class] )->name('gerenciaName');
+    //ruta para administrador
+    Route::view( 'publicador' , 'view-job.publicador.publicar' )
+    ->middleware( [ /* 'verified' */ admin::class])->name('administradorName');
+
+
+    });
+
+//ruta para usuario
+    Route::get('/trabajos', function(){
+        return view('view-job.jobs');
+    })->name('usuarioName');
+
+
+
+// Route::get('/trabajos',function(){
+//     return view('view-job.jobs');
+// })->name('jobs.index');
 
 Route::post('/',[EnvioController::class,'store'])->name('contact');
 Route::get('/LectorIA',ChatApp::class)->name("chat.app");
