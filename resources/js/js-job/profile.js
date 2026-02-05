@@ -39,7 +39,7 @@ export function showApplicationsSection() {
                     <h4 style="font-weight: 600; margin-bottom: 0.5rem;">${job.titulo}</h4>
                     <p style="color: #6b7280; font-size: 0.875rem; margin-bottom: 0.25rem;">${job.empresa}</p>
                     <p style="color: #9ca3af; font-size: 0.75rem;">
-                        Postulado el ${new Date(app.fecha).toLocaleDateString('es-PE')}
+                        Postulado el ${job.salario}
                     </p>
                 </div>
             `;

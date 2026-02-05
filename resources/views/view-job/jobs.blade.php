@@ -346,7 +346,7 @@
                             <button id="btnSubirCVGeneral" class="btn-primary-sidebar" style="border: none; width: 100%; display: block; text-align: center;">
                                 Subir CV a base general
                             </button>
-                            <button class="btn-secondary-sidebar" onclick="alert('Función de compartir')">Compartir</button>
+                            <button class="btn-secondary-sidebar" >Compartir</button>
                         </div>
 
                         <!-- Preguntas frecuentes -->
