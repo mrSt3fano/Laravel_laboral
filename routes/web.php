@@ -13,6 +13,10 @@ use Illuminate\Support\Facades\Http;
 use App\Http\Middleware\superAdmin;
 use App\Http\Middleware\admin;
 use App\Http\Middleware\normal;
+use App\Http\Controllers\PerfilController;
+use App\Http\Controllers\PostulacionesController;
+use App\Http\Controllers\PublicadorController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -47,8 +51,12 @@ Route::get('/mostrarr',[JSON::class,'show']);
 //Subir nivel a administrador
 Route::get('/cambiar',[CambiarRol::class,'cambiorol'])->name('subir');
 
+//ACtualizar Datos
+Route::get('/actualizarDatos',function(){return view('view-job.SubirDatos');})->name('actualizarDatos');
+
 //ACtualizar CV
-Route::get('/actualizar',function(){return view('view-job.SubirCV');})->name('actualizarCV');
+Route::get('/actualizarCV',function(){return view('view-job.SubirCV');})->name('actualizarCV');
+
 
 
 Route::get('/notificaciones', function () {
@@ -109,6 +117,23 @@ Route::get('/test-gemini', function () {
 
     return $response->json();
 });
+;
+
+
+Route::get('/exportar-registro', [PerfilController::class, 'exportarExcel'])
+    ->name('exportar.registro')
+    ->middleware('auth');
+
+Route::get('/exportar-aplicacion', [PostulacionesController::class, 'exportarExcel'])
+    ->name('exportar.aplicacion')
+    ->middleware('auth');
+
+Route::get('/exportar-publicador', [PublicadorController::class, 'exportarExcel'])
+    ->name('exportar.publicador')
+    ->middleware('auth');
+
+//Route::get('/exportar-postulaciones', [PostulacionController::class, 'exportarExcel'])
+   // ->name('exportar.postulaciones');
 
 
 require __DIR__.'/auth.php';

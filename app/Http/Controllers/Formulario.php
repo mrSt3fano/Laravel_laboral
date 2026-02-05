@@ -97,10 +97,10 @@ class Formulario extends Controller
 
 
 
-
-        Contacto::Create(
+        //1:1
+        Contacto::updateOrCreate(
+             ['usuario_id' => $user->id],
             [
-                'usuario_id' => $user->id,
                 'celular' => $request->input('celular'),
                 'linkedin' => $request->input('linkedin')
             ]

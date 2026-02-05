@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('contacto', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('usuario_id')->nullable();//muchos contactos para un usuario
+            $table->unsignedBigInteger('usuario_id')->unique()->nullable();//un contacto para un usuario
             $table->string('correo', 100)->nullable();
             $table->string('celular', 30)->nullable();
             $table->string('linkedin', 100)->nullable();
@@ -22,7 +22,7 @@ return new class extends Migration
             $table->foreign('usuario_id')
                 ->references('id')
                 ->on('users')
-                ->cascadeOnDelete();//para que si se elimina el usuario se eliminen sus datos de contactos
+                ->cascadeOnDelete();//para que si se elimina el usuario se eliminen su datos de contactos
 });
 
     }

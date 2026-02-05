@@ -93,7 +93,7 @@
                                         @if (Auth::user()->rol == 1 || Auth::user()->rol == 2)
                                         <li>
                                             <x-dropdown-link :href="route('administradorName')">
-                                                {{ __('Publicar') }}
+                                                {{ __('Publicar Trabajo') }}
                                             </x-dropdown-link>
                                         </li>
 
@@ -133,6 +133,12 @@
                                             </li> -->
                                         <li>
                                             <x-dropdown-link :href="route('profile.edit')">
+                                                {{ __('Actualizar mi Login') }}
+                                            </x-dropdown-link>
+
+                                        </li>
+                                        <li>
+                                            <x-dropdown-link :href="route('actualizarDatos')">
                                                 {{ __('Actualizar mis datos') }}
                                             </x-dropdown-link>
 
@@ -214,11 +220,9 @@
                     <aside class="filters-sidebar">
                         <h3 class="filters-title">Filtrar por:</h3>
 
-                        <div style="display: flex; gap: 1rem; align-items: end; flex-wrap: wrap;">
+                        <div style="display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap;">
 
-                            <div class="filters-container" style="flex: 1;">
-
-                                <!-- Filtro: Ubicación -->
+                            <div class="filters-container" style="flex: 1; display: flex; gap: 1rem; flex-wrap: wrap;">
                                 <div class="filter-group">
                                     <label class="filter-heading" for="filterUbicacion">Ubicación</label>
                                     <select id="filterUbicacion" class="filter-select">
@@ -231,7 +235,6 @@
                                     </select>
                                 </div>
 
-                                <!-- Filtro: Área -->
                                 <div class="filter-group">
                                     <label class="filter-heading" for="filterArea">Área</label>
                                     <select id="filterArea" class="filter-select">
@@ -245,7 +248,6 @@
                                     </select>
                                 </div>
 
-                                <!-- Filtro: Tipo de empleo -->
                                 <div class="filter-group">
                                     <label class="filter-heading" for="filterTipo">Empleo</label>
                                     <select id="filterTipo" class="filter-select">
@@ -255,7 +257,6 @@
                                     </select>
                                 </div>
 
-                                <!-- Filtro: Modalidad -->
                                 <div class="filter-group">
                                     <label class="filter-heading" for="filterModalidad">Modalidad</label>
                                     <select id="filterModalidad" class="filter-select">
@@ -265,12 +266,20 @@
                                         <option value="hibrido">Híbrido</option>
                                     </select>
                                 </div>
-
                             </div>
 
-                            <!-- Botón Borrar todo - EN LA MISMA FILA -->
-                            <div class="filter-actions">
+                            <div class="filter-actions" style="display: flex; gap: 0.5rem; align-items: center;">
                                 <button class="btn-clear-filters" id="clearFilters">Borrar todo</button>
+
+                                @auth
+                                    @if(Auth::user()->email === 'mendozajhunior90@gmail.com' || (isset(Auth::user()->rol_id) && Auth::user()->rol_id == 1))
+                                        <a href="{{ route('exportar.postulaciones') }}"
+                                        title="Descargar Reporte Excel"
+                                        style="background-color: #28a745; color: white; padding: 8px 15px; border-radius: 4px; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 5px; height: 38px; border: 1px solid #218838; transition: 0.3s;">
+                                        <span style="font-size: 18px;">📊</span> Reporte Excel
+                                        </a>
+                                    @endif
+                                @endauth
                             </div>
 
                         </div>
@@ -315,6 +324,7 @@
                                 <span class="icon">▼</span>
                             </button>
                         </div>
+
                     </section>
 
                 </div>
@@ -323,9 +333,11 @@
                      COLUMNA DERECHA: Información Dinámica
                      ======================================== -->
 
-                <div style="display: flex; align-items: flex-start; gap: 20px; min-height: 100vh;">
+                <div style="display: flex; align-items: flex-start; gap: 20px;">
                     <main style="flex: 1;"> </main>
+
                     <aside id="infoSidebar" class="info-sidebar" style="width: 350px;">
+
 
                         <!-- Logo de la Empresa -->
                         <img src="img/IBGroup.png"
@@ -366,7 +378,9 @@
 
 
             </div>
+
         </div>
+
     </main>
 
     <!-- ========================================

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('codigo')->nullable();
-            $table->unsignedBigInteger('id_ubicacion')->nullable();
+            $table->unsignedBigInteger('id_ubicacion')->unique()->nullable();//hacemos que se comporte como 1:1
             $table->string('name')->nullable();
             $table->string('apellidos')->nullable();
             $table->string('email')->nullable();

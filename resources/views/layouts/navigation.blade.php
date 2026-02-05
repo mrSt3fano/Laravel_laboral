@@ -53,7 +53,8 @@
                             @endif
 
                             <div class="border-t border-gray-100"></div>
-                            <x-dropdown-link :href="route('profile.edit')">{{ __('Actualizar mis datos') }}</x-dropdown-link>
+                            <x-dropdown-link :href="route('profile.edit')">{{ __('Actualizar mi Login') }}</x-dropdown-link>
+                            <x-dropdown-link :href="route('actualizarDatos')">{{ __('Actualizar mis Datos') }}</x-dropdown-link>
                             <x-dropdown-link :href="route('actualizarCV')">{{ __('Actualizar mi CV') }}</x-dropdown-link>
 
                             <div class="border-t border-gray-100"></div>

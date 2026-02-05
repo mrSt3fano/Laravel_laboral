@@ -14,7 +14,6 @@
             background-color: #f2f4f7;
             font-family: 'Inter', 'Segoe UI', sans-serif;
             color: #1a1f26;
-            /* Agregamos padding superior para que el contenido no quede oculto bajo el header fijo */
             padding-top: 85px;
         }
 
@@ -48,10 +47,30 @@
             transform: translateY(-1px);
         }
 
+        /* Clase nueva para el botón Panel Principal */
+        .btn-principal {
+            background-color: #2563eb;
+        }
+
+        .btn-principal:hover {
+            background-color: #1d4ed8;
+        }
+
         .section-divider {
             border-left: 4px solid #334155;
             padding-left: 12px;
             margin-bottom: 20px;
+        }
+
+        .status-badge {
+            background-color: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #475569;
+            text-transform: uppercase;
         }
     </style>
 </head>
@@ -77,11 +96,32 @@
                 <span class="px-2 py-0.5 border border-slate-300 text-slate-600 text-[10px] font-bold uppercase tracking-widest">
                     Acceso Restringido
                 </span>
+                <div class="flex items-center gap-2">
+                    <span class="status-badge flex items-center gap-2">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                        </span>
+                        Versión de sistema v.0.1.1
+                    </span>
+                </div>
             </div>
-            <h1 class="text-xl font-bold text-slate-900 border-b pb-2">Consolidado de Registros IBHunter</h1>
-            <div class="grid grid-cols-2 gap-4 mt-4 text-sm">
-                <p class="text-slate-600 font-semibold text-xs uppercase">Sede: <span class="text-slate-900">Central - Operaciones</span></p>
-                <p class="text-slate-600 font-semibold text-xs uppercase text-right">Periodo: <span class="text-slate-900">Ene - Mar 2026</span></p>
+
+            <h1 class="text-xl font-bold text-slate-900 border-b pb-2">Consolidado de Registros</h1>
+
+            <div class="grid grid-cols-3 gap-4 mt-4">
+                <div>
+                    <p class="text-[10px] text-slate-500 uppercase font-black">Empresa</p>
+                    <p class="text-sm font-bold text-slate-800">IBGROUP</p>
+                </div>
+                <div>
+                    <p class="text-[10px] text-slate-500 uppercase font-black">Unidad de Negocio</p>
+                    <p class="text-sm font-bold ">IBHUNTER</p>
+                </div>
+                <div>
+                    <p class="text-[10px] text-slate-500 uppercase font-black">Sede Operativa</p>
+                    <p class="text-sm font-bold text-slate-800">CENTRAL - LIMA</p>
+                </div>
             </div>
         </div>
 
@@ -89,57 +129,45 @@
 
             <section>
                 <div class="section-divider">
-                    <h3 class="text-sm font-black text-slate-800 uppercase tracking-widest">Parámetros de Filtrado</h3>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="flex flex-col">
-                        <label class="text-[11px] font-bold text-slate-500 mb-1 uppercase">Rango de Fecha</label>
-                        <input type="text" value="01/01/2026 - 02/02/2026" readonly
-                            class="border border-slate-200 bg-slate-50 p-2.5 text-sm text-slate-700 outline-none">
-                    </div>
-                    <div class="flex flex-col">
-                        <label class="text-[11px] font-bold text-slate-500 mb-1 uppercase">Área Seleccionada</label>
-                        <input type="text" value="Todas las Áreas" readonly
-                            class="border border-slate-200 bg-slate-50 p-2.5 text-sm text-slate-700 outline-none">
-                    </div>
-                </div>
-            </section>
-
-            <section>
-                <div class="section-divider">
                     <h3 class="text-sm font-black text-slate-800 uppercase tracking-widest">Protocolo de Salida</h3>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
                     <div class="flex flex-col">
                         <label class="text-[11px] font-bold text-slate-500 mb-1 uppercase">Formato Final</label>
                         <input type="text" value="Excel Document (.xlsx)" readonly
                             class="border border-slate-200 bg-slate-50 p-2.5 text-sm text-slate-700">
                     </div>
                     <div class="flex flex-col">
-                        <label class="text-[11px] font-bold text-slate-500 mb-1 uppercase">Archivos Adjuntos</label>
-                        <input type="text" value="Limitado por Privilegios" readonly
-                            class="border border-slate-200 bg-slate-50 p-2.5 text-sm text-slate-400 italic">
+                        <label class="text-[11px] font-bold text-slate-500 mb-1 uppercase">Compresión de Datos</label>
+                        <input type="text" value="Exportación de la base de datos en formato excel" readonly
+                            class="border border-slate-200 bg-slate-50 p-2.5 text-sm text-slate-700">
                     </div>
+                </div>
+                <div class="p-3 bg-blue-50 border-l-2 border-blue-400">
+                    <p class="text-[11px] text-blue-800 font-bold uppercase mb-1">Nota de Cumplimiento:</p>
+                    <p class="text-[11px] text-blue-700 leading-normal">
+                        La exportación incluirá: Perfiles Académicos, Historial Laboral Completo y Datos de Contacto Unificados bajo normativa de Protección de Datos Personales.
+                    </p>
                 </div>
             </section>
 
             <div class="pt-4">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <a href="#" class="btn-corporate">
-                        Exportar Datos
+                    <a href="/exportar-registro" class="btn-corporate">
+                        Exportar Perfil Usuarios
                     </a>
-
-                    <a href='/trabajos' class="btn-corporate">
+                    <a href="/exportar-aplicacion" class="btn-corporate">
+                        Exportar Aplicación de Usuarios
+                    </a>
+                    <a href='/exportar-publicador' class="btn-corporate">
+                        Exportar Datos Publicador
+                    </a>
+                    <a href='/trabajos' class="btn-corporate btn-principal">
                         Panel Principal
                     </a>
                 </div>
             </div>
 
-            <div class="mt-8 p-3 bg-slate-50 border border-slate-200 rounded">
-                <p class="text-[10px] text-slate-400 leading-tight uppercase font-medium">
-                    Aviso: Toda exportación masiva es auditada por la Unidad de Seguridad de la Información.
-                </p>
-            </div>
         </div>
     </div>
 
