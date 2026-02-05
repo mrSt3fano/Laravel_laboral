@@ -6,6 +6,7 @@ use App\Http\Controllers\EnvioController;
 use App\Http\Controllers\Postulaciones;
 use App\Http\Controllers\Publicar;
 use App\Http\Controllers\Formulario;
+use App\Http\Controllers\JSON;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Http;
 use App\Http\Middleware\superAdmin;
@@ -38,6 +39,9 @@ Route::put('/reenvia2',[Formulario::class,'store2']);
 
 //Rellenar datos de trabajos y detalles_trabajos
 Route::post('/publicar',[Publicar::class,'store']);
+
+//Obtener JSON con trabajos de la bd
+Route::get('/mostrarr',[JSON::class,'show']);
 
 
 Route::get('/login1', function () {

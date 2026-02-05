@@ -13,8 +13,6 @@
     'resources/css/css_job/filters.css',
     'resources/css/css_job/profile.css',
 
-    'resources/js/js-data-job/jobs-sample.js',
-
     'resources/js/js-job/app.js',
     'resources/js/js-job/filters.js',
     'resources/js/js-job/jobs.js',
@@ -69,7 +67,34 @@
                                             <span>{{ Auth::user()->email }}</span>
                                         </div>
                                     </div>
+
+
                                     <ul class="profile-options">
+
+                                        @if (Auth::user()->rol == 1 || Auth::user()->rol == 2)
+                                        <li>
+                                            <x-dropdown-link :href="route('administradorName')">
+                                                {{ __('Publicar') }}
+                                            </x-dropdown-link>
+                                        </li>
+
+
+                                        @else
+
+                                        @endif
+
+                                        @if (Auth::user()->rol == 1)
+                                        <li>
+                                            <x-dropdown-link :href="route('gerenciaName')">
+                                                {{ __('Gerencia') }}
+                                            </x-dropdown-link>
+                                        </li>
+
+
+                                        @else
+
+                                        @endif
+
                                         <li>
                                             <a href="#" data-section="postulaciones">
                                                 Mis Postulaciones
@@ -221,10 +246,8 @@
                                     <label class="filter-heading" for="filterTipo">Empleo</label>
                                     <select id="filterTipo" class="filter-select">
                                         <option value="">Todos</option>
-                                        <option value="Tiempo completo">Tiempo completo</option>
-                                        <option value="Part-time">Part-time</option>
-                                        <option value="Freelance">Freelance</option>
-                                        <option value="Practica">Práctica</option>
+                                        <option value="tiempo_completo">Tiempo Completo</option>
+                                        <option value="medio_tiempo">Medio Tiempo</option>
                                     </select>
                                 </div>
 
@@ -233,9 +256,9 @@
                                     <label class="filter-heading" for="filterModalidad">Modalidad</label>
                                     <select id="filterModalidad" class="filter-select">
                                         <option value="">Todas</option>
-                                        <option value="Presencial">Presencial</option>
-                                        <option value="Remoto">Remoto</option>
-                                        <option value="Híbrido">Híbrido</option>
+                                        <option value="presencial">Presencial</option>
+                                        <option value="remoto">Remoto</option>
+                                        <option value="hibrido">Híbrido</option>
                                     </select>
                                 </div>
 
@@ -425,7 +448,7 @@
     <section class="profile-section" id="favoritosSection" style="display: none;">
         <div class="container">
             <div class="section-header">
-                <h2>⭐ Mis Favoritos</h2>
+                <h2>Mis Favoritos</h2>
                 <button class="close-section">✕</button>
             </div>
             <div class="section-content">

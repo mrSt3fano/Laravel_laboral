@@ -14,8 +14,12 @@ class Trabajo extends Model
 
     protected $fillable = [
         'titulo',
+        'empresa',
         'descripcion',
+        'requisitos',
         'ubicacion',
+        'departamento',
+        'salario',
         'area',
         'web',
         'numContacto',

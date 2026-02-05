@@ -5,14 +5,7 @@
 import { appState, DOM, utils } from './app.js';
 import { renderJobs, updateResultsCount } from './jobs.js';
 
-// DEBUG TEMPORAL
-console.log('📝 filters.js cargado');
-console.log('📊 appState inicial:', appState);
-console.log('🎯 DOM elements:', {
-    mainSearch: !!DOM.mainSearch,
-    locationFilter: !!DOM.locationFilter,
-    sortBy: !!DOM.sortBy
-});
+
 
 // ==========================================
 // APLICAR TODOS LOS FILTROS
@@ -31,25 +24,58 @@ export function applyFilters() {
     }
 
     if (appState.activeFilters.location) {
-        jobs = jobs.filter(job =>
-            job.departamento === appState.activeFilters.location
-        );
+    jobs = jobs.filter(job => {
+        const departamento = String(job.departamento || "").toLowerCase();
+        const filtro = String(appState.activeFilters.location).toLowerCase();
+        return departamento === filtro;
+    });
+}
+
+    // if (appState.activeFilters.fecha) {
+    //     jobs = filterByDate(jobs, appState.activeFilters.fecha);
+    // }
+
+
+
+
+    // FILTRO: TIPO DE EMPLEO (Jornada)
+    if (appState.activeFilters.tipo) {
+        const filterVal = appState.activeFilters.tipo.toLowerCase();
+        jobs = jobs.filter(job => {
+            // Buscamos en detalles.jornada
+            const jobJornada = String(job.detalles?.jornada || "").toLowerCase();
+            return jobJornada === filterVal;
+        });
     }
 
-    if (appState.activeFilters.fecha) {
-        jobs = filterByDate(jobs, appState.activeFilters.fecha);
-    }
-
-    if (appState.activeFilters.categorias.length > 0) {
-        jobs = jobs.filter(job =>
-            appState.activeFilters.categorias.includes(job.categoria)
-        );
-    }
-
+    // FILTRO: MODALIDAD
     if (appState.activeFilters.modalidades.length > 0) {
-        jobs = jobs.filter(job =>
-            appState.activeFilters.modalidades.includes(job.modalidad)
-        );
+        // Tomamos el primer valor (ya que es un select)
+        const filterVal = appState.activeFilters.modalidades[0].toLowerCase();
+        jobs = jobs.filter(job => {
+            // Buscamos en detalles.modalidad
+            const jobModalidad = String(job.detalles?.modalidad || "").toLowerCase();
+            return jobModalidad === filterVal;
+        });
+    }
+
+
+            // Filtro de Categorías
+    // Filtro de Categorías / Áreas
+    if (appState.activeFilters.categorias.length > 0) {
+        jobs = jobs.filter(job => {
+            // Usamos job.area porque en tu JSON detalles.categoria es null
+            const areaJob = job.area;
+            return appState.activeFilters.categorias.includes(areaJob);
+        });
+    }
+
+    // Filtro de Modalidades
+    if (appState.activeFilters.modalidades.length > 0) {
+        jobs = jobs.filter(job => {
+            const modalidadJob = job.detalles?.modalidad;
+            return appState.activeFilters.modalidades.includes(modalidadJob);
+        });
     }
 
     jobs = sortJobs(jobs, appState.sortBy);
@@ -59,11 +85,24 @@ export function applyFilters() {
 
     updateResultsCount();
     renderJobs();
+
+    // DEBUG TEMPORAL
+    console.log('📝 filters.js cargado');
+    console.log('📊 DATOS REALES:', appState.allJobs);
+    console.log('Datos reales deben imprimir aqui:',appState.allJobs)
+    console.log('🎯 DOM elements:', {
+        mainSearch: !!DOM.mainSearch,
+        locationFilter: !!DOM.locationFilter,
+        sortBy: !!DOM.sortBy
+    });
+
 }
 
 // ==========================================
-// FILTRAR POR FECHA
+// FILTRAR POR FECHA DESACTIVADO
 // ==========================================
+
+//CODIGO DESACTIVADO
 function filterByDate(jobs, filterType) {
     const now = new Date();
 
@@ -91,8 +130,10 @@ function filterByDate(jobs, filterType) {
 }
 
 // ==========================================
-// ORDENAR OFERTAS
+// ORDENAR OFERTAS DESACTIVADO
 // ==========================================
+
+//CODIGO DESACTIVADO
 function sortJobs(jobs, sortType) {
     const jobsCopy = [...jobs];
 
@@ -226,55 +267,13 @@ function initializeFilterEventListeners() {
     // ==========================================
 
     // Filtros de FECHA (radio buttons)
-    document.querySelectorAll('input[name="fecha"]').forEach(radio => {
-        radio.addEventListener('change', (e) => {
-            if (e.target.checked) {
-                appState.activeFilters.fecha = e.target.value;
-                applyFilters();
-                console.log('✅ Filtro de fecha aplicado:', e.target.value);
-            }
-        });
-    });
+
 
     // Filtros de CATEGORÍA (checkboxes)
-    document.querySelectorAll('input[name="categoria"]').forEach(checkbox => {
-        checkbox.addEventListener('change', (e) => {
-            const categoria = e.target.value;
 
-            if (e.target.checked) {
-                if (!appState.activeFilters.categorias.includes(categoria)) {
-                    appState.activeFilters.categorias.push(categoria);
-                }
-            } else {
-                appState.activeFilters.categorias = appState.activeFilters.categorias.filter(
-                    c => c !== categoria
-                );
-            }
-
-            applyFilters();
-            console.log('✅ Filtro de categoría aplicado:', appState.activeFilters.categorias);
-        });
-    });
 
     // Filtros de MODALIDAD (checkboxes)
-    document.querySelectorAll('input[name="modalidad"]').forEach(checkbox => {
-        checkbox.addEventListener('change', (e) => {
-            const modalidad = e.target.value;
 
-            if (e.target.checked) {
-                if (!appState.activeFilters.modalidades.includes(modalidad)) {
-                    appState.activeFilters.modalidades.push(modalidad);
-                }
-            } else {
-                appState.activeFilters.modalidades = appState.activeFilters.modalidades.filter(
-                    m => m !== modalidad
-                );
-            }
-
-            applyFilters();
-            console.log('✅ Filtro de modalidad aplicado:', appState.activeFilters.modalidades);
-        });
-    });
 
     // ==========================================
     // BOTÓN BORRAR TODO - INCLUYE NUEVOS DROPDOWNS
@@ -376,7 +375,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Inicializar event listeners DESPUÉS de que el DOM esté listo
     initializeFilterEventListeners();
-
-    // Aplicar filtros iniciales
-    applyFilters();
 });

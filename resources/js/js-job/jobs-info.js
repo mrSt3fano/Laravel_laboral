@@ -5,7 +5,7 @@
 import { DOM, appState } from './app.js';
 
 // ==========================================
-// RENDERIZAR DETALLE DE OFERTA EN SIDEBAR
+// RENDERIZAR DETALLES DE OFERTA AL LADO DERECHO
 // ==========================================
 export function renderJobSidebar(job) {
     const sidebar = document.getElementById('infoSidebar');
@@ -16,10 +16,6 @@ export function renderJobSidebar(job) {
     }
 
     sidebar.innerHTML = `
-        <!-- Logo de la Empresa -->
-        <img src="${job.logo_empresa}"
-             alt="${job.empresa}"
-             class="company-logo">
 
         <!-- Título del puesto -->
         <h2 class="company-name">${job.titulo}</h2>
@@ -34,52 +30,64 @@ export function renderJobSidebar(job) {
                             <span class="meta-item"><strong>Salario:</strong> ${job.salario}</span>
                         </div>
                         <div class="job-tags">
-                            <span class="job-tag">${job.tipo_contrato}</span>
-                            <span class="job-tag">${job.modalidad}</span>
+                            <span class="job-tag">${job.detalles.jornada}</span>
+                            <span class="job-tag">${job.detalles.modalidad}</span>
                         </div>
                 </div>
         </div>
 
+        <div class="job-main">
+                <div class="job-description">
+                    <h4>Descripción del puesto</h4>
+                    <p>${job.descripcion || 'General'}</p>
+                </div>
+
+                <div class="job-requirements">
+                    <h4>Requisitos</h4>
+                    <ul>
+                        ${job.requisitos}
+                    </ul>
+                </div>
+
+                <div class="job-requirements">
+                    <h4>Web</h4>
+                    <ul>
+                        ${job.web}
+                    </ul>
+                </div>
+
+                <div class="job-requirements">
+                    <h4>Número de contacto</h4>
+                    <ul>
+                        ${job.numContacto}
+                    </ul>
+                </div>
 
 
-        <!-- Descripción -->
-        <div class="info-sidebar-section" style="padding-top: 0; border-top: none;">
-            <h4>Descripción del puesto</h4>
-            <p style="font-size: 0.875rem; color: #6b7280; line-height: 1.6;">
-                ${job.descripcion}
-            </p>
-        </div>
 
-        <!-- Requisitos -->
-        <div class="info-sidebar-section">
-            <h4>Requisitos</h4>
-            <ul style="list-style: disc; padding-left: 1.5rem; font-size: 0.875rem; color: #6b7280;">
-                ${job.requisitos.map(req => `<li>${req}</li>`).join('')}
+                 <!-- Acciones -->
+            <div class="info-sidebar-actions">
+
+                <button class="btn-primary-postular" id="backend" data-jobid="${job.id}">
+                    Quiero postular
+                </button>
+                <button class="btn-secondary-sidebar" onclick="window.guardarOferta(${job.id})">
+                    ${appState.favorites.includes(job.id) ? ' Guardado' : ' Guardar'}
+                </button>
+            </div>
+
+            <div class="info-sidebar-section">
+            <h4>Preguntas frecuentes</h4>
+            <ul>
+                <li><a href="#" onclick="alert('¿Cómo me postulo?')">¿Cómo me postulo?</a></li>
+                <li><a href="#" onclick="alert('Actualiza tu perfil')">Actualiza tu perfil</a></li>
+                <li><a href="#" onclick="alert('Recomendaciones')">Recomendaciones</a></li>
+                <li><a href="#" onclick="alert('Contacto con soporte')">Contacto con soporte</a></li>
             </ul>
         </div>
 
-        ${job.beneficios && job.beneficios.length > 0 ? `
-            <!-- Beneficios -->
-            <div class="info-sidebar-section">
-                <h4>Beneficios</h4>
-                <ul style="list-style: disc; padding-left: 1.5rem; font-size: 0.875rem; color: #6b7280;">
-                    ${job.beneficios.map(ben => `<li>${ben}</li>`).join('')}
-                </ul>
-            </div>
-        ` : ''}
-
-        <!-- Acciones -->
-        <div class="info-sidebar-actions">
-            <button class="btn-primary-sidebar" onclick="window.aplicarOferta(${job.id})">
-                Enviar CV
-            </button>
-            <button class="btn-primary-postular" id="backend" data-jobid="${job.id}">
-                Quiero postular
-            </button>
-            <button class="btn-secondary-sidebar" onclick="window.guardarOferta(${job.id})">
-                ${appState.favorites.includes(job.id) ? ' Guardado' : ' Guardar'}
-            </button>
         </div>
+
     `;
 
     console.log(' Sidebar actualizado con:', job.titulo);
@@ -87,9 +95,9 @@ export function renderJobSidebar(job) {
 
 
 // ==========================================
-// ENVIAR AL BACKEND
+// ENVIAR AL BACKEND POSTULACIÓN DE USUARIO
 // ==========================================
-document.addEventListener('click', function(e) {
+document.addEventListener('click', function (e) {
     // Verificamos si lo que se clickeó es el botón 'backend'
     if (e.target && e.target.id === 'backend') {
         e.preventDefault();
@@ -97,8 +105,8 @@ document.addEventListener('click', function(e) {
 
         console.log("Botón detectado, iniciando envío...");
         if (!idCapturado) {
-        console.error("No se pudo obtener el ID del trabajo");
-        return;
+            console.error("No se pudo obtener el ID del trabajo");
+            return;
         }
 
         fetch('/postulaciones', {
@@ -111,17 +119,17 @@ document.addEventListener('click', function(e) {
             body: JSON.stringify({
                 trabajo_id: idCapturado,
                 tipo: 'especifico'
-             })
+            })
         })
-        .then(response => {
-            if (!response.ok) throw new Error('Error en el servidor');
-            return response.json();
-        })
-        .then(data => alert(data.message))
-        .catch(error => {
-            console.error('Error:', error);
-            alert('Hubo un problema al procesar la solicitud.');
-        });
+            .then(response => {
+                if (!response.ok) throw new Error('Error en el servidor');
+                return response.json();
+            })
+            .then(data => alert(data.message))
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Hubo un problema al procesar la solicitud.');
+            });
     }
 });
 
@@ -129,8 +137,10 @@ document.addEventListener('click', function(e) {
 
 
 // ==========================================
-// LIMPIAR SIDEBAR (ESTADO INICIAL)
+// LIMPIAR SIDEBAR (ESTADO INICIAL) DESACTIVADO
 // ==========================================
+
+//CODIGO DESACTIVADO
 export function clearJobSidebar() {
     const sidebar = document.getElementById('infoSidebar');
 
@@ -174,7 +184,7 @@ export function clearJobSidebar() {
 // ==========================================
 // FUNCIONES GLOBALES PARA BOTONES
 // ==========================================
-window.aplicarOferta = function(jobId) {
+window.aplicarOferta = function (jobId) {
     const job = appState.allJobs.find(j => j.id === jobId);
     if (job) {
         // Importar dinámicamente la función de jobs.js
@@ -184,14 +194,14 @@ window.aplicarOferta = function(jobId) {
     }
 };
 
-window.subirCV = function() {
-        // Importar dinámicamente la función de jobs.js
-        DOM.applyModal.classList.add('active');
-        document.body.style.overflow = 'hidden';
+window.subirCV = function () {
+    // Importar dinámicamente la función de jobs.js
+    DOM.applyModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
 
 };
 
-window.guardarOferta = function(jobId) {
+window.guardarOferta = function (jobId) {
     // Importar dinámicamente userActions de app.js
     import('./app.js').then(module => {
         const wasAdded = module.userActions.toggleFavorite(jobId);

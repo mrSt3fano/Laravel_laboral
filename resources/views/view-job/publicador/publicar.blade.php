@@ -28,7 +28,14 @@
                                     <label class="text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Título del Empleo:</label>
                                     <input type="text" placeholder="Ej: Desarrollador Backend Senior"
                                         class="rounded-xl border-gray-200 bg-gray-50 text-gray-400 py-3 shadow-sm"
-                                        id="ubicacion" name="ubicacion">
+                                        id="titulo" name="titulo">
+                                </div>
+
+                                <div class="flex flex-col md:col-span-2">
+                                    <label class="text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Nombre de la Empresa:</label>
+                                    <input type="text" placeholder="Ej: Alicorp"
+                                        class="rounded-xl border-gray-200 bg-gray-50 text-gray-400 py-3 shadow-sm"
+                                        id="empresa" name="empresa">
                                 </div>
 
                                 <div class="flex flex-col md:col-span-2">
@@ -38,18 +45,51 @@
                                         id="descripcion" name="descripcion"></textarea>
                                 </div>
 
+                                <div class="flex flex-col md:col-span-2">
+                                    <label class="text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Requisitos del Puesto:</label>
+                                    <textarea rows="4" placeholder="Requisitos de la oferta..."
+                                        class="rounded-xl border-gray-200 bg-gray-50 text-gray-400  shadow-sm"
+                                        id="requisitos" name="requisitos"></textarea>
+                                </div>
+
                                 <div class="flex flex-col">
-                                    <label class="text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Ubicación (Sede):</label>
+                                    <label class="text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Departamento:</label>
+                                        <select name="departamento" id="departamento" class="rounded-xl border-gray-200 bg-white text-gray-700 py-3 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="lima">Lima</option>
+                                            <option value="arequipa">Arequipa</option>
+                                            <option value="cusco">Cusco</option>
+                                            <option value="piura">Piura</option>
+                                            <option value="trujillo">Trujillo</option>
+                                        </select>
+                                </div>
+
+                                <div class="flex flex-col">
+                                    <label class="text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Ciudad (Sede):</label>
                                     <input type="text" placeholder="Lima, Perú"
                                         class="rounded-xl border-gray-200 bg-gray-50 text-gray-400  py-3 shadow-sm"
                                         id="ubicacion" name="ubicacion">
                                 </div>
 
+
+
                                 <div class="flex flex-col">
-                                    <label class="text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Área / Departamento:</label>
-                                    <input type="text" placeholder="Tecnología e Innovación"
+                                    <label class="text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Salario:</label>
+                                    <input type="number" placeholder="S/.1500"
                                         class="rounded-xl border-gray-200 bg-gray-50 text-gray-400  py-3 shadow-sm"
-                                        id="area" name="area">
+                                        id="salario" name="salario">
+                                </div>
+
+                                <div class="flex flex-col">
+                                    <label class="text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Área / Categoría:</label>
+
+                                        <select name="area" id="area" class="rounded-xl border-gray-200 bg-white text-gray-700 py-3 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="ventas">Ventas</option>
+                                            <option value="callcenter">Callcenter</option>
+                                            <option value="atencion">Atencion</option>
+                                            <option value="almacen">Almacen</option>
+                                            <option value="produccion">Produccion</option>
+                                            <option value="administracion">Administracion</option>
+                                        </select>
                                 </div>
 
                                 <div class="flex flex-col">

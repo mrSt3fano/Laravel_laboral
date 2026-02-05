@@ -73,7 +73,6 @@ export function showFavoritesSection() {
     if (favoriteJobs.length === 0) {
         content.innerHTML = `
             <div style="text-align: center; padding: 3rem; color: #6b7280;">
-                <p style="font-size: 3rem; margin-bottom: 1rem;">⭐</p>
                 <h3 style="font-size: 1.125rem; margin-bottom: 0.5rem;">No tienes favoritos</h3>
                 <p style="font-size: 0.875rem;">Guarda ofertas para verlas más tarde</p>
             </div>
@@ -83,10 +82,10 @@ export function showFavoritesSection() {
             <div style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
                 <div style="display: flex; justify-content: space-between; align-items: start;">
                     <div style="flex: 1;">
-                        <h4 style="font-weight: 600; margin-bottom: 0.5rem;">${job.titulo}</h4>
-                        <p style="color: #6b7280; font-size: 0.875rem; margin-bottom: 0.25rem;">${job.empresa}</p>
+                        <h4 style="font-weight: 600; margin-bottom: 0.5rem;">Trabajo: ${job.titulo}</h4>
+                        <p style="color: #6b7280; font-size: 0.875rem; margin-bottom: 0.25rem;">Empresa ${job.empresa}</p>
                         <p style="color: #9ca3af; font-size: 0.75rem;">
-                            📍 ${job.ubicacion} • 💰 ${job.salario}
+                            Departamento: ${job.departamento} • Salario: ${job.salario}
                         </p>
                     </div>
                     <button

@@ -34,8 +34,12 @@ class Publicar extends Controller
         $trabajo = Trabajo::create([
             'usuario_id'  => $user->id, // El ID del usuario con rol(2) que publica
             'titulo'      => $request->input('titulo'),
+            'empresa'      => $request->input('empresa'),
             'descripcion' => $request->input('descripcion'),
+            'requisitos' => $request->input('requisitos'),
             'ubicacion'   => $request->input('ubicacion'),
+            'departamento' => $request->input('departamento'),
+            'salario' => $request->input('salario'),
             'area'        => $request->input('area'),
             'web'         => $request->input('web'),
             'numContacto' => $request->input('numContacto'),
