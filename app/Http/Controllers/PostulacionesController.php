@@ -9,13 +9,13 @@ class PostulacionesController extends Controller
 {
     public function exportarExcel()
 {
-
+    // Cambiamos join por leftJoin para incluir a todos los usuarios sin excepción
     $data = DB::table('users as u')
-        ->join('aplicacion as app', 'u.id', '=', 'app.usuario_id')
-        ->join('trabajo as t', 'app.trabajo_id', '=', 't.id')
-        ->join('detalles_trabajo as dt', 't.id', '=', 'dt.trabajo_id')
-        ->join('contacto as c', 'u.id', '=', 'c.usuario_id')
-        ->join('ubicacion as ub', 'u.id_ubicacion', '=', 'ub.id')
+        ->leftJoin('aplicacion as app', 'u.id', '=', 'app.usuario_id')
+        ->leftJoin('trabajo as t', 'app.trabajo_id', '=', 't.id')
+        ->leftJoin('detalles_trabajo as dt', 't.id', '=', 'dt.trabajo_id')
+        ->leftJoin('contacto as c', 'u.id', '=', 'c.usuario_id')
+        ->leftJoin('ubicacion as ub', 'u.id_ubicacion', '=', 'ub.id')
         ->select(
             'u.codigo',
             'u.name as nombre_postulante',
@@ -44,10 +44,8 @@ class PostulacionesController extends Controller
     $callback = function() use($data) {
         $file = fopen('php://output', 'w');
 
-        // Iniciamos la tabla HTML que Excel interpreta como celdas
         echo "<table border='1'>";
 
-        // 1. ENCABEZADOS (Basados en tu nueva consulta)
         echo "<tr style='background-color: #cccccc;'>
                 <th style='font-weight: bold;'>Codigo</th>
                 <th style='font-weight: bold;'>Postulante</th>
@@ -60,18 +58,17 @@ class PostulacionesController extends Controller
                 <th style='font-weight: bold;'>Jornada</th>
               </tr>";
 
-        // 2. FILAS DE DATOS
         foreach ($data as $row) {
             echo "<tr>";
-            echo "<td>" . $row->codigo . "</td>";
-            echo "<td>" . htmlspecialchars($row->nombre_postulante) . "</td>";
-            echo "<td>" . $row->celular . "</td>";
-            echo "<td>" . htmlspecialchars($row->nombre_trabajo) . "</td>";
-            echo "<td>" . htmlspecialchars($row->empresa) . "</td>";
-            echo "<td>" . htmlspecialchars($row->sede_trabajo) . "</td>";
-            echo "<td>" . $row->numero_empresa . "</td>";
-            echo "<td>" . ucfirst($row->modalidad) . "</td>";
-            echo "<td>" . ucfirst(str_replace('_', ' ', $row->jornada)) . "</td>";
+            echo "<td>" . ($row->codigo ?? 'N/A') . "</td>";
+            echo "<td>" . htmlspecialchars($row->nombre_postulante ?? 'Sin Nombre') . "</td>";
+            echo "<td>" . ($row->celular ?? '-') . "</td>";
+            echo "<td>" . htmlspecialchars($row->nombre_trabajo ?? 'Sin Postulación') . "</td>";
+            echo "<td>" . htmlspecialchars($row->empresa ?? '-') . "</td>";
+            echo "<td>" . htmlspecialchars($row->sede_trabajo ?? '-') . "</td>";
+            echo "<td>" . ($row->numero_empresa ?? '-') . "</td>";
+            echo "<td>" . ucfirst($row->modalidad ?? '-') . "</td>";
+            echo "<td>" . ucfirst(str_replace('_', ' ', $row->jornada ?? '-')) . "</td>";
             echo "</tr>";
         }
 

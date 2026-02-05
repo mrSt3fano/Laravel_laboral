@@ -12,7 +12,7 @@ class gerente extends Seeder
     public function run(): void
     {
         User::create([
-            'codigo'            => 'DB1',
+            'codigo'            => 'D1',
             'id_ubicacion'      => null,
             'name'              => 'Jose Ruiz',
             'apellidos'         => 'Sistema',

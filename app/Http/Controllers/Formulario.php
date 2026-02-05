@@ -50,7 +50,7 @@ class Formulario extends Controller
             [
                 'id_ubicacion' => $ubi->id,
                 'apellidos' => $request->input('apellido'),
-                'codigo' => 'B' . $user->id,
+                'codigo' => 'D' . $user->id,
                 'pdf' => '/ruta-del-pdf-en-cpanel'
             ]
         );
