@@ -14,6 +14,8 @@
             background-color: #f2f4f7;
             font-family: 'Inter', 'Segoe UI', sans-serif;
             color: #1a1f26;
+            /* Agregamos padding superior para que el contenido no quede oculto bajo el header fijo */
+            padding-top: 85px;
         }
 
         .card-corporate {
@@ -46,10 +48,6 @@
             transform: translateY(-1px);
         }
 
-        .btn-corporate:active {
-            transform: translateY(0);
-        }
-
         .section-divider {
             border-left: 4px solid #334155;
             padding-left: 12px;
@@ -60,7 +58,7 @@
 
 <body>
 
-    <header class="bg-slate-800 py-4 mb-8 shadow-md">
+    <header class="fixed top-0 left-0 w-full bg-slate-800 py-4 shadow-md z-50">
         <div class="max-w-4xl mx-auto px-4 flex justify-between items-center">
             <div>
                 <h2 class="text-white font-bold text-lg tracking-tight uppercase">
@@ -68,7 +66,7 @@
                 </h2>
                 <p class="text-slate-400 text-xs font-medium">Sistema Interno de Auditoría y Reportes</p>
             </div>
-            <span class="text-slate-500 text-s font-mono text-sm">Bienvenido {{ Auth::user()->name }}</span>
+            <span class="text-slate-500 font-mono text-sm text-right">Bienvenido {{ Auth::user()->name }}</span>
         </div>
     </header>
 

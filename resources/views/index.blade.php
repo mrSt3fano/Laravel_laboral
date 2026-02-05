@@ -25,6 +25,222 @@
     <link href="fontawesome-5.10.1/css/all.css" rel="stylesheet">
     <link href="css/ibcorpstyle.css" rel="stylesheet">
     <title>IBHunters - Executive Search</title>
+
+    <!-- Estilos para el navbar -->
+    <style>
+        /* Variables CSS */
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-700: #374151;
+            --gray-900: #111827;
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* HEADER / NAVBAR */
+        .main-header {
+            background: #071e40;
+            border-bottom: none;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            padding: 0.8rem 0;
+            font-family: "Montserrat", sans-serif;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .header-content .navbar-brand {
+            flex-shrink: 0;
+            margin: 0;
+        }
+
+        .header-content nav {
+            flex: 0 1 auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-content nav ul li a {
+            transition: color 0.3s, opacity 0.3s;
+        }
+
+        .header-content nav ul li a:hover {
+            opacity: 0.8;
+        }
+
+        /* Navegación derecha */
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .notifications-btn {
+            position: relative;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: background 0.2s;
+            color: white;
+        }
+
+        /* DROPDOWN DE PERFIL */
+        .profile-dropdown {
+            position: relative;
+        }
+
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            background: var(--gray-50);
+            border-color: var(--gray-400);
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            text-decoration: none;
+            color: black;
+        }
+
+        .profile-name {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+
+        .icon-arrow {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            transition: transform 0.2s;
+        }
+
+        .profile-dropdown.active .icon-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* MENÚ DESPLEGABLE */
+        .profile-menu {
+            position: absolute;
+            top: calc(100% + 0.5rem);
+            right: 0;
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            min-width: 280px;
+            z-index: 50;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.2s ease;
+        }
+
+        .profile-dropdown.active .profile-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Header del menú */
+        .profile-header {
+            padding: 1rem;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .profile-header img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+        }
+
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile-info strong {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .profile-info span {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        /* Opciones del menú */
+        .profile-options {
+            list-style: none;
+            padding: 0.5rem 0;
+            margin: 0;
+        }
+
+        .profile-options li {
+            margin: 0;
+        }
+
+        .profile-options li.divider {
+            height: 1px;
+            background: var(--gray-200);
+            margin: 0.5rem 0;
+        }
+
+        .profile-options a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: var(--gray-700);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: background 0.2s;
+        }
+
+        .profile-options a:hover {
+            background: var(--gray-50);
+        }
+
+        .profile-options a .icon {
+            font-size: 1.25rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .profile-options a .count {
+            margin-left: auto;
+            background: var(--gray-200);
+            color: var(--gray-700);
+            padding: 0.125rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+    </style>
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
         integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous">
         </script>
@@ -34,18 +250,6 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
         integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous">
         </script>
-
-    <script>
-        $(document).ready(function () {
-            $("ul#menu").click(function () {
-                $("#navbarNavDropdown").hide();
-            });
-            $("#bn").click(function () {
-                $("#navbarNavDropdown").show();
-            });
-
-        });
-    </script>
 
     <script>
         $(document).ready(function () {
@@ -111,41 +315,42 @@
 
 <body id="cu">
 
-    <header>
-        <div class="mb-5">
-            <nav class="navbar fixed-top navbar-expand-lg navbar-dark scrolling-navbar"
-                style="background-color:#071e40;">
-                <div class="container">
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <a class="navbar-brand" href="/" style="min-width: 200px;">
+                    <img src="img/executivesearch.png" width="180" height="45" class="d-inline-block align-top" alt="">
+                </a>
 
-                    <a class="navbar-brand" href="#"><img src="img/executivesearch.png" width="185" height="50"
-                            class="d-inline-block align-top" alt=""></a>
-                    <button class="navbar-toggler" type="button" data-toggle="" data-target="#navbarNavDropdown" id="bn"
-                        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon" id="buttonnav"></span>
-                    </button>
-                    <div class="collapse navbar-collapse" id="navbarNavDropdown">
-                        <ul class="navbar-nav mr-auto" id="menu">
-                            <li class="nav-item"><a class="nav-link" href="#">INICIO</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#nosotros">NOSOTROS</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#metodologia">METODOLOGÍA</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#diferencia">¿QUÉ NOS DIFERENCIA?</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#contacto">CONTACTO</a></li>
-                            <li class="nav-item"><a class="nav-link" href="{{ route('usuarioName') }}">TRABAJOS</a></li>
-                            <li class="nav-item px-5"></li>
+                <!-- Menú de navegación - Centro -->
+                <nav style="flex: 1; display: flex; justify-content: center;">
+                    <ul style="list-style: none; display: flex; gap: 1.5rem; margin: 0; padding: 0; align-items: center; flex-wrap: nowrap;">
+                        <li><a href="#" style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">INICIO</a></li>
+                        <li><a href="#nosotros" style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">NOSOTROS</a></li>
+                        <li><a href="#metodologia" style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">METODOLOGÍA</a></li>
+                        <li><a href="#diferencia" style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">¿QUÉ NOS DIFERENCIA?</a></li>
+                        <li><a href="#contacto" style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">CONTACTO</a></li>
+                        <li><a href="{{ route('usuarioName') }}" style="color: #3b82f6; text-decoration: none; font-weight: 600; font-size: 0.85rem; white-space: nowrap;">TRABAJOS</a></li>
+                    </ul>
+                </nav>
 
-                            <li class="nav-item pt-1 text-center"><a href="https://www.facebook.com/ibgcorpoficial/"
-                                    title="Síguenos en Facebook"><span
-                                        class="fab fa-facebook nav-link text-center"></span></a>&nbsp;&nbsp;&nbsp;&nbsp;<a
-                                    href="https://www.linkedin.com/company/corporacion-ibgroup/"
-                                    title="Síguenos en LinkedIn"><span id="link"
-                                        class="fab fa-linkedin-in nav-link"></span></a>&nbsp;&nbsp;&nbsp;&nbsp;<a
-                                    href="https://twitter.com/IBGroupConsulto" title="Síguenos en Twitter"><span
-                                        class="fab fa-twitter nav-link"></span></a></li>
-                        </ul>
+                <!-- Navegación derecha -->
+                <nav class="header-nav" style="gap: 1rem; flex-shrink: 0;">
+                    <!-- Redes sociales -->
+                    <div style="display: flex; gap: 0.8rem; align-items: center;">
+                        <a href="https://www.facebook.com/ibgcorpoficial/" title="Síguenos en Facebook" style="color: white; font-size: 1rem;">
+                            <span class="fab fa-facebook"></span>
+                        </a>
+                        <a href="https://www.linkedin.com/company/corporacion-ibgroup/" title="Síguenos en LinkedIn" style="color: white; font-size: 1rem;">
+                            <span class="fab fa-linkedin-in"></span>
+                        </a>
+                        <a href="https://twitter.com/IBGroupConsulto" title="Síguenos en Twitter" style="color: white; font-size: 1rem;">
+                            <span class="fab fa-twitter"></span>
+                        </a>
                     </div>
-
-                </div><!-- /div container -->
-            </nav>
+                </nav>
+            </div>
         </div>
     </header>
 

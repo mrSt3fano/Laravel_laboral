@@ -51,7 +51,7 @@ Route::get('/cambiar',[CambiarRol::class,'cambiorol'])->name('subir');
 Route::get('/actualizar',function(){return view('view-job.SubirCV');})->name('actualizarCV');
 
 
-Route::get('/login1', function () {
+Route::get('/notificaciones', function () {
     return view('notificaciones');
 })->middleware(['auth', 'verified'])->name('notificaciones');
 
@@ -88,11 +88,6 @@ Route::middleware('auth')->group(function () {
 // })->name('jobs.index');
 
 Route::post('/',[EnvioController::class,'store'])->name('contact');
-Route::get('/LectorIA',ChatApp::class)->name("chat.app");
-
-Route::get('/Subir',function(){
-    return view('view-job.SubirCV');
-})->name("subir.cv");
 
 
 Route::get('/test-gemini', function () {

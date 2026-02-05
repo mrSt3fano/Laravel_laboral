@@ -37,6 +37,25 @@
                             class="d-inline-block align-top" alt=""></a>
 
 
+                    <!-- Menú de navegación - Centro -->
+                    <nav style="flex: 1; display: flex; justify-content: center;">
+                        <ul style="list-style: none; display: flex; gap: 1.5rem; margin: 0; padding: 0; align-items: center; flex-wrap: nowrap;">
+                            <li><a href="{{ url('/') }}" style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">INICIO</a></li>
+
+                            <li><a href="{{ url('/#nosotros') }}" style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">NOSOTROS</a></li>
+
+                            <li><a href="{{ url('/#metodologia') }}" style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">METODOLOGÍA</a></li>
+
+                            <li><a href="{{ url('/#diferencia') }}" style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">¿QUÉ NOS DIFERENCIA?</a></li>
+
+                            <li><a href="{{ url('/#contacto') }}" style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">CONTACTO</a></li>
+
+                            <li><a href="{{ route('usuarioName') }}" style="color: #3b82f6; text-decoration: none; font-weight: 600; font-size: 0.85rem; white-space: nowrap;">TRABAJOS</a></li>
+                        </ul>
+                    </nav>
+
+
+
 
 
                     @if (Route::has('login'))
@@ -169,14 +188,6 @@
                         @endauth
                     </nav>
                     @endif
-
-
-
-
-
-
-
-
 
 
 
