@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CambiarRol;
 use App\Http\Controllers\ProfileController;
 use App\Http\Livewire\ChatApp;
 use App\Http\Controllers\EnvioController;
@@ -43,6 +44,12 @@ Route::post('/publicar',[Publicar::class,'store']);
 //Obtener JSON con trabajos de la bd
 Route::get('/mostrarr',[JSON::class,'show']);
 
+//Subir nivel a administrador
+Route::get('/cambiar',[CambiarRol::class,'cambiorol'])->name('subir');
+
+//ACtualizar CV
+Route::get('/actualizar',function(){return view('view-job.SubirCV');})->name('actualizarCV');
+
 
 Route::get('/login1', function () {
     return view('notificaciones');
@@ -68,6 +75,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/trabajos', function(){
         return view('view-job.jobs');
     })->name('usuarioName');
+
+    //ruta para usuario
+    Route::get('/pregunta', function(){
+        return view('prueba2');
+    })->name('pregunta');
 
 
 

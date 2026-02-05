@@ -71,9 +71,7 @@ export function renderJobSidebar(job) {
                 <button class="btn-primary-postular" id="backend" data-jobid="${job.id}">
                     Quiero postular
                 </button>
-                <button class="btn-secondary-sidebar" onclick="window.guardarOferta(${job.id})">
-                    ${appState.favorites.includes(job.id) ? ' Guardado' : ' Guardar'}
-                </button>
+
             </div>
 
             <div class="info-sidebar-section">

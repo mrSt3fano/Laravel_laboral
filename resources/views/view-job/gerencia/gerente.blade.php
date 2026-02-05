@@ -1,79 +1,150 @@
-<x-slot name="header">
-    <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-        Panel de Control Gerencial
-    </h2>
-    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Administrador de Reportes</p>
-</x-slot>
+<!DOCTYPE html>
+<html lang="es">
 
-<div class="py-10 max-w-4xl mx-auto px-4">
-    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-8 flex flex-col md:flex-row gap-6 items-start">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Gerencial - IBHunter</title>
 
-        <div class="flex-1">
-            <div class="flex items-center gap-2 mb-1">
-                <span class="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded-md uppercase tracking-wider">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f2f4f7;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            color: #1a1f26;
+        }
+
+        .card-corporate {
+            border: 1px solid #d1d5db !important;
+            border-radius: 12px !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+            background: white;
+        }
+
+        .btn-corporate {
+            background-color: #1e293b;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            color: white;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+        }
+
+        .btn-corporate:hover {
+            background-color: #0f172a;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .btn-corporate:active {
+            transform: translateY(0);
+        }
+
+        .section-divider {
+            border-left: 4px solid #334155;
+            padding-left: 12px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="bg-slate-800 py-4 mb-8 shadow-md">
+        <div class="max-w-4xl mx-auto px-4 flex justify-between items-center">
+            <div>
+                <h2 class="text-white font-bold text-lg tracking-tight uppercase">
                     Panel de Control Gerencial
-                </span>
-                <span class="px-2 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-md uppercase tracking-wider">
-                    Actualizado
+                </h2>
+                <p class="text-slate-400 text-xs font-medium">Sistema Interno de Auditoría y Reportes</p>
+            </div>
+            <span class="text-slate-500 text-s font-mono text-sm">Bienvenido {{ Auth::user()->name }}</span>
+        </div>
+    </header>
+
+    <div class="max-w-4xl mx-auto px-4 pb-20">
+
+        <div class="p-6 mb-6 card-corporate">
+            <div class="flex items-center gap-2 mb-3">
+                <span class="px-2 py-0.5 border border-slate-300 text-slate-600 text-[10px] font-bold uppercase tracking-widest">
+                    Acceso Restringido
                 </span>
             </div>
-            <h1 class="text-2xl font-black text-gray-900">Consolidado de Postulaciones IBHunter</h1>
-            <p class="text-lg font-medium text-blue-600">Sede Central - Operaciones</p>
-            <div class="flex gap-4 mt-2 text-sm text-gray-500 font-medium">
-                <span>Periodo: Ene - Mar 2026</span>
-                <span>Filtro: Todos los departamentos</span>
+            <h1 class="text-xl font-bold text-slate-900 border-b pb-2">Consolidado de Registros IBHunter</h1>
+            <div class="grid grid-cols-2 gap-4 mt-4 text-sm">
+                <p class="text-slate-600 font-semibold text-xs uppercase">Sede: <span class="text-slate-900">Central - Operaciones</span></p>
+                <p class="text-slate-600 font-semibold text-xs uppercase text-right">Periodo: <span class="text-slate-900">Ene - Mar 2026</span></p>
+            </div>
+        </div>
+
+        <div class="p-8 space-y-8 card-corporate">
+
+            <section>
+                <div class="section-divider">
+                    <h3 class="text-sm font-black text-slate-800 uppercase tracking-widest">Parámetros de Filtrado</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex flex-col">
+                        <label class="text-[11px] font-bold text-slate-500 mb-1 uppercase">Rango de Fecha</label>
+                        <input type="text" value="01/01/2026 - 02/02/2026" readonly
+                            class="border border-slate-200 bg-slate-50 p-2.5 text-sm text-slate-700 outline-none">
+                    </div>
+                    <div class="flex flex-col">
+                        <label class="text-[11px] font-bold text-slate-500 mb-1 uppercase">Área Seleccionada</label>
+                        <input type="text" value="Todas las Áreas" readonly
+                            class="border border-slate-200 bg-slate-50 p-2.5 text-sm text-slate-700 outline-none">
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="section-divider">
+                    <h3 class="text-sm font-black text-slate-800 uppercase tracking-widest">Protocolo de Salida</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex flex-col">
+                        <label class="text-[11px] font-bold text-slate-500 mb-1 uppercase">Formato Final</label>
+                        <input type="text" value="Excel Document (.xlsx)" readonly
+                            class="border border-slate-200 bg-slate-50 p-2.5 text-sm text-slate-700">
+                    </div>
+                    <div class="flex flex-col">
+                        <label class="text-[11px] font-bold text-slate-500 mb-1 uppercase">Archivos Adjuntos</label>
+                        <input type="text" value="Limitado por Privilegios" readonly
+                            class="border border-slate-200 bg-slate-50 p-2.5 text-sm text-slate-400 italic">
+                    </div>
+                </div>
+            </section>
+
+            <div class="pt-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <a href="#" class="btn-corporate">
+                        Exportar Datos
+                    </a>
+
+                    <a href='/trabajos' class="btn-corporate">
+                        Panel Principal
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-8 p-3 bg-slate-50 border border-slate-200 rounded">
+                <p class="text-[10px] text-slate-400 leading-tight uppercase font-medium">
+                    Aviso: Toda exportación masiva es auditada por la Unidad de Seguridad de la Información.
+                </p>
             </div>
         </div>
     </div>
 
-    <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 space-y-10">
+</body>
 
-        <section class="space-y-6">
-            <div class="border-b border-gray-100 pb-3 flex items-center gap-3">
-                <div class="w-2 h-8 bg-blue-600 rounded-full"></div>
-                <h3 class="text-xl font-extrabold text-gray-800">Parámetros de Filtrado</h3>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="flex flex-col">
-                    <label class="text-sm font-bold text-gray-700 mb-2 uppercase tracking-tight">Rango de Fecha:</label>
-                    <input type="text" placeholder="01/01/2026 - 02/02/2026" readonly
-                        class="rounded-xl border-gray-200 bg-gray-50 focus:ring-0 shadow-sm py-3 cursor-default">
-                </div>
-                <div class="flex flex-col">
-                    <label class="text-sm font-bold text-gray-700 mb-2 uppercase tracking-tight">Área Seleccionada:</label>
-                    <input type="text" placeholder="Todas las Áreas" readonly
-                        class="rounded-xl border-gray-200 bg-gray-50 focus:ring-0 shadow-sm py-3 cursor-default">
-                </div>
-            </div>
-        </section>
-
-        <section class="space-y-6">
-            <div class="border-b border-gray-100 pb-3 flex items-center gap-3">
-                <div class="w-2 h-8 bg-green-500 rounded-full"></div>
-                <h3 class="text-xl font-extrabold text-gray-800">Opciones de Descarga</h3>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="flex flex-col">
-                    <label class="text-sm font-bold text-gray-700 mb-2 uppercase tracking-tight">Formato de Archivo:</label>
-                    <input type="text" placeholder="Excel (.xlsx)" readonly
-                        class="rounded-xl border-gray-200 bg-gray-50 py-3 cursor-default">
-                </div>
-                <div class="flex flex-col">
-                    <label class="text-sm font-bold text-gray-700 mb-2 uppercase tracking-tight">Incluir Anexos (PDF):</label>
-                    <input type="text" placeholder="No habilitado para este rol" readonly
-                        class="rounded-xl border-gray-200 bg-gray-50 py-3 cursor-default">
-                </div>
-            </div>
-        </section>
-
-        <div class="flex flex-col gap-4 pt-6">
-            <button type="button" class="w-full py-4 bg-gray-400 text-white text-lg font-black rounded-2xl shadow-2xl opacity-75 cursor-not-allowed uppercase tracking-widest">
-                Exportar Datos a Excel
-            </button>
-            <p class="text-center text-xs text-gray-400 font-medium">
-                La exportación masiva de datos está limitada a usuarios con privilegios de Gerencia General.
-            </p>
-        </div>
-    </div>
-</div>
+</html>

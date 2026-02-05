@@ -81,6 +81,12 @@
 
                                         @else
 
+                                        <li>
+                                            <x-dropdown-link :href="route('pregunta')">
+                                                {{ __('¿Desea publicar?') }}
+                                            </x-dropdown-link>
+                                        </li>
+
                                         @endif
 
                                         @if (Auth::user()->rol == 1)
@@ -95,29 +101,10 @@
 
                                         @endif
 
-                                        <li>
-                                            <a href="#" data-section="postulaciones">
-                                                Mis Postulaciones
-                                                <span class="count">0</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="#" data-section="favoritos">
-                                                Mis Favoritos
-                                                <span class="count">0</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <x-dropdown-link :href="route('notificaciones')">
-                                                {{ __('Mis alertas') }}
-                                            </x-dropdown-link>
-                                        </li>
-                                        <li>
-                                            <x-dropdown-link :href="route('chat.app')">
-                                                {{ __('Mi CV con IA') }}
-                                            </x-dropdown-link>
 
-                                        </li>
+
+
+
                                         <li class="divider"></li>
                                         <!-- <li>
                                                 <a href="#" data-section="configuracion">
@@ -128,6 +115,12 @@
                                         <li>
                                             <x-dropdown-link :href="route('profile.edit')">
                                                 {{ __('Actualizar mis datos') }}
+                                            </x-dropdown-link>
+
+                                        </li>
+                                        <li>
+                                            <x-dropdown-link :href="route('actualizarCV')">
+                                                {{ __('Actualizar mi CV') }}
                                             </x-dropdown-link>
 
                                         </li>
