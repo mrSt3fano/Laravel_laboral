@@ -222,7 +222,7 @@ export function handleSaveJob(btn) {
         btn.textContent = 'Guardar';
     }
 
-    console.log(wasAdded ? '⭐ Oferta guardada' : '❌ Oferta removida de favoritos');
+
 }
 
 
@@ -250,7 +250,7 @@ export function openApplyModal(job) {
     DOM.applyModal.classList.add('active');
     document.body.style.overflow = 'hidden';
 
-    console.log('📄 Modal de aplicación abierto para:', job.titulo);
+
 }
 
 // ==========================================
@@ -286,7 +286,7 @@ export function setupJobsEventListeners() {
         };
     }
 
-    console.log("✅ Eventos de modal de trabajo inicializados");
+
 }
 
 // Cerrar con tecla ESC
@@ -302,5 +302,5 @@ document.addEventListener('keydown', (e) => {
 // INICIALIZACIÓN
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('💼 Sistema de ofertas inicializado');
+
 });

@@ -33,7 +33,7 @@ export async function obtener() {
         return reales;
     }
     catch(error){
-        console.log('hubo un error al extraer el JSON')
+        // Error al extraer el JSON
     }
 
 }
@@ -188,7 +188,6 @@ export const userActions = {
 export function setupProfileDropdown() {
     //escudo que dice gemini
     if (!DOM.profileBtn || !DOM.profileDropdown) {
-        console.log('ℹ️ Perfil no disponible (Usuario invitado)');
         return;
     }
 
@@ -245,7 +244,6 @@ function handleProfileSection(section) {
 DOM.logoutBtn?.addEventListener('click', (e) => {
     e.preventDefault();
     if (confirm('¿Estás seguro de que deseas cerrar sesión?')) {
-        console.log('Cerrando sesión...');
         // Aquí iría la lógica de logout
         // window.location.href = '/logout';
     }

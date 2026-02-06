@@ -95,7 +95,7 @@ function handleCVFileSelect(file) {
     // Habilitar botón de envío
     DOM.submitApplication.disabled = false;
 
-    console.log('✅ CV seleccionado:', file.name);
+
 }
 
 // ==========================================
@@ -174,48 +174,8 @@ async function handleSubmitApplication() {
         // Preparar datos para Laravel
         const formData = prepareCVFormDataForLaravel();
 
-        // =============================================
-        // AQUÍ IRÍA LA PETICIÓN REAL A LARAVEL
-        // =============================================
-        /*
-        const response = await fetch('/api/jobs/' + appState.selectedJob.id + '/apply', {
-            method: 'POST',
-            headers: {
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-            },
-            body: formData
-        });
-
-        const result = await response.json();
-
-        if (response.ok) {
-            utils.showMessage(DOM.cvMessage, 'Postulación enviada correctamente', 'success');
-
-            // Guardar postulación localmente
-            userActions.addApplication(appState.selectedJob.id, {
-                nombre: selectedCVFile.name,
-                tamaño: selectedCVFile.size
-            });
-
-            // Actualizar UI
-            setTimeout(() => {
-                closeApplyModal();
-                renderJobs(); // Actualizar botón "Aplicar" a "Postulado"
-            }, 2000);
-        } else {
-            utils.showMessage(DOM.cvMessage, result.message || 'Error al enviar la postulación', 'error');
-        }
-        */
 
         // SIMULACIÓN (MOCKUP)
-        console.log('📤 FormData preparado para Laravel:', {
-            job_id: appState.selectedJob.id,
-            job_title: appState.selectedJob.titulo,
-            archivo: selectedCVFile.name,
-            tipo: selectedCVFile.type,
-            tamaño: utils.formatFileSize(selectedCVFile.size)
-        });
-
         utils.showMessage(DOM.cvMessage, '✅ Postulación enviada correctamente (simulación)', 'success');
 
         // Guardar postulación localmente
@@ -306,8 +266,5 @@ DOM.submitApplication?.addEventListener('click', handleSubmitApplication);
 // INICIALIZACIÓN
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('📎 Sistema de upload de CV inicializado');
-    console.log('📋 Configuración:');
-    console.log('   - Tamaño máximo:', utils.formatFileSize(APP_CONFIG.maxFileSize));
-    console.log('   - Formatos aceptados:', APP_CONFIG.acceptedExtensions.join(', '));
+
 });

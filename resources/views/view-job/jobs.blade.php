@@ -299,134 +299,128 @@
 
                 </div>
 
-                <!-- ========================================
-                     COLUMNA DERECHA: Información Dinámica
-                     ======================================== -->
-
-                <div style="display: flex; align-items: flex-start; gap: 20px;">
-                    <main style="flex: 1;"> </main>
-                    <aside id="infoSidebar" class="info-sidebar" style="width: 350px;">
+                <!--========================================
+                        COLUMNA DERECHA: Información Dinámica
+                    ======================================== -->
+                <aside id="infoSidebar" class="info-sidebar">
 
 
 
-                        <!-- Logo de la Empresa -->
-                        <img src="img/IBGroup.png" alt="Logo Empresa" class="company-logo">
+                    <!-- Logo de la Empresa -->
+                    <img src="img/IBGroup.png" alt="Logo Empresa" class="company-logo">
 
 
-                        <!-- Nombre de la Empresa -->
-                        <h2 class="company-name">Explora Nuestras Ofertas Laborales</h2>
-                        <p class="company-subtitle">
-                            Como parte de nuestro compromiso con la excelencia,
-                            hemos habilitado esta sección de ofertas laborales para profesionales de alto impacto en
-                            búsqueda de
-                            un nuevo desafío en sectores de infraestructura o tecnología.
-                        </p>
+                    <!-- Nombre de la Empresa -->
+                    <h2 class="company-name">Explora Nuestras Ofertas Laborales</h2>
+                    <p class="company-subtitle">
+                        Como parte de nuestro compromiso con la excelencia,
+                        hemos habilitado esta sección de ofertas laborales para profesionales de alto impacto en
+                        búsqueda de
+                        un nuevo desafío en sectores de infraestructura o tecnología.
+                    </p>
 
-                        <!-- Acciones principales -->
-                        <div class="info-sidebar-actions">
-                            <button id="btnSubirCVGeneral" class="btn-primary-sidebar"
-                                style="border: none; width: 100%; display: block; text-align: center;">
-                                Subir CV a base general
-                            </button>
-                            <button class="btn-secondary-sidebar">Compartir</button>
-                        </div>
+                    <!-- Acciones principales -->
+                    <div class="info-sidebar-actions">
+                        <button id="btnSubirCVGeneral" class="btn-primary-sidebar"
+                            style="border: none; width: 100%; display: block; text-align: center;">
+                            Subir CV a base general
+                        </button>
+                        <button class="btn-secondary-sidebar">Compartir</button>
+                    </div>
 
-                        <!-- Preguntas frecuentes -->
-                        <div class="info-sidebar-section">
-                            <h4>Preguntas frecuentes</h4>
+                    <!-- Preguntas frecuentes -->
+                    <div class="info-sidebar-section">
+                        <h4>Preguntas frecuentes</h4>
 
-                            <div class="faq-accordion">
-                                <!-- FAQ 1 -->
-                                <div class="faq-item">
-                                    <button class="faq-question" type="button">
-                                        <span>¿Cómo me postulo?</span>
-                                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20"
-                                            fill="none">
-                                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2"
-                                                stroke-linecap="round" stroke-linejoin="round" />
-                                        </svg>
-                                    </button>
-                                    <div class="faq-answer">
-                                        <p><strong>Postular es rápido y sencillo.</strong></p>
-                                        <p>Solo debes ingresar a la oferta laboral de tu interés y hacer clic en el
-                                            botón <strong>"Quiero postular"</strong>. Asegúrate de que tu perfil esté
-                                            completo y actualizado, ya que la información registrada será la que revisen
-                                            las empresas.</p>
-                                    </div>
+                        <div class="faq-accordion">
+                            <!-- FAQ 1 -->
+                            <div class="faq-item">
+                                <button class="faq-question" type="button">
+                                    <span>¿Cómo me postulo?</span>
+                                    <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20"
+                                        fill="none">
+                                        <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                                <div class="faq-answer">
+                                    <p><strong>Postular es rápido y sencillo.</strong></p>
+                                    <p>Solo debes ingresar a la oferta laboral de tu interés y hacer clic en el
+                                        botón <strong>"Quiero postular"</strong>. Asegúrate de que tu perfil esté
+                                        completo y actualizado, ya que la información registrada será la que revisen
+                                        las empresas.</p>
                                 </div>
+                            </div>
 
-                                <!-- FAQ 2 -->
-                                <div class="faq-item">
-                                    <button class="faq-question" type="button">
-                                        <span>Actualiza tu perfil</span>
-                                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20"
-                                            fill="none">
-                                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2"
-                                                stroke-linecap="round" stroke-linejoin="round" />
-                                        </svg>
-                                    </button>
-                                    <div class="faq-answer">
-                                        <p><strong>Mantener tu perfil actualizado aumenta tus oportunidades
-                                                laborales.</strong></p>
-                                        <p>Puedes editar tu información personal, experiencia, estudios y habilidades en
-                                            cualquier momento desde la sección <strong>"Actualizar mis datos"</strong>.
-                                        </p>
-                                        <p>Un perfil completo y actualizado permite a los reclutadores conocerte mejor y
-                                            contactarte para oportunidades acordes a tu perfil.</p>
-                                    </div>
+                            <!-- FAQ 2 -->
+                            <div class="faq-item">
+                                <button class="faq-question" type="button">
+                                    <span>Actualiza tu perfil</span>
+                                    <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20"
+                                        fill="none">
+                                        <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                                <div class="faq-answer">
+                                    <p><strong>Mantener tu perfil actualizado aumenta tus oportunidades
+                                            laborales.</strong></p>
+                                    <p>Puedes editar tu información personal, experiencia, estudios y habilidades en
+                                        cualquier momento desde la sección <strong>"Actualizar mis datos"</strong>.
+                                    </p>
+                                    <p>Un perfil completo y actualizado permite a los reclutadores conocerte mejor y
+                                        contactarte para oportunidades acordes a tu perfil.</p>
                                 </div>
+                            </div>
 
-                                <!-- FAQ 3 -->
-                                <div class="faq-item">
-                                    <button class="faq-question" type="button">
-                                        <span>Recomendaciones</span>
-                                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20"
-                                            fill="none">
-                                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2"
-                                                stroke-linecap="round" stroke-linejoin="round" />
-                                        </svg>
-                                    </button>
-                                    <div class="faq-answer">
-                                        <p><strong>Para mejorar tus posibilidades de ser seleccionado:</strong></p>
-                                        <ul>
-                                            <li>Completa todos los campos de tu perfil.</li>
-                                            <li>Describe claramente tu experiencia y habilidades.</li>
-                                            <li>Revisa que tu información de contacto sea correcta.</li>
-                                            <li>Postula solo a vacantes que se ajusten a tu perfil profesional.</li>
-                                        </ul>
-                                        <p>Un perfil bien estructurado y honesto genera mayor confianza en los
-                                            empleadores.</p>
-                                    </div>
+                            <!-- FAQ 3 -->
+                            <div class="faq-item">
+                                <button class="faq-question" type="button">
+                                    <span>Recomendaciones</span>
+                                    <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20"
+                                        fill="none">
+                                        <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                                <div class="faq-answer">
+                                    <p><strong>Para mejorar tus posibilidades de ser seleccionado:</strong></p>
+                                    <ul>
+                                        <li>Completa todos los campos de tu perfil.</li>
+                                        <li>Describe claramente tu experiencia y habilidades.</li>
+                                        <li>Revisa que tu información de contacto sea correcta.</li>
+                                        <li>Postula solo a vacantes que se ajusten a tu perfil profesional.</li>
+                                    </ul>
+                                    <p>Un perfil bien estructurado y honesto genera mayor confianza en los
+                                        empleadores.</p>
                                 </div>
+                            </div>
 
-                                <!-- FAQ 4 -->
-                                <div class="faq-item">
-                                    <button class="faq-question" type="button">
-                                        <span>Contacto con soporte</span>
-                                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20"
-                                            fill="none">
-                                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2"
-                                                stroke-linecap="round" stroke-linejoin="round" />
-                                        </svg>
-                                    </button>
-                                    <div class="faq-answer">
-                                        <p><strong>Si tienes dudas o presentas algún inconveniente con la plataforma,
-                                                nuestro equipo de soporte está disponible para ayudarte.</strong></p>
-                                        <p>Puedes contactarnos a través del siguiente correo: <a
-                                                href="mailto:info@jobportal.com"
-                                                style="color: #1e3a8a; text-decoration: underline;">info@jobportal.com</a>
-                                        </p>
-                                        <p>Nos esforzamos por responder en el menor tiempo posible y brindarte una
-                                            solución clara y efectiva.</p>
-                                    </div>
+                            <!-- FAQ 4 -->
+                            <div class="faq-item">
+                                <button class="faq-question" type="button">
+                                    <span>Contacto con soporte</span>
+                                    <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20"
+                                        fill="none">
+                                        <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                                <div class="faq-answer">
+                                    <p><strong>Si tienes dudas o presentas algún inconveniente con la plataforma,
+                                            nuestro equipo de soporte está disponible para ayudarte.</strong></p>
+                                    <p>Puedes contactarnos a través del siguiente correo: <a
+                                            href="mailto:info@jobportal.com"
+                                            style="color: #1e3a8a; text-decoration: underline;">info@jobportal.com</a>
+                                    </p>
+                                    <p>Nos esforzamos por responder en el menor tiempo posible y brindarte una
+                                        solución clara y efectiva.</p>
                                 </div>
                             </div>
                         </div>
+                    </div>
 
-                    </aside>
-                </div>
-
-
+                </aside>
 
             </div>
 
@@ -568,31 +562,6 @@
             </div>
         </div>
     </footer>
-
-    <!-- ========================================
-         SCRIPT DE DEBUG (TEMPORAL)
-         ======================================== -->
-    <script>
-        // DEBUG: Verificar estado del DOM
-        document.addEventListener('DOMContentLoaded', () => {
-            console.log('----------------views/view-job/jobs.blade.php-------------------');
-            console.log('🔍 DEBUG - Verificando DOM:');
-            console.log('Filtro Ubicación:', !!document.getElementById('filterUbicacion'));
-            console.log('Filtro Área:', !!document.getElementById('filterArea'));
-            console.log('Filtro Tipo:', !!document.getElementById('filterTipo'));
-            console.log('Filtro Modalidad:', !!document.getElementById('filterModalidad'));
-
-            // Verificar que los dropdowns existan
-            const filterUbicacion = document.getElementById('filterUbicacion');
-            if (filterUbicacion) {
-                console.log('✅ Dropdown Ubicación encontrado');
-            } else {
-                console.error('❌ No se encontró dropdown de Ubicación');
-            }
-
-            console.log('----------------views/view-job/jobs.blade.php-------------------');
-        });
-    </script>
 
 </body>
 

@@ -11,7 +11,6 @@ export function renderJobSidebar(job) {
     const sidebar = document.getElementById('infoSidebar');
 
     if (!sidebar) {
-        console.error('❌ No se encontró #infoSidebar');
         return;
     }
 
@@ -148,8 +147,6 @@ export function renderJobSidebar(job) {
 
     `;
 
-    console.log(' Sidebar actualizado con:', job.titulo);
-
     // Reinicializar el acordeón después de actualizar el contenido
     initFAQAccordion();
 }
@@ -195,9 +192,7 @@ document.addEventListener('click', function (e) {
         e.preventDefault();
         const idCapturado = e.target.getAttribute('data-jobid');
 
-        console.log("Botón detectado, iniciando envío...");
         if (!idCapturado) {
-            console.error("No se pudo obtener el ID del trabajo");
             return;
         }
 
@@ -219,7 +214,6 @@ document.addEventListener('click', function (e) {
             })
             .then(data => alert(data.message))
             .catch(error => {
-                console.error('Error:', error);
                 alert('Hubo un problema al procesar la solicitud.');
             });
     }
@@ -383,6 +377,5 @@ window.guardarOferta = function (jobId) {
 // INICIALIZACIÓN
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('📱 Sistema de sidebar dinámico inicializado');
     clearJobSidebar(); // Restaurar estado inicial
 });

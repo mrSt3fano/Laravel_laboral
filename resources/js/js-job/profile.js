@@ -118,8 +118,6 @@ export function removeFavorite(jobId) {
     userActions.toggleFavorite(jobId);
     showFavoritesSection(); // Recargar la sección
     renderJobs(); // Actualizar tarjetas principales
-
-    console.log('❌ Oferta removida de favoritos:', jobId);
 }
 
 // ==========================================
@@ -147,8 +145,6 @@ export function showNotificationsSection() {
             leida: true
         }
     ];
-
-    console.log('🔔 Notificaciones:', notifications);
 }
 
 // ==========================================
@@ -161,8 +157,6 @@ export function showCVSection() {
     // - CV actual del usuario
     // - Opción para subir nuevo CV
     // - Opción para editar CV en línea
-
-    console.log('📝 Gestión de CV');
 }
 
 // ==========================================
@@ -176,16 +170,12 @@ export function showSettingsSection() {
     // - Alertas de empleo
     // - Privacidad
     // - Cambiar contraseña
-
-    console.log('⚙️ Configuración');
 }
 
 // ==========================================
 // INICIALIZACIÓN
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('👤 Sistema de perfil inicializado');
-
     // Actualizar contadores en el menú de perfil
     updateProfileCounters();
 });
@@ -217,6 +207,5 @@ export function updateProfileCounters() {
 window.removeFavorite = removeFavorite;
 
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('👤 Sistema de perfil inicializado');
     updateProfileCounters();
 });

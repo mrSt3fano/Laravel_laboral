@@ -14,13 +14,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     //llamar al JSON
         await obtener();
 
-    console.log("----------------js/js-job/app.js-------------------")
-    console.log('🚀 Aplicación Job Portal iniciada');
-    console.log('📊 Total de ofertas:', appState.allJobs.length);
-    console.log('-----------JSON---------0',obtener())
-    console.log('⭐ Favoritos:', appState.favorites.length);
-    console.log('📄 Postulaciones:', appState.applications.length);
-
 
     // Inicializar ofertas filtradas
     appState.filteredJobs = [...appState.allJobs];
@@ -38,12 +31,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (appState.allJobs.length > 0) {
         renderJobs();
-    } else {
-        console.warn("⚠️ No hay trabajos para mostrar");
     }
-
-    console.log('✅ Inicialización completada');
-     console.log("----------------js/js-job/app.js-------------------")
 });
 
 }

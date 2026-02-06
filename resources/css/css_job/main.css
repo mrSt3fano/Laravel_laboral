@@ -753,10 +753,14 @@ html {
 
 .info-sidebar {
     position: sticky;
-    top: 100px; /* debajo del header */
-    height: calc(100vh - 120px);
+    top: 80px;
+    height: calc(100vh - 100px);
     overflow-y: auto;
     background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    align-self: flex-start;
 }
 
 /* Opcional: Personaliza la barra de scroll para que sea elegante */
