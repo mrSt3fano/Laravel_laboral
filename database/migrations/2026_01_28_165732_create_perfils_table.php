@@ -28,7 +28,7 @@ return new class extends Migration
             $table->foreign('usuario_id')
                 ->references('id')
                 ->on('users')
-                ->cascadeOnDelete();
+                ->cascadeOnDelete();//necesario para cuando se elimina el usuario se elimina su perfil
 });
 
     }

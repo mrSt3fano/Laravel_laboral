@@ -14,12 +14,13 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('codigo')->nullable();
-            $table->unsignedBigInteger('id_ubicacion')->unique()->nullable();
+            $table->unsignedBigInteger('id_ubicacion')->unique()->nullable();//hacemos que se comporte como 1:1
             $table->string('name')->nullable();
             $table->string('apellidos')->nullable();
             $table->string('email')->nullable();
             $table->timestamp('email_verified_at');
             $table->string('password');
+            $table->integer('rol')->default(3); // 1-superadmin | 2-admin | 3-normal
             $table->string('pdf')->nullable();
             $table->unsignedTinyInteger('enabled')->nullable();
             $table->rememberToken();
@@ -27,8 +28,8 @@ return new class extends Migration
 
             $table->foreign('id_ubicacion')
                 ->references('id')
-                ->on('ubicacion')
-                ->cascadeOnDelete();
+                ->on('ubicacion');
+                //no hay ondelete cascade porque no queremos que si se elimina la ubicacion se elimine el user
         });
     }
 

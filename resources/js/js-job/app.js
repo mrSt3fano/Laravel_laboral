@@ -4,10 +4,14 @@
    Archivo de inicialización y configuración global
    ========================================== */
 
+// import { renderJobs,setupJobsEventListeners } from './jobs.js';
+// import { applyFilters } from './filters.js';
+
 // ==========================================
 // CONFIGURACIÓN GLOBAL
 // ==========================================
-import { jobsData } from '../js-data-job/jobs-sample';
+// import { jobsData } from '../js-data-job/jobs-sample';
+import {aaa} from './iniciador.js'
 
 export const APP_CONFIG = {
     itemsPerPage: 10,
@@ -20,11 +24,26 @@ export const APP_CONFIG = {
     acceptedExtensions: ['.pdf', '.doc', '.docx']
 };
 
+export async function obtener() {
+    try{
+        const datos = await fetch('/mostrarr');
+        const reales= await datos.json();
+
+        appState.allJobs=reales;
+        return reales;
+    }
+    catch(error){
+        console.log('hubo un error al extraer el JSON')
+    }
+
+}
+
+
 // ==========================================
 // ESTADO GLOBAL DE LA APLICACIÓN
 // ==========================================
 export const appState = {
-    allJobs: [...jobsData],
+    allJobs: [],
     filteredJobs: [],
     currentPage: 0,
     activeFilters: {
@@ -100,7 +119,7 @@ export const utils = {
         return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + ' ' + sizes[i];
     },
 
-    // Debounce para búsqueda
+    // Debounce para búsqueda DESACTIVADO
     debounce(func, wait) {
         let timeout;
         return function executedFunction(...args) {
@@ -167,6 +186,12 @@ export const userActions = {
 // TOGGLE DROPDOWN DE PERFIL
 // ==========================================
 export function setupProfileDropdown() {
+    //escudo que dice gemini
+    if (!DOM.profileBtn || !DOM.profileDropdown) {
+        console.log('ℹ️ Perfil no disponible (Usuario invitado)');
+        return;
+    }
+
     DOM.profileBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         DOM.profileDropdown.classList.toggle('active');
@@ -174,7 +199,7 @@ export function setupProfileDropdown() {
 
     // Cerrar al hacer click fuera
     document.addEventListener('click', (e) => {
-        if (!DOM.profileDropdown.contains(e.target)) {
+        if (DOM.profileDropdown && !DOM.profileDropdown.contains(e.target)) {
             DOM.profileDropdown.classList.remove('active');
         }
     });
@@ -226,22 +251,5 @@ DOM.logoutBtn?.addEventListener('click', (e) => {
     }
 });
 
-// ==========================================
-// INICIALIZACIÓN
-// ==========================================
-document.addEventListener('DOMContentLoaded', () => {
-    console.log("----------------js/js-job/app.js-------------------")
-    console.log('🚀 Aplicación Job Portal iniciada');
-    console.log('📊 Total de ofertas:', jobsData.length);
-    console.log('⭐ Favoritos:', appState.favorites.length);
-    console.log('📄 Postulaciones:', appState.applications.length);
 
-    // Configurar dropdown de perfil
-    setupProfileDropdown();
-
-    // Inicializar ofertas filtradas
-    appState.filteredJobs = [...appState.allJobs];
-
-    console.log('✅ Inicialización completada');
-     console.log("----------------js/js-job/app.js-------------------")
-});
+aaa();//NO ELIMINAR

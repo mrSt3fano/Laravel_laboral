@@ -13,15 +13,25 @@ return new class extends Migration
     {
         Schema::create('trabajo', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('usuario_id')->nullable();
             $table->string('titulo', 50)->nullable();
+            $table->string('empresa')->nullable();
             $table->text('descripcion')->nullable();
+            $table->text('requisitos')->nullable();
             $table->string('ubicacion', 80)->nullable();
-            $table->string('area', 80)->nullable();
+            $table->enum('departamento',['lima', 'arequipa','cusco','almacen','piura','trujillo'])->nullable();
+            $table->float('salario')->nullable();
+            $table->enum('area', ['ventas', 'callcenter','atencion','almacen','produccion','administracion'])->nullable();
             $table->string('web', 80)->nullable();
             $table->string('numContacto', 20)->nullable();
             $table->enum('estado', ['activo', 'inactivo'])->nullable();
 
             $table->timestamps();
+            $table->foreign('usuario_id')
+                ->references('id')
+                ->on('users')
+                ->cascadeOnDelete();//para que cuando se elimine el usuario publicador
+                                    //tambien se eliminen sus ofertas publicadas
 });
 
     }

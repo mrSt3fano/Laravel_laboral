@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Ubicacion extends Model
 {
@@ -14,9 +14,9 @@ class Ubicacion extends Model
         'departamento'
     ];
 
-    //relacion 1:N con usuario
-    public function usuarios(): HasMany
+    //relacion 1:1 con usuario
+    public function usuarios(): HasOne
     {
-        return $this->hasMany(User::class, 'id_ubicacion','id');
+        return $this->hasOne(User::class, 'id_ubicacion','id');
     }
 }

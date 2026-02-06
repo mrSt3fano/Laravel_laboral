@@ -26,12 +26,7 @@
     "src": "resources/js/app.js",
     "isEntry": true
   },
-  "resources/js/js-data-job/jobs-sample.js": {
-    "file": "assets/jobs-sample-D41HksEx.js",
-    "name": "jobs-sample",
-    "src": "resources/js/js-data-job/jobs-sample.js",
-    "isEntry": true
-  },
+
   "resources/js/js-job/app.js": {
     "file": "assets/app-TUHtEq0-.js",
     "name": "app",

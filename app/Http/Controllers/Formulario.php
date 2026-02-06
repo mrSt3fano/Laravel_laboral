@@ -50,7 +50,7 @@ class Formulario extends Controller
             [
                 'id_ubicacion' => $ubi->id,
                 'apellidos' => $request->input('apellido'),
-                'codigo' => 'B' . $user->id,
+                'codigo' => 'D' . $user->id,
                 'pdf' => '/ruta-del-pdf-en-cpanel'
             ]
         );
@@ -97,10 +97,10 @@ class Formulario extends Controller
 
 
 
-
-        Contacto::Create(
+        //1:1
+        Contacto::updateOrCreate(
+             ['usuario_id' => $user->id],
             [
-                'usuario_id' => $user->id,
                 'celular' => $request->input('celular'),
                 'linkedin' => $request->input('linkedin')
             ]

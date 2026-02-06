@@ -8,20 +8,7 @@
     <title>Portal de Empleo - Encuentra tu trabajo ideal</title>
 
     <!-- Vite Assets -->
-    @vite([
-    'resources/css/css_job/main.css',
-    'resources/css/css_job/filters.css',
-    'resources/css/css_job/profile.css',
-
-    'resources/js/js-data-job/jobs-sample.js',
-
-    'resources/js/js-job/app.js',
-    'resources/js/js-job/filters.js',
-    'resources/js/js-job/jobs.js',
-    'resources/js/js-job/jobs-info.js',
-    'resources/js/js-job/profile.js',
-    'resources/js/js-job/cv-upload.js'
-    ])
+    @vite(['resources/css/css_job/main.css', 'resources/css/css_job/filters.css', 'resources/css/css_job/profile.css', 'resources/js/js-job/app.js', 'resources/js/js-job/filters.js', 'resources/js/js-job/jobs.js', 'resources/js/js-job/jobs-info.js', 'resources/js/js-job/profile.js', 'resources/js/js-job/cv-upload.js'])
 </head>
 
 <body>
@@ -30,135 +17,174 @@
          HEADER / NAVBAR - ESTILO MANDOMEDIO
          ======================================== -->
     <header class="main-header">
-        <nav class="navbar fixed-top navbar-expand-lg navbar-dark scrolling-navbar"
-            style="background-color:#071e40;">
+        <nav class="navbar fixed-top navbar-expand-lg navbar-dark scrolling-navbar" style="background-color:#071e40;">
             <div class="container">
                 <div class="header-content">
                     <!-- Logo -->
-                    <a class="navbar-brand" href="/"><img src="img/executivesearch.png" width="185" height="50"
-                            class="d-inline-block align-top" alt=""></a>
+                    <a class="navbar-brand" href="/"><img src="img/executivesearch.png" width="185"
+                            height="50" class="d-inline-block align-top" alt=""></a>
+
+
+                    <!-- Menú de navegación - Centro -->
+                    <nav style="flex: 1; display: flex; justify-content: center;">
+                        <ul
+                            style="list-style: none; display: flex; gap: 1.5rem; margin: 0; padding: 0; align-items: center; flex-wrap: nowrap;">
+                            <li><a href="{{ url('/') }}"
+                                    style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">INICIO</a>
+                            </li>
+
+                            <li><a href="{{ url('/#nosotros') }}"
+                                    style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">NOSOTROS</a>
+                            </li>
+
+                            <li><a href="{{ url('/#metodologia') }}"
+                                    style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">METODOLOGÍA</a>
+                            </li>
+
+                            <li><a href="{{ url('/#diferencia') }}"
+                                    style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">¿QUÉ
+                                    NOS DIFERENCIA?</a></li>
+
+                            <li><a href="{{ url('/#contacto') }}"
+                                    style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">CONTACTO</a>
+                            </li>
+
+                            <li><a href="{{ route('usuarioName') }}"
+                                    style="color: #3b82f6; text-decoration: none; font-weight: 600; font-size: 0.85rem; white-space: nowrap;">TRABAJOS</a>
+                            </li>
+                        </ul>
+                    </nav>
+
 
 
 
 
                     @if (Route::has('login'))
 
-                    <nav class="flex items-center justify-end gap-4">
-                        @auth
+                        <nav class="flex items-center justify-end gap-4">
+                            @auth
 
 
-                        <!-- Navegación derecha -->
-                        <nav class="header-nav">
-                            <button class="notifications-btn" id="notificationsBtn">
+                                <!-- Navegación derecha -->
+                                <nav class="header-nav">
+                                    <button class="notifications-btn" id="notificationsBtn">
 
-                            </button>
+                                    </button>
 
-                            <!-- Mini Perfil Dropdown -->
-                            <div class="profile-dropdown" id="profileDropdown">
-                                <button class="profile-btn" id="profileBtn">
-                                    <span class="profile-name">Hola {{ Auth::user()->name }}</span>
-                                    <span class="icon-arrow">▼</span>
-                                </button>
+                                    <!-- Mini Perfil Dropdown -->
+                                    <div class="profile-dropdown" id="profileDropdown">
+                                        <button class="profile-btn" id="profileBtn">
+                                            <span class="profile-name">Hola {{ Auth::user()->name }}</span>
+                                            <span class="icon-arrow">▼</span>
+                                        </button>
 
-                                <!-- Dropdown Menu -->
-                                <div class="profile-menu" id="profileMenu">
-                                    <div class="profile-header">
-                                        <img src="img\AA1C6n0P.png" alt="Perfil">
-                                        <div class="profile-info">
-                                            <strong>{{ Auth::user()->name }}</strong>
-                                            <span>{{ Auth::user()->email }}</span>
+                                        <!-- Dropdown Menu -->
+                                        <div class="profile-menu" id="profileMenu">
+                                            <div class="profile-header">
+                                                <img src="img\AA1C6n0P.png" alt="Perfil">
+                                                <div class="profile-info">
+                                                    <strong>{{ Auth::user()->name }}</strong>
+                                                    <span>{{ Auth::user()->email }}</span>
+                                                </div>
+                                            </div>
+
+
+                                            <ul class="profile-options">
+
+                                                @if (Auth::user()->rol == 1 || Auth::user()->rol == 2)
+                                                    <li>
+                                                        <x-dropdown-link :href="route('administradorName')">
+                                                            {{ __('Publicar Trabajo') }}
+                                                        </x-dropdown-link>
+                                                    </li>
+                                                @else
+                                                    <li>
+                                                        <x-dropdown-link :href="route('pregunta')">
+                                                            {{ __('¿Desea publicar?') }}
+                                                        </x-dropdown-link>
+                                                    </li>
+                                                @endif
+
+                                                @if (Auth::user()->rol == 1)
+                                                    <li>
+                                                        <x-dropdown-link :href="route('gerenciaName')">
+                                                            {{ __('Gerencia') }}
+                                                        </x-dropdown-link>
+                                                    </li>
+                                                @else
+                                                @endif
+
+
+
+
+
+                                                <li class="divider"></li>
+                                                <!-- <li>
+                                                    <a href="#" data-section="configuracion">
+                                                        <span class="icon">⚙️</span>
+                                                        Configuración
+                                                    </a>
+                                                </li> -->
+                                                <li>
+                                                    <x-dropdown-link :href="route('profile.edit')">
+                                                        {{ __('Actualizar mi Login') }}
+                                                    </x-dropdown-link>
+
+                                                </li>
+                                                <li>
+                                                    <x-dropdown-link :href="route('actualizarDatos')">
+                                                        {{ __('Actualizar mis datos') }}
+                                                    </x-dropdown-link>
+
+                                                </li>
+                                                <li>
+                                                    <x-dropdown-link :href="route('actualizarCV')">
+                                                        {{ __('Actualizar mi CV') }}
+                                                    </x-dropdown-link>
+
+                                                </li>
+                                                <li>
+                                                    <form method="POST" action="{{ route('logout') }}">
+                                                        @csrf
+
+                                                        <x-dropdown-link :href="route('logout')"
+                                                            onclick="event.preventDefault();
+                                                                        this.closest('form').submit();">
+                                                            {{ __('Cerrar Sesión') }}
+                                                        </x-dropdown-link>
+                                                    </form>
+                                                </li>
+
+
+                                            </ul>
                                         </div>
                                     </div>
-                                    <ul class="profile-options">
-                                        <li>
-                                            <a href="#" data-section="postulaciones">
-                                                Mis Postulaciones
-                                                <span class="count">0</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="#" data-section="favoritos">
-                                                Mis Favoritos
-                                                <span class="count">0</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <x-dropdown-link :href="route('notificaciones')">
-                                                {{ __('Mis alertas') }}
-                                            </x-dropdown-link>
-                                        </li>
-                                        <li>
-                                            <x-dropdown-link :href="route('chat.app')">
-                                                {{ __('Mi CV con IA') }}
-                                            </x-dropdown-link>
+                                </nav>
+                            @else
+                                <a href="{{ route('login') }}">
+                                    <span class="profile-btn">Iniciar sesión</span>
+                                </a>
 
-                                        </li>
-                                        <li class="divider"></li>
-                                        <!-- <li>
-                                                <a href="#" data-section="configuracion">
-                                                    <span class="icon">⚙️</span>
-                                                    Configuración
-                                                </a>
-                                            </li> -->
-                                        <li>
-                                            <x-dropdown-link :href="route('profile.edit')">
-                                                {{ __('Actualizar mis datos') }}
-                                            </x-dropdown-link>
+                                <!-- <a
+                                href="{{ route('login') }}"
+                                class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] text-[#1b1b18] border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal"
+                            >
+                                Iniciar sesión
+                            </a> -->
+                                @if (Route::has('register'))
+                                    <a href="{{ route('register') }}" class="profile-btn">
+                                        Regístrate
+                                    </a>
 
-                                        </li>
-                                        <li>
-                                            <form method="POST" action="{{ route('logout') }}">
-                                                @csrf
-
-                                                <x-dropdown-link :href="route('logout')"
-                                                    onclick="event.preventDefault();
-                                                                        this.closest('form').submit();">
-                                                    {{ __('Cerrar Sesión') }}
-                                                </x-dropdown-link>
-                                            </form>
-                                        </li>
-
-
-                                    </ul>
-                                </div>
-                            </div>
+                                    <!-- <div class="profile-dropdown" id="profileDropdown">
+                                        <button class="profile-btn" id="profileBtn">
+                                           <span class="profile-name">Registrarse</span>
+                                        </button>
+                                    </div> -->
+                                @endif
+                            @endauth
                         </nav>
-
-
-                        @else
-                        <a href="{{ route('login') }}">
-                            <span class="profile-btn">Iniciar sesión</span>
-                        </a>
-
-                        <!-- <a
-                            href="{{ route('login') }}"
-                            class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] text-[#1b1b18] border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal"
-                        >
-                            Iniciar sesión
-                        </a> -->
-                        @if (Route::has('register'))
-                        <a href="{{ route('register') }}"
-                            class="profile-btn">
-                            Regístrate
-                        </a>
-
-                        <!-- <div class="profile-dropdown" id="profileDropdown">
-                                    <button class="profile-btn" id="profileBtn">
-                                       <span class="profile-name">Registrarse</span>
-                                    </button>
-                                </div> -->
-                        @endif
-                        @endauth
-                    </nav>
                     @endif
-
-
-
-
-
-
-
-
 
 
 
@@ -217,10 +243,8 @@
                                     <label class="filter-heading" for="filterTipo">Empleo</label>
                                     <select id="filterTipo" class="filter-select">
                                         <option value="">Todos</option>
-                                        <option value="Tiempo completo">Tiempo completo</option>
-                                        <option value="Part-time">Part-time</option>
-                                        <option value="Freelance">Freelance</option>
-                                        <option value="Practica">Práctica</option>
+                                        <option value="tiempo_completo">Tiempo Completo</option>
+                                        <option value="medio_tiempo">Medio Tiempo</option>
                                     </select>
                                 </div>
 
@@ -228,9 +252,9 @@
                                     <label class="filter-heading" for="filterModalidad">Modalidad</label>
                                     <select id="filterModalidad" class="filter-select">
                                         <option value="">Todas</option>
-                                        <option value="Presencial">Presencial</option>
-                                        <option value="Remoto">Remoto</option>
-                                        <option value="Híbrido">Híbrido</option>
+                                        <option value="presencial">Presencial</option>
+                                        <option value="remoto">Remoto</option>
+                                        <option value="hibrido">Híbrido</option>
                                     </select>
                                 </div>
                             </div>
@@ -239,11 +263,10 @@
                                 <button class="btn-clear-filters" id="clearFilters">Borrar todo</button>
 
                                 @auth
-                                    @if(Auth::user()->email === 'mendozajhunior90@gmail.com' || (isset(Auth::user()->rol_id) && Auth::user()->rol_id == 1))
-                                        <a href="{{ route('exportar.postulaciones') }}" 
-                                        title="Descargar Reporte Excel"
-                                        style="background-color: #28a745; color: white; padding: 8px 15px; border-radius: 4px; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 5px; height: 38px; border: 1px solid #218838; transition: 0.3s;">
-                                        <span style="font-size: 18px;">📊</span> Reporte Excel
+                                    @if (Auth::user()->email === 'mendozajhunior90@gmail.com' || (isset(Auth::user()->rol_id) && Auth::user()->rol_id == 1))
+                                        <a href="{{ route('exportar.postulaciones') }}" title="Descargar Reporte Excel"
+                                            style="background-color: #28a745; color: white; padding: 8px 15px; border-radius: 4px; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 5px; height: 38px; border: 1px solid #218838; transition: 0.3s;">
+                                            <span style="font-size: 18px;">📊</span> Reporte Excel
                                         </a>
                                     @endif
                                 @endauth
@@ -291,7 +314,6 @@
                                 <span class="icon">▼</span>
                             </button>
                         </div>
-                        
                     </section>
 
                 </div>
@@ -302,30 +324,30 @@
 
                 <div style="display: flex; align-items: flex-start; gap: 20px;">
                     <main style="flex: 1;"> </main>
-                    
                     <aside id="infoSidebar" class="info-sidebar" style="width: 350px;">
-                        
+
+
 
                         <!-- Logo de la Empresa -->
-                        <img src="img/IBGroup.png"
-                            alt="Logo Empresa"
-                            class="company-logo">
+                        <img src="img/IBGroup.png" alt="Logo Empresa" class="company-logo">
 
 
                         <!-- Nombre de la Empresa -->
                         <h2 class="company-name">Explora Nuestras Ofertas Laborales</h2>
                         <p class="company-subtitle">
                             Como parte de nuestro compromiso con la excelencia,
-                            hemos habilitado esta sección de ofertas laborales para profesionales de alto impacto en búsqueda de
+                            hemos habilitado esta sección de ofertas laborales para profesionales de alto impacto en
+                            búsqueda de
                             un nuevo desafío en sectores de infraestructura o tecnología.
                         </p>
 
                         <!-- Acciones principales -->
                         <div class="info-sidebar-actions">
-                            <button id="btnSubirCVGeneral" class="btn-primary-sidebar" style="border: none; width: 100%; display: block; text-align: center;">
+                            <button id="btnSubirCVGeneral" class="btn-primary-sidebar"
+                                style="border: none; width: 100%; display: block; text-align: center;">
                                 Subir CV a base general
                             </button>
-                            <button class="btn-secondary-sidebar" onclick="alert('Función de compartir')">Compartir</button>
+                            <button class="btn-secondary-sidebar">Compartir</button>
                         </div>
 
                         <!-- Preguntas frecuentes -->
@@ -333,9 +355,11 @@
                             <h4>Preguntas frecuentes</h4>
                             <ul>
                                 <li><a href="#" onclick="alert('¿Cómo me postulo?')">¿Cómo me postulo?</a></li>
-                                <li><a href="#" onclick="alert('Actualiza tu perfil')">Actualiza tu perfil</a></li>
+                                <li><a href="#" onclick="alert('Actualiza tu perfil')">Actualiza tu perfil</a>
+                                </li>
                                 <li><a href="#" onclick="alert('Recomendaciones')">Recomendaciones</a></li>
-                                <li><a href="#" onclick="alert('Contacto con soporte')">Contacto con soporte</a></li>
+                                <li><a href="#" onclick="alert('Contacto con soporte')">Contacto con soporte</a>
+                                </li>
                             </ul>
                         </div>
 
@@ -345,9 +369,9 @@
 
 
             </div>
-            
+
         </div>
-        
+
     </main>
 
     <!-- ========================================
@@ -374,7 +398,8 @@
                     <!-- Área de carga -->
                     <div class="upload-area" id="uploadArea">
                         <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                         </svg>
                         <p class="upload-text">
                             <strong>Haz clic para seleccionar</strong> o arrastra tu CV aquí
@@ -386,7 +411,8 @@
                     <div class="file-preview" id="cvFilePreview" style="display: none;">
                         <div class="file-info">
                             <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                             </svg>
                             <div class="file-details">
                                 <p class="file-name" id="cvFileName"></p>
@@ -433,7 +459,7 @@
     <section class="profile-section" id="favoritosSection" style="display: none;">
         <div class="container">
             <div class="section-header">
-                <h2>⭐ Mis Favoritos</h2>
+                <h2>Mis Favoritos</h2>
                 <button class="close-section">✕</button>
             </div>
             <div class="section-content">
@@ -457,10 +483,14 @@
                 <div>
                     <h4 style="font-weight: 600; margin-bottom: 1rem;">Enlaces Rápidos</h4>
                     <ul style="list-style: none; padding: 0; color: #9ca3af; font-size: 0.875rem;">
-                        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Acerca de</a></li>
-                        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Contacto</a></li>
-                        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Términos de Uso</a></li>
-                        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #9ca3af; text-decoration: none;">Privacidad</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#"
+                                style="color: #9ca3af; text-decoration: none;">Acerca de</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#"
+                                style="color: #9ca3af; text-decoration: none;">Contacto</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#"
+                                style="color: #9ca3af; text-decoration: none;">Términos de Uso</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#"
+                                style="color: #9ca3af; text-decoration: none;">Privacidad</a></li>
                     </ul>
                 </div>
                 <div>
@@ -472,7 +502,8 @@
                     </ul>
                 </div>
             </div>
-            <div style="border-top: 1px solid #374151; margin-top: 2rem; padding-top: 1.5rem; text-align: center; color: #6b7280; font-size: 0.875rem;">
+            <div
+                style="border-top: 1px solid #374151; margin-top: 2rem; padding-top: 1.5rem; text-align: center; color: #6b7280; font-size: 0.875rem;">
                 <p>&copy; 2025 JobPortal. Todos los derechos reservados.</p>
             </div>
         </div>

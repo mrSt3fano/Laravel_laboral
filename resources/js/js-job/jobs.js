@@ -11,8 +11,7 @@
 // ==========================================
 // RENDERIZAR OFERTAS
 // ==========================================
-import { appState, DOM, APP_CONFIG, userActions } from "./app";
-import { updateProfileCounters } from "./profile";
+import { appState, DOM, APP_CONFIG, userActions, obtener } from "./app";
 import { renderJobSidebar } from "./jobs-info.js";
 
 export function renderJobs() {
@@ -31,7 +30,7 @@ export function renderJobs() {
     DOM.noResults.style.display = 'none';
 
     // Generar HTML de las ofertas
-    DOM.jobsList.innerHTML = jobsToShow.map(job => createJobCard(job)).join('');
+    DOM.jobsList.innerHTML = jobsToShow.map(job => createJobCard(job)).join('');//imprime cada oferta en cada card
 
     // Mostrar/ocultar botón "Cargar más"
     if (endIdx >= appState.filteredJobs.length) {
@@ -72,15 +71,15 @@ function createJobCard(job) {
             <div class="job-main">
                 <div class="job-info">
                     <h3 class="job-title">${job.titulo}</h3>
+                    <p class="job-company">${job.departamento}</p>
                     <p class="job-company">${job.ubicacion}</p>
                     <div class="job-meta">
-                        <span class="meta-item">${job.categoria}</span>
+                        <span class="meta-item">${job.detalles?.categoria || 'General'}</span>
                     </div>
                     <div class="job-tags">
-                        <span class="job-tag">${job.tipo_contrato}</span>
-                        <span class="job-tag">${job.modalidad}</span>
-                        ${job.nuevo ? '<span class="badge nuevo">Nuevo</span>' : ''}
-                        <span class="meta-item" style="margin-left: auto;">${job.tiempo_publicado}</span>
+                        <span class="job-tag">${job.detalles?.jornada || 'General'}</span>
+                        <span class="job-tag">${job.detalles?.modalidad || 'General'}</span>
+
                     </div>
                 </div>
             </div>
@@ -88,32 +87,20 @@ function createJobCard(job) {
             <div class="job-details" style="display: none;">
                 <div class="job-description">
                     <h4>Descripción del puesto</h4>
-                    <p>${job.descripcion}</p>
+                    <p>${job.descripcion || 'General'}</p>
                 </div>
 
                 <div class="job-requirements">
                     <h4>Requisitos</h4>
                     <ul>
-                        ${job.requisitos.map(req => `<li>${req}</li>`).join('')}
+                        ${job.requisitos}
                     </ul>
                 </div>
 
-                ${job.beneficios && job.beneficios.length > 0 ? `
-                    <div class="job-benefits">
-                        <h4>Beneficios</h4>
-                        <ul>
-                            ${job.beneficios.map(ben => `<li>${ben}</li>`).join('')}
-                        </ul>
-                    </div>
-                ` : ''}
+
 
                 <div class="job-actions" style="display: flex; gap: 1rem; margin-top: 1rem;">
-                    <button class="btn-save ${isFavorite ? 'saved' : ''}" data-action="save" style="flex: 1;">
-                        ${isFavorite ? '⭐ Guardado' : '⭐ Guardar'}
-                    </button>
-                    <button class="btn-apply ${hasApplied ? 'disabled' : ''}" data-action="apply" ${hasApplied ? 'disabled' : ''} style="flex: 1;">
-                        ${hasApplied ? '✓ Postulado' : '📄 Aplicar'}
-                    </button>
+
                 </div>
             </div>
         </article>
@@ -121,8 +108,10 @@ function createJobCard(job) {
 }
 
 // ==========================================
-// CREAR BADGES DE OFERTA
+// CREAR BADGES DE OFERTA CÓDIGO DESACTIVADO
 // ==========================================
+
+//CODIGO DESACTIVADO
 export function createJobBadges(job) {
     const badges = [];
 
@@ -181,10 +170,11 @@ export function attachJobCardEvents() {
 // ==========================================
 // EXPANDIR/COLAPSAR DETALLES
 // ==========================================
-function toggleJobDetails(card) {
+async function toggleJobDetails(card) {
     const details = card.querySelector('.job-details');
     const jobId = parseInt(card.dataset.jobId);
-    const job = appState.allJobs.find(j => j.id === jobId);
+    await obtener();
+    const job = appState.allJobs.find(j => j.id === jobId);//aqui obtiene los datos del JSON
 
     if (details.style.display === 'none') {
         // Colapsar otros detalles abiertos
@@ -226,34 +216,16 @@ export function handleSaveJob(btn) {
     // Actualizar UI del botón
     if (wasAdded) {
         btn.classList.add('saved');
-        btn.textContent = '⭐ Guardado';
+        btn.textContent = 'Guardado';
     } else {
         btn.classList.remove('saved');
-        btn.textContent = '⭐ Guardar';
+        btn.textContent = 'Guardar';
     }
 
     console.log(wasAdded ? '⭐ Oferta guardada' : '❌ Oferta removida de favoritos');
 }
 
-// ==========================================
-// MANEJAR APLICAR A OFERTA
-// ==========================================
-export function handleApplyJob(btn) {
-    const card = btn.closest('.job-card');
-    const jobId = parseInt(card.dataset.jobId);
-    const job = appState.allJobs.find(j => j.id === jobId);
 
-    if (!job) {
-        console.error('Oferta no encontrada');
-        return;
-    }
-
-    // Guardar oferta seleccionada
-    appState.selectedJob = job;
-
-    // Abrir modal de aplicación
-    openApplyModal(job);
-}
 
 // ==========================================
 // ABRIR MODAL DE APLICACIÓN
@@ -296,10 +268,26 @@ export function closeApplyModal() {
     appState.selectedJob = null;
 }
 
-// Event listeners para cerrar modal
-DOM.closeModal?.addEventListener('click', closeApplyModal);
-DOM.cancelApply?.addEventListener('click', closeApplyModal);
-DOM.modalOverlay?.addEventListener('click', closeApplyModal);
+
+
+// 2. Crear una función para los eventos
+export function setupJobsEventListeners() {
+    // eventos del modal
+    DOM.closeModal?.addEventListener('click', closeApplyModal);
+    DOM.cancelApply?.addEventListener('click', closeApplyModal);
+    DOM.modalOverlay?.addEventListener('click', closeApplyModal);
+
+    // 🛡️ Botón Cargar Más (Antes estaba suelto y rompía el código)
+    if (DOM.loadMoreBtn) {
+        // Usamos onclick para asegurar que no se dupliquen listeners
+        DOM.loadMoreBtn.onclick = () => {
+            appState.currentPage++;
+            renderJobs();
+        };
+    }
+
+    console.log("✅ Eventos de modal de trabajo inicializados");
+}
 
 // Cerrar con tecla ESC
 document.addEventListener('keydown', (e) => {
@@ -308,15 +296,7 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
-// ==========================================
-// CARGAR MÁS OFERTAS
-// ==========================================
-DOM.loadMoreBtn.addEventListener('click', () => {
-    appState.currentPage++;
-    renderJobs();
 
-    console.log(`📄 Página ${appState.currentPage + 1} cargada`);
-});
 
 // ==========================================
 // INICIALIZACIÓN
