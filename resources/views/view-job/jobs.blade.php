@@ -119,12 +119,6 @@
 
 
                                                 <li class="divider"></li>
-                                                <!-- <li>
-                                                    <a href="#" data-section="configuracion">
-                                                        <span class="icon">⚙️</span>
-                                                        Configuración
-                                                    </a>
-                                                </li> -->
                                                 <li>
                                                     <x-dropdown-link :href="route('profile.edit')">
                                                         {{ __('Actualizar mi Login') }}
@@ -164,23 +158,10 @@
                                 <a href="{{ route('login') }}">
                                     <span class="profile-btn">Iniciar sesión</span>
                                 </a>
-
-                                <!-- <a
-                                href="{{ route('login') }}"
-                                class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] text-[#1b1b18] border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal"
-                            >
-                                Iniciar sesión
-                            </a> -->
                                 @if (Route::has('register'))
                                     <a href="{{ route('register') }}" class="profile-btn">
                                         Regístrate
                                     </a>
-
-                                    <!-- <div class="profile-dropdown" id="profileDropdown">
-                                        <button class="profile-btn" id="profileBtn">
-                                           <span class="profile-name">Registrarse</span>
-                                        </button>
-                                    </div> -->
                                 @endif
                             @endauth
                         </nav>
@@ -353,14 +334,93 @@
                         <!-- Preguntas frecuentes -->
                         <div class="info-sidebar-section">
                             <h4>Preguntas frecuentes</h4>
-                            <ul>
-                                <li><a href="#" onclick="alert('¿Cómo me postulo?')">¿Cómo me postulo?</a></li>
-                                <li><a href="#" onclick="alert('Actualiza tu perfil')">Actualiza tu perfil</a>
-                                </li>
-                                <li><a href="#" onclick="alert('Recomendaciones')">Recomendaciones</a></li>
-                                <li><a href="#" onclick="alert('Contacto con soporte')">Contacto con soporte</a>
-                                </li>
-                            </ul>
+
+                            <div class="faq-accordion">
+                                <!-- FAQ 1 -->
+                                <div class="faq-item">
+                                    <button class="faq-question" type="button">
+                                        <span>¿Cómo me postulo?</span>
+                                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20"
+                                            fill="none">
+                                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p><strong>Postular es rápido y sencillo.</strong></p>
+                                        <p>Solo debes ingresar a la oferta laboral de tu interés y hacer clic en el
+                                            botón <strong>"Quiero postular"</strong>. Asegúrate de que tu perfil esté
+                                            completo y actualizado, ya que la información registrada será la que revisen
+                                            las empresas.</p>
+                                    </div>
+                                </div>
+
+                                <!-- FAQ 2 -->
+                                <div class="faq-item">
+                                    <button class="faq-question" type="button">
+                                        <span>Actualiza tu perfil</span>
+                                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20"
+                                            fill="none">
+                                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p><strong>Mantener tu perfil actualizado aumenta tus oportunidades
+                                                laborales.</strong></p>
+                                        <p>Puedes editar tu información personal, experiencia, estudios y habilidades en
+                                            cualquier momento desde la sección <strong>"Actualizar mis datos"</strong>.
+                                        </p>
+                                        <p>Un perfil completo y actualizado permite a los reclutadores conocerte mejor y
+                                            contactarte para oportunidades acordes a tu perfil.</p>
+                                    </div>
+                                </div>
+
+                                <!-- FAQ 3 -->
+                                <div class="faq-item">
+                                    <button class="faq-question" type="button">
+                                        <span>Recomendaciones</span>
+                                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20"
+                                            fill="none">
+                                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p><strong>Para mejorar tus posibilidades de ser seleccionado:</strong></p>
+                                        <ul>
+                                            <li>Completa todos los campos de tu perfil.</li>
+                                            <li>Describe claramente tu experiencia y habilidades.</li>
+                                            <li>Revisa que tu información de contacto sea correcta.</li>
+                                            <li>Postula solo a vacantes que se ajusten a tu perfil profesional.</li>
+                                        </ul>
+                                        <p>Un perfil bien estructurado y honesto genera mayor confianza en los
+                                            empleadores.</p>
+                                    </div>
+                                </div>
+
+                                <!-- FAQ 4 -->
+                                <div class="faq-item">
+                                    <button class="faq-question" type="button">
+                                        <span>Contacto con soporte</span>
+                                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20"
+                                            fill="none">
+                                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </button>
+                                    <div class="faq-answer">
+                                        <p><strong>Si tienes dudas o presentas algún inconveniente con la plataforma,
+                                                nuestro equipo de soporte está disponible para ayudarte.</strong></p>
+                                        <p>Puedes contactarnos a través del siguiente correo: <a
+                                                href="mailto:info@jobportal.com"
+                                                style="color: #1e3a8a; text-decoration: underline;">info@jobportal.com</a>
+                                        </p>
+                                        <p>Nos esforzamos por responder en el menor tiempo posible y brindarte una
+                                            solución clara y efectiva.</p>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                     </aside>

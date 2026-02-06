@@ -75,20 +75,114 @@ export function renderJobSidebar(job) {
             </div>
 
             <div class="info-sidebar-section">
-            <h4>Preguntas frecuentes</h4>
-            <ul>
-                <li><a href="#" onclick="alert('¿Cómo me postulo?')">¿Cómo me postulo?</a></li>
-                <li><a href="#" onclick="alert('Actualiza tu perfil')">Actualiza tu perfil</a></li>
-                <li><a href="#" onclick="alert('Recomendaciones')">Recomendaciones</a></li>
-                <li><a href="#" onclick="alert('Contacto con soporte')">Contacto con soporte</a></li>
-            </ul>
-        </div>
+                <h4>Preguntas frecuentes</h4>
+
+                <div class="faq-accordion">
+                    <!-- FAQ Item 1 -->
+                    <div class="faq-item">
+                        <button class="faq-question" type="button">
+                            <span>¿Cómo me postulo?</span>
+                            <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p><strong>Postular es rápido y sencillo.</strong></p>
+                            <p>Solo debes ingresar a la oferta laboral de tu interés y hacer clic en el botón <strong>"Quiero postular"</strong>. Asegúrate de que tu perfil esté completo y actualizado, ya que la información registrada será la que revisen las empresas.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 2 -->
+                    <div class="faq-item">
+                        <button class="faq-question" type="button">
+                            <span>Actualiza tu perfil</span>
+                            <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p><strong>Mantener tu perfil actualizado aumenta tus oportunidades laborales.</strong></p>
+                            <p>Puedes editar tu información personal, experiencia, estudios y habilidades en cualquier momento desde la sección <strong>"Actualizar mis datos"</strong>.</p>
+                            <p>Un perfil completo y actualizado permite a los reclutadores conocerte mejor y contactarte para oportunidades acordes a tu perfil.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 3 -->
+                    <div class="faq-item">
+                        <button class="faq-question" type="button">
+                            <span>Recomendaciones</span>
+                            <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p><strong>Para mejorar tus posibilidades de ser seleccionado:</strong></p>
+                            <ul>
+                                <li>Completa todos los campos de tu perfil.</li>
+                                <li>Describe claramente tu experiencia y habilidades.</li>
+                                <li>Revisa que tu información de contacto sea correcta.</li>
+                                <li>Postula solo a vacantes que se ajusten a tu perfil profesional.</li>
+                            </ul>
+                            <p>Un perfil bien estructurado y honesto genera mayor confianza en los empleadores.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 4 -->
+                    <div class="faq-item">
+                        <button class="faq-question" type="button">
+                            <span>Contacto con soporte</span>
+                            <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p><strong>Si tienes dudas o presentas algún inconveniente con la plataforma, nuestro equipo de soporte está disponible para ayudarte.</strong></p>
+                            <p>Puedes contactarnos a través del siguiente correo: <a href="mailto:info@jobportal.com" style="color: #1e3a8a; text-decoration: underline;">info@jobportal.com</a></p>
+                            <p>Nos esforzamos por responder en el menor tiempo posible y brindarte una solución clara y efectiva.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
         </div>
 
     `;
 
     console.log(' Sidebar actualizado con:', job.titulo);
+
+    // Reinicializar el acordeón después de actualizar el contenido
+    initFAQAccordion();
+}
+
+// ==========================================
+// FAQ ACCORDION
+// ==========================================
+function initFAQAccordion() {
+    const faqQuestions = document.querySelectorAll('.faq-question');
+
+    faqQuestions.forEach(question => {
+        // Remover listeners anteriores clonando el elemento
+        const newQuestion = question.cloneNode(true);
+        question.parentNode.replaceChild(newQuestion, question);
+    });
+
+    // Agregar nuevos listeners
+    document.querySelectorAll('.faq-question').forEach(question => {
+        question.addEventListener('click', () => {
+            const faqItem = question.parentElement;
+            const isActive = faqItem.classList.contains('active');
+
+            // Cerrar todos los demás items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Toggle del item actual
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        });
+    });
 }
 
 
@@ -169,14 +263,77 @@ export function clearJobSidebar() {
         <!-- Preguntas frecuentes -->
         <div class="info-sidebar-section">
             <h4>Preguntas frecuentes</h4>
-            <ul>
-                <li><a href="#" onclick="alert('¿Cómo me postulo?')">¿Cómo me postulo?</a></li>
-                <li><a href="#" onclick="alert('Actualiza tu perfil')">Actualiza tu perfil</a></li>
-                <li><a href="#" onclick="alert('Recomendaciones')">Recomendaciones</a></li>
-                <li><a href="#" onclick="alert('Contacto con soporte')">Contacto con soporte</a></li>
-            </ul>
+
+            <div class="faq-accordion">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item">
+                    <button class="faq-question" type="button">
+                        <span>¿Cómo me postulo?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>Postular es rápido y sencillo.</strong></p>
+                        <p>Solo debes ingresar a la oferta laboral de tu interés y hacer clic en el botón <strong>"Quiero postular"</strong>. Asegúrate de que tu perfil esté completo y actualizado, ya que la información registrada será la que revisen las empresas.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item">
+                    <button class="faq-question" type="button">
+                        <span>Actualiza tu perfil</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>Mantener tu perfil actualizado aumenta tus oportunidades laborales.</strong></p>
+                        <p>Puedes editar tu información personal, experiencia, estudios y habilidades en cualquier momento desde la sección <strong>"Actualizar mis datos"</strong>.</p>
+                        <p>Un perfil completo y actualizado permite a los reclutadores conocerte mejor y contactarte para oportunidades acordes a tu perfil.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item">
+                    <button class="faq-question" type="button">
+                        <span>Recomendaciones</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>Para mejorar tus posibilidades de ser seleccionado:</strong></p>
+                        <ul>
+                            <li>Completa todos los campos de tu perfil.</li>
+                            <li>Describe claramente tu experiencia y habilidades.</li>
+                            <li>Revisa que tu información de contacto sea correcta.</li>
+                            <li>Postula solo a vacantes que se ajusten a tu perfil profesional.</li>
+                        </ul>
+                        <p>Un perfil bien estructurado y honesto genera mayor confianza en los empleadores.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="faq-item">
+                    <button class="faq-question" type="button">
+                        <span>Contacto con soporte</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>Si tienes dudas o presentas algún inconveniente con la plataforma, nuestro equipo de soporte está disponible para ayudarte.</strong></p>
+                        <p>Puedes contactarnos a través del siguiente correo: <a href="mailto:info@jobportal.com" style="color: #1e3a8a; text-decoration: underline;">info@jobportal.com</a></p>
+                        <p>Nos esforzamos por responder en el menor tiempo posible y brindarte una solución clara y efectiva.</p>
+                    </div>
+                </div>
+            </div>
         </div>
     `;
+
+    // Inicializar el acordeón
+    initFAQAccordion();
 }
 
 // ==========================================
