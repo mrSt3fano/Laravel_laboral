@@ -67,8 +67,10 @@ export function renderJobSidebar(job) {
                  <!-- Acciones -->
             <div class="info-sidebar-actions">
 
-                <button class="btn-primary-postular" id="backend" data-jobid="${job.id}">
-                    Quiero postular
+                <button class="btn-primary-postular" id="backend" data-jobid="${job.id}"
+                    ${!window.isAuthenticated ? 'disabled' : ''}
+                    style="${!window.isAuthenticated ? 'opacity: 0.5; cursor: not-allowed;' : ''}">
+                    ${window.isAuthenticated ? 'Quiero postular' : 'Inicia sesión para postular'}
                 </button>
 
             </div>
@@ -187,9 +189,25 @@ function initFAQAccordion() {
 // ENVIAR AL BACKEND POSTULACIÓN DE USUARIO
 // ==========================================
 document.addEventListener('click', function (e) {
+    // Verificar si es el botón de subir CV
+    if (e.target && e.target.id === 'btnSubirCVGeneral') {
+        if (!window.isAuthenticated) {
+            e.preventDefault();
+            alert('Debes iniciar sesión para subir tu CV.\n\nHaz clic en "Iniciar sesión" en la parte superior de la página.');
+            return;
+        }
+    }
+
     // Verificamos si lo que se clickeó es el botón 'backend'
     if (e.target && e.target.id === 'backend') {
         e.preventDefault();
+
+        // Verificar autenticación
+        if (!window.isAuthenticated) {
+            alert('Debes iniciar sesión para postular a empleos.\n\nHaz clic en "Iniciar sesión" en la parte superior de la página.');
+            return;
+        }
+
         const idCapturado = e.target.getAttribute('data-jobid');
 
         if (!idCapturado) {
@@ -248,8 +266,10 @@ export function clearJobSidebar() {
 
         <!-- Acciones principales -->
         <div class="info-sidebar-actions">
-            <button id="btnSubirCVGeneral" class="btn-primary-sidebar" style="border: none; width: 100%; display: block; text-align: center;">
-                Subir CV a base general
+            <button id="btnSubirCVGeneral" class="btn-primary-sidebar"
+                ${!window.isAuthenticated ? 'disabled' : ''}
+                style="border: none; width: 100%; display: block; text-align: center; ${!window.isAuthenticated ? 'opacity: 0.5; cursor: not-allowed;' : ''}">
+                ${window.isAuthenticated ? 'Subir CV a base general' : 'Inicia sesión para subir CV'}
             </button>
             <button class="btn-secondary-sidebar" onclick="alert('Función de compartir')">Compartir</button>
         </div>

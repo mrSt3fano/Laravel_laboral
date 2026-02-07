@@ -7,6 +7,11 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Portal de Empleo - Encuentra tu trabajo ideal</title>
 
+    <!-- estado de autenticacion -->
+    <script>
+        window.isAuthenticated = {{ auth()->check() ? 'true' : 'false' }};
+    </script>
+
     <!-- Vite Assets -->
     @vite(['resources/css/css_job/main.css', 'resources/css/css_job/filters.css', 'resources/css/css_job/profile.css', 'resources/js/js-job/app.js', 'resources/js/js-job/filters.js', 'resources/js/js-job/jobs.js', 'resources/js/js-job/jobs-info.js', 'resources/js/js-job/profile.js', 'resources/js/js-job/cv-upload.js'])
 </head>
@@ -322,8 +327,9 @@
                     <!-- Acciones principales -->
                     <div class="info-sidebar-actions">
                         <button id="btnSubirCVGeneral" class="btn-primary-sidebar"
-                            style="border: none; width: 100%; display: block; text-align: center;">
-                            Subir CV a base general
+                            {{ auth()->check() ? '' : 'disabled' }}
+                            style="border: none; width: 100%; display: block; text-align: center; {{ auth()->check() ? '' : 'opacity: 0.5; cursor: not-allowed;' }}">
+                            {{ auth()->check() ? 'Subir CV a base general' : 'Inicia sesión para subir CV' }}
                         </button>
                         <button class="btn-secondary-sidebar">Compartir</button>
                     </div>
