@@ -2,23 +2,23 @@
    SIDEBAR DE FILTROS (MODO HORIZONTAL)
    ========================================== */
 .filters-sidebar {
-    background: white;
+    background: #ffffff;
     border-radius: 12px;
-    padding: 1rem 1.5rem; /* Menos padding vertical para que sea una franja delgada */
-    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
-    width: 70%; /* Según tu requerimiento anterior */
+    padding: 1.75rem 2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    width: 100%;
     margin-bottom: 2rem;
     border: 1px solid #e5e7eb;
 }
 
 .filters-title {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     font-weight: 700;
-    color: #374151;
-    margin-bottom: 0.75rem;
+    color: #1f2937;
+    margin-bottom: 1.25rem;
     text-transform: uppercase;
-    letter-spacing: 0.025em;
-    border: none; /* Quitamos la línea de abajo */
+    letter-spacing: 0.05em;
+    border: none;
     padding: 0;
 }
 
@@ -27,71 +27,84 @@
    ========================================== */
 .filters-container {
     display: grid;
-    grid-template-columns: repeat(4, 1fr); /* 4 columnas iguales */
-    gap: 1rem;
+    grid-template-columns: repeat(4, 220px);
+    gap: 1.25rem;
     flex: 1;
 }
 
 /* El div envolvente con estilo inline en tu blade debe armonizar aquí */
 .filters-sidebar > div {
     display: flex !important;
-    flex-wrap: nowrap !important;
+    flex-wrap: wrap !important;
     gap: 1.5rem;
-    align-items: flex-end; /* Alinea los selects y el botón al fondo */
+    align-items: flex-end;
 }
 
 /* ==========================================
    GRUPOS DE FILTROS (RESETEADOS)
    ========================================== */
 .filter-group {
-    margin-bottom: 0 !important; /* Quitamos márgenes de lista vertical */
+    margin-bottom: 0 !important;
     padding-bottom: 0 !important;
-    border-bottom: none !important; /* Quitamos líneas divisorias */
+    border-bottom: none !important;
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.5rem;
+    width: 220px;
+    min-width: 220px;
+    max-width: 220px;
 }
 
 .filter-heading {
-    font-size: 0.75rem; /* Más pequeño y discreto */
+    font-size: 0.813rem;
     font-weight: 600;
-    color: #6b7280;
+    color: #4b5563;
     margin-bottom: 0;
     white-space: nowrap;
+    letter-spacing: 0.01em;
 }
 
 /* ==========================================
    ESTILO DE LOS SELECTS (DROPDOWNS)
    ========================================== */
 .filter-select {
-    width: 100%;
-    height: 42px;
+    width: 220px;
+    min-width: 220px;
+    max-width: 220px;
+    height: 44px;
     padding: 0 1rem;
-    background-color: #f9fafb;
-    border: 1px solid #d1d5db; /* Gris neutro constante */
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
     border-radius: 8px;
     font-size: 0.875rem;
+    font-weight: 400;
     color: #374151;
     cursor: pointer;
     outline: none;
-
-    /* Centrado del texto seleccionado (cuadro cerrado) */
-    text-align: center;
-    text-align-last: center;
-    transition: background-color 0.2s, border-color 0.2s;
+    text-align: left;
+    text-align-last: left;
+    transition: all 0.15s ease;
 }
 
-/* Hover neutro: quitamos el verde, usamos un gris más oscuro */
+/* Hover */
 .filter-select:hover {
-    border-color: #9ca3af; /* Gris medio */
+    border-color: #9ca3af;
+    background-color: #fafafa;
+}
+
+/* Focus state */
+.filter-select:focus {
+    border-color: #374151;
     background-color: #ffffff;
 }
 
-/* Centrado de cada palabra en la lista desplegable (cuadro abierto) */
+/* Estilo de opciones */
 .filter-select option {
-    text-align: center;
+    text-align: left;
+    padding: 0.5rem;
+    background-color: #ffffff;
+    color: #374151;
 }
-
 
 /* ==========================================
    BOTÓN BORRAR TODO
@@ -100,33 +113,84 @@
     margin-top: 0 !important;
     padding-top: 0 !important;
     border-top: none !important;
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
 }
 
 .btn-clear-filters {
-    height: 42px;
-    padding: 0 1.25rem;
+    height: 44px;
+    padding: 0 1.5rem;
     white-space: nowrap;
-    background: white;
-    color: #374151; /* Cambiado de rojo a gris oscuro */
-    border: 1px solid #d1d5db; /* Cambiado de rojo a gris neutro */
+    background: #ffffff;
+    color: #6b7280;
+    border: 1px solid #d1d5db;
     border-radius: 8px;
     font-weight: 500;
     font-size: 0.875rem;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.15s ease;
 }
 
-/* Hover neutro para el botón */
+/* Hover */
 .btn-clear-filters:hover {
     background: #f3f4f6;
     border-color: #9ca3af;
-    color: #111827;
+    color: #374151;
 }
 
-/* Mantener el grid de 4 columnas */
-.filters-container {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-    flex: 1;
+/* Botón de Reporte Excel */
+.filter-actions a[href*="exportar"] {
+    transition: all 0.15s ease;
+}
+
+.filter-actions a[href*="exportar"]:hover {
+    opacity: 0.9;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+@media (max-width: 1024px) {
+    .filters-container {
+        grid-template-columns: repeat(2, 220px);
+        gap: 1rem;
+    }
+
+    .filter-group,
+    .filter-select {
+        width: 220px;
+        min-width: 220px;
+        max-width: 220px;
+    }
+}
+
+@media (max-width: 640px) {
+    .filters-sidebar {
+        padding: 1.25rem 1rem;
+        border-radius: 12px;
+    }
+
+    .filters-container {
+        grid-template-columns: 220px;
+        gap: 0.875rem;
+    }
+
+    .filter-group,
+    .filter-select {
+        width: 220px;
+        min-width: 220px;
+        max-width: 220px;
+    }
+
+    .filters-title {
+        font-size: 0.875rem;
+        margin-bottom: 1rem;
+    }
+
+    .filter-select,
+    .btn-clear-filters {
+        height: 42px;
+        font-size: 0.813rem;
+    }
 }

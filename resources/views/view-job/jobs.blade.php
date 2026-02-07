@@ -197,13 +197,13 @@
                     <aside class="filters-sidebar">
                         <h3 class="filters-title">Filtrar por:</h3>
 
-                        <div style="display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap;">
+                        <div style="display: flex; gap: 1.5rem; align-items: flex-end; flex-wrap: wrap;">
 
-                            <div class="filters-container" style="flex: 1; display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <div class="filters-container">
                                 <div class="filter-group">
                                     <label class="filter-heading" for="filterUbicacion">Ubicación</label>
                                     <select id="filterUbicacion" class="filter-select">
-                                        <option value="">Todas</option>
+                                        <option value="">Todas las ubicaciones</option>
                                         <option value="Lima">Lima</option>
                                         <option value="Arequipa">Arequipa</option>
                                         <option value="Cusco">Cusco</option>
@@ -215,7 +215,7 @@
                                 <div class="filter-group">
                                     <label class="filter-heading" for="filterArea">Área</label>
                                     <select id="filterArea" class="filter-select">
-                                        <option value="">Todas</option>
+                                        <option value="">Todas las áreas</option>
                                         <option value="ventas">Ventas</option>
                                         <option value="callcenter">CallCenter/Telemercadeo</option>
                                         <option value="atencion">Atención a clientes</option>
@@ -226,9 +226,9 @@
                                 </div>
 
                                 <div class="filter-group">
-                                    <label class="filter-heading" for="filterTipo">Empleo</label>
+                                    <label class="filter-heading" for="filterTipo">Tipo de Empleo</label>
                                     <select id="filterTipo" class="filter-select">
-                                        <option value="">Todos</option>
+                                        <option value="">Todos los tipos</option>
                                         <option value="tiempo_completo">Tiempo Completo</option>
                                         <option value="medio_tiempo">Medio Tiempo</option>
                                     </select>
@@ -237,7 +237,7 @@
                                 <div class="filter-group">
                                     <label class="filter-heading" for="filterModalidad">Modalidad</label>
                                     <select id="filterModalidad" class="filter-select">
-                                        <option value="">Todas</option>
+                                        <option value="">Todas las modalidades</option>
                                         <option value="presencial">Presencial</option>
                                         <option value="remoto">Remoto</option>
                                         <option value="hibrido">Híbrido</option>
@@ -245,14 +245,14 @@
                                 </div>
                             </div>
 
-                            <div class="filter-actions" style="display: flex; gap: 0.5rem; align-items: center;">
-                                <button class="btn-clear-filters" id="clearFilters">Borrar todo</button>
+                            <div class="filter-actions">
+                                <button class="btn-clear-filters" id="clearFilters">Limpiar filtros</button>
 
                                 @auth
                                     @if (Auth::user()->email === 'mendozajhunior90@gmail.com' || (isset(Auth::user()->rol_id) && Auth::user()->rol_id == 1))
                                         <a href="{{ route('exportar.postulaciones') }}" title="Descargar Reporte Excel"
-                                            style="background-color: #28a745; color: white; padding: 8px 15px; border-radius: 4px; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 5px; height: 38px; border: 1px solid #218838; transition: 0.3s;">
-                                            <span style="font-size: 18px;">📊</span> Reporte Excel
+                                            style="background: #10b981; color: white; padding: 0 1.25rem; border-radius: 8px; text-decoration: none; font-size: 0.875rem; font-weight: 500; display: flex; align-items: center; gap: 0.5rem; height: 44px; border: 1px solid #10b981; transition: all 0.15s;">
+                                            Reporte Excel
                                         </a>
                                     @endif
                                 @endauth
