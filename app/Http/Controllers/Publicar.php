@@ -38,12 +38,12 @@ class Publicar extends Controller
             'descripcion' => $request->input('descripcion'),
             'requisitos' => $request->input('requisitos'),
             'ubicacion'   => $request->input('ubicacion'),
-            'departamento' => $request->input('departamento'),
+            'departamento' => $request->input('departamento') ?: null,
             'salario' => $request->input('salario'),
             'area'        => $request->input('area'),
-            'web'         => $request->input('web'),
+            'web'         => $request->input('web') ?: null,
             'numContacto' => $request->input('numContacto'),
-            'estado'      => $request->input('estado'), // 'activo' o 'inactivo'
+            'estado'      => 'activo',
         ]);
 
 
