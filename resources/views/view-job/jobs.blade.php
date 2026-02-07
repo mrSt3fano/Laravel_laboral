@@ -9,7 +9,11 @@
 
     <!-- estado de autenticacion -->
     <script>
-        window.isAuthenticated = {{ auth()->check() ? 'true' : 'false' }};
+        window.isAuthenticated = {
+            {
+                auth() - > check() ? 'true' : 'false'
+            }
+        };
     </script>
 
     <!-- Vite Assets -->
@@ -66,110 +70,110 @@
 
                     @if (Route::has('login'))
 
-                        <nav class="flex items-center justify-end gap-4">
-                            @auth
+                    <nav class="flex items-center justify-end gap-4">
+                        @auth
 
 
-                                <!-- Navegación derecha -->
-                                <nav class="header-nav">
-                                    <button class="notifications-btn" id="notificationsBtn">
+                        <!-- Navegación derecha -->
+                        <nav class="header-nav">
+                            <button class="notifications-btn" id="notificationsBtn">
 
-                                    </button>
+                            </button>
 
-                                    <!-- Mini Perfil Dropdown -->
-                                    <div class="profile-dropdown" id="profileDropdown">
-                                        <button class="profile-btn" id="profileBtn">
-                                            <span class="profile-name">Hola {{ Auth::user()->name }}</span>
-                                            <span class="icon-arrow">▼</span>
-                                        </button>
+                            <!-- Mini Perfil Dropdown -->
+                            <div class="profile-dropdown" id="profileDropdown">
+                                <button class="profile-btn" id="profileBtn">
+                                    <span class="profile-name">Hola {{ Auth::user()->name }}</span>
+                                    <span class="icon-arrow">▼</span>
+                                </button>
 
-                                        <!-- Dropdown Menu -->
-                                        <div class="profile-menu" id="profileMenu">
-                                            <div class="profile-header">
-                                                <img src="img\AA1C6n0P.png" alt="Perfil">
-                                                <div class="profile-info">
-                                                    <strong>{{ Auth::user()->name }}</strong>
-                                                    <span>{{ Auth::user()->email }}</span>
-                                                </div>
-                                            </div>
-
-
-                                            <ul class="profile-options">
-
-                                                @if (Auth::user()->rol == 1 || Auth::user()->rol == 2)
-                                                    <li>
-                                                        <x-dropdown-link :href="route('administradorName')">
-                                                            {{ __('Publicar Trabajo') }}
-                                                        </x-dropdown-link>
-                                                    </li>
-                                                @else
-                                                    <li>
-                                                        <x-dropdown-link :href="route('pregunta')">
-                                                            {{ __('¿Desea publicar?') }}
-                                                        </x-dropdown-link>
-                                                    </li>
-                                                @endif
-
-                                                @if (Auth::user()->rol == 1)
-                                                    <li>
-                                                        <x-dropdown-link :href="route('gerenciaName')">
-                                                            {{ __('Gerencia') }}
-                                                        </x-dropdown-link>
-                                                    </li>
-                                                @else
-                                                @endif
-
-
-
-
-
-                                                <li class="divider"></li>
-                                                <li>
-                                                    <x-dropdown-link :href="route('profile.edit')">
-                                                        {{ __('Actualizar mi Login') }}
-                                                    </x-dropdown-link>
-
-                                                </li>
-                                                <li>
-                                                    <x-dropdown-link :href="route('actualizarDatos')">
-                                                        {{ __('Actualizar mis datos') }}
-                                                    </x-dropdown-link>
-
-                                                </li>
-                                                <li>
-                                                    <x-dropdown-link :href="route('actualizarCV')">
-                                                        {{ __('Actualizar mi CV') }}
-                                                    </x-dropdown-link>
-
-                                                </li>
-                                                <li>
-                                                    <form method="POST" action="{{ route('logout') }}">
-                                                        @csrf
-
-                                                        <x-dropdown-link :href="route('logout')"
-                                                            onclick="event.preventDefault();
-                                                                        this.closest('form').submit();">
-                                                            {{ __('Cerrar Sesión') }}
-                                                        </x-dropdown-link>
-                                                    </form>
-                                                </li>
-
-
-                                            </ul>
+                                <!-- Dropdown Menu -->
+                                <div class="profile-menu" id="profileMenu">
+                                    <div class="profile-header">
+                                        <img src="img\AA1C6n0P.png" alt="Perfil">
+                                        <div class="profile-info">
+                                            <strong>{{ Auth::user()->name }}</strong>
+                                            <span>{{ Auth::user()->email }}</span>
                                         </div>
                                     </div>
-                                </nav>
-                            @else
-                                <a href="{{ route('login') }}">
-                                    <span class="profile-btn">Iniciar sesión</span>
-                                </a>
-                                @if (Route::has('register'))
-                                    <a href="{{ route('register') }}" class="profile-btn">
-                                        Regístrate
-                                    </a>
-                                @endif
-                            @endauth
+
+
+                                    <ul class="profile-options">
+
+                                        @if (Auth::user()->rol == 1 || Auth::user()->rol == 2)
+                                        <li>
+                                            <x-dropdown-link :href="route('administradorName')">
+                                                {{ __('Publicar Trabajo') }}
+                                            </x-dropdown-link>
+                                        </li>
+                                        @else
+                                        <li>
+                                            <x-dropdown-link :href="route('pregunta')">
+                                                {{ __('¿Desea publicar?') }}
+                                            </x-dropdown-link>
+                                        </li>
+                                        @endif
+
+                                        @if (Auth::user()->rol == 1)
+                                        <li>
+                                            <x-dropdown-link :href="route('gerenciaName')">
+                                                {{ __('Gerencia') }}
+                                            </x-dropdown-link>
+                                        </li>
+                                        @else
+                                        @endif
+
+
+
+
+
+                                        <li class="divider"></li>
+                                        <li>
+                                            <x-dropdown-link :href="route('profile.edit')">
+                                                {{ __('Actualizar mi Login') }}
+                                            </x-dropdown-link>
+
+                                        </li>
+                                        <li>
+                                            <x-dropdown-link :href="route('actualizarDatos')">
+                                                {{ __('Actualizar mis datos') }}
+                                            </x-dropdown-link>
+
+                                        </li>
+                                        <li>
+                                            <x-dropdown-link :href="route('actualizarCV')">
+                                                {{ __('Actualizar mi CV') }}
+                                            </x-dropdown-link>
+
+                                        </li>
+                                        <li>
+                                            <form method="POST" action="{{ route('logout') }}">
+                                                @csrf
+
+                                                <x-dropdown-link :href="route('logout')"
+                                                    onclick="event.preventDefault();
+                                                                        this.closest('form').submit();">
+                                                    {{ __('Cerrar Sesión') }}
+                                                </x-dropdown-link>
+                                            </form>
+                                        </li>
+
+
+                                    </ul>
+                                </div>
+                            </div>
                         </nav>
+                        @else
+                        <a href="{{ route('login') }}">
+                            <span class="profile-btn">Iniciar sesión</span>
+                        </a>
+                        @if (Route::has('register'))
+                        <a href="{{ route('register') }}" class="profile-btn">
+                            Regístrate
+                        </a>
+                        @endif
+                        @endauth
+                    </nav>
                     @endif
 
 
@@ -203,12 +207,32 @@
                                 <div class="filter-group">
                                     <label class="filter-heading" for="filterUbicacion">Ubicación</label>
                                     <select id="filterUbicacion" class="filter-select">
-                                        <option value="">Todas las ubicaciones</option>
-                                        <option value="Lima">Lima</option>
+                                        <option value="">Todas</option>
+                                        <option value="Amazonas">Amazonas</option>
+                                        <option value="Ancash">Áncash</option>
+                                        <option value="Apurimac">Apurímac</option>
                                         <option value="Arequipa">Arequipa</option>
+                                        <option value="Ayacucho">Ayacucho</option>
+                                        <option value="Cajamarca">Cajamarca</option>
+                                        <option value="Callao">Callao</option>
                                         <option value="Cusco">Cusco</option>
+                                        <option value="Huancavelica">Huancavelica</option>
+                                        <option value="Huanuco">Huánuco</option>
+                                        <option value="Ica">Ica</option>
+                                        <option value="Junin">Junín</option>
+                                        <option value="La Libertad">La Libertad</option>
+                                        <option value="Lambayeque">Lambayeque</option>
+                                        <option value="Lima">Lima</option>
+                                        <option value="Loreto">Loreto</option>
+                                        <option value="Madre de Dios">Madre de Dios</option>
+                                        <option value="Moquegua">Moquegua</option>
+                                        <option value="Pasco">Pasco</option>
                                         <option value="Piura">Piura</option>
-                                        <option value="Trujillo">Trujillo</option>
+                                        <option value="Puno">Puno</option>
+                                        <option value="San Martin">San Martín</option>
+                                        <option value="Tacna">Tacna</option>
+                                        <option value="Tumbes">Tumbes</option>
+                                        <option value="Ucayali">Ucayali</option>
                                     </select>
                                 </div>
 
@@ -249,12 +273,12 @@
                                 <button class="btn-clear-filters" id="clearFilters">Limpiar filtros</button>
 
                                 @auth
-                                    @if (Auth::user()->email === 'mendozajhunior90@gmail.com' || (isset(Auth::user()->rol_id) && Auth::user()->rol_id == 1))
-                                        <a href="{{ route('exportar.postulaciones') }}" title="Descargar Reporte Excel"
-                                            style="background: #10b981; color: white; padding: 0 1.25rem; border-radius: 8px; text-decoration: none; font-size: 0.875rem; font-weight: 500; display: flex; align-items: center; gap: 0.5rem; height: 44px; border: 1px solid #10b981; transition: all 0.15s;">
-                                            Reporte Excel
-                                        </a>
-                                    @endif
+                                @if (Auth::user()->email === 'mendozajhunior90@gmail.com' || (isset(Auth::user()->rol_id) && Auth::user()->rol_id == 1))
+                                <a href="{{ route('exportar.postulaciones') }}" title="Descargar Reporte Excel"
+                                    style="background: #10b981; color: white; padding: 0 1.25rem; border-radius: 8px; text-decoration: none; font-size: 0.875rem; font-weight: 500; display: flex; align-items: center; gap: 0.5rem; height: 44px; border: 1px solid #10b981; transition: all 0.15s;">
+                                    Reporte Excel
+                                </a>
+                                @endif
                                 @endauth
                             </div>
 

@@ -51,11 +51,11 @@ Route::get('/mostrarr',[JSON::class,'show']);
 //Subir nivel a administrador
 Route::get('/cambiar',[CambiarRol::class,'cambiorol'])->name('subir');
 
-//ACtualizar Datos
-Route::get('/actualizarDatos',function(){return view('view-job.SubirDatos');})->name('actualizarDatos');
+//Actualizar datos personales
+Route::get('/actualizarDatos', [Formulario::class, 'index'])->name('actualizarDatos');
 
 //ACtualizar CV
-Route::get('/actualizarCV',function(){return view('view-job.SubirCV');})->name('actualizarCV');
+Route::get('/actualizarCV',[Formulario::class, 'index2'])->name('actualizarCV');
 
 
 
@@ -132,8 +132,6 @@ Route::get('/exportar-publicador', [PublicadorController::class, 'exportarExcel'
     ->name('exportar.publicador')
     ->middleware('auth');
 
-//Route::get('/exportar-postulaciones', [PostulacionController::class, 'exportarExcel'])
-   // ->name('exportar.postulaciones');
 
 
 require __DIR__.'/auth.php';

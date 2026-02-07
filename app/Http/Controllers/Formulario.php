@@ -16,7 +16,36 @@ class Formulario extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index() {}
+    public function index()
+    {
+
+        $user = Auth::user();
+
+        // Buscamos la ubicación guardada del usuario
+        $ubi = Ubicacion::find($user->id_ubicacion);
+        $perfil = Perfil::where('usuario_id', $user->id)->first();
+
+        // Retornamos la vista con los datos de la BD
+        return view('view-job.SubirDatos', compact('ubi','user','perfil'));
+    }
+
+
+    /**
+     * Display a listing of the resource.
+     */
+    public function index2()
+    {
+
+        $user = Auth::user();
+
+        // Buscamos el perfil guardado del usuario
+        $perfil = Perfil::where('usuario_id', $user->id)->first();
+        $contacto = Contacto::where('usuario_id', $user->id)->first();
+
+        // Retornamos la vista con los datos de la BD
+        return view('view-job.SubirCV', compact('user','perfil','contacto'));
+    }
+
 
     /**
      * Show the form for creating a new resource.
@@ -42,21 +71,22 @@ class Formulario extends Controller
         );
 
         // Usuario: Actualizar los campos que eran null
-        User::updateOrCreate(
+        $usuario = User::updateOrCreate(
             [
                 'id' => auth()->id()
             ],
 
             [
                 'id_ubicacion' => $ubi->id,
-                'apellidos' => $request->input('apellido'),
+                'apellidos' => $request->input('apellidos'),
                 'codigo' => 'D' . $user->id,
                 'pdf' => '/ruta-del-pdf-en-cpanel'
             ]
         );
 
 
-        return view('view-job.jobs');
+
+        return redirect()->route('usuarioName');
     }
 
 
@@ -83,7 +113,7 @@ class Formulario extends Controller
         $fechaInicio = Carbon::parse($request->input('fecha_inicio') . '-01');
         $fechaFin = Carbon::parse($request->input('fecha_fin') . '-01');
         $duracionMeses = $fechaInicio->diffInMonths($fechaFin);
-        $duracionanios=$duracionMeses/12;
+        $duracionanios = $duracionMeses / 12;
         //debe rellenarse para crear nuevo historial(no se actualiza)
         Historial::create([
             'perfil_id' => $perfil->id,
@@ -92,14 +122,14 @@ class Formulario extends Controller
             'sector' => $request->input('sector'),
             'fecha_inicio' => $request->input('fecha_inicio'),
             'fecha_fin' => $request->input('fecha_fin'),
-            'añosExperienciaEspecifica'=>$duracionanios
+            'añosExperienciaEspecifica' => $duracionanios
         ]);
 
 
 
         //1:1
         Contacto::updateOrCreate(
-             ['usuario_id' => $user->id],
+            ['usuario_id' => $user->id],
             [
                 'celular' => $request->input('celular'),
                 'linkedin' => $request->input('linkedin')

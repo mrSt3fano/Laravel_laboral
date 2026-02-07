@@ -19,7 +19,7 @@ return new class extends Migration
             $table->text('descripcion')->nullable();
             $table->text('requisitos')->nullable();
             $table->string('ubicacion', 80)->nullable();
-            $table->enum('departamento',['lima', 'arequipa','cusco','almacen','piura','trujillo'])->nullable();
+            $table->enum('departamento', ['Amazonas', 'Ancash', 'Apurimac', 'Arequipa', 'Ayacucho', 'Cajamarca', 'Callao', 'Cusco', 'Huancavelica', 'Huanuco', 'Ica', 'Junin', 'La Libertad', 'Lambayeque', 'Lima', 'Loreto', 'Madre de Dios', 'Moquegua', 'Pasco', 'Piura', 'Puno', 'San Martin', 'Tacna', 'Tumbes', 'Ucayali'])->nullable();
             $table->float('salario')->nullable();
             $table->enum('area', ['ventas', 'callcenter','atencion','almacen','produccion','administracion'])->nullable();
             $table->string('web', 80)->nullable();

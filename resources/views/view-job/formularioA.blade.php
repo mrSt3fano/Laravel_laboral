@@ -17,15 +17,15 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="flex flex-col">
                     <label for="apellidos" class="text-sm font-medium text-gray-600 mb-1">Apellidos:</label>
-                    <input type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm transition duration-200" id="apellidos" name="apellido" required>
+                    <input value="{{ old('apellidos', $user->apellidos ?? '') }}" type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm transition duration-200" id="apellidos" name="apellidos" required>
                 </div>
                 <div class="flex flex-col">
                     <label for="distrito" class="text-sm font-medium text-gray-600 mb-1">Distrito:</label>
-                    <input type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm transition duration-200" id="distrito" name="distrito" required>
+                    <input value="{{ old('distrito', $ubi->distrito ?? '') }}" type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm transition duration-200" id="distrito" name="distrito" required>
                 </div>
                 <div class="flex flex-col md:col-span-2">
                     <label for="departamento" class="text-sm font-medium text-gray-600 mb-1">Departamento / Provincia:</label>
-                    <input type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm transition duration-200" id="departamento" name="departamento" required>
+                    <input value="{{ old('departamento', $ubi->departamento ?? '') }}" type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm transition duration-200" id="departamento" name="departamento" required>
                 </div>
             </div>
         </section>
@@ -36,10 +36,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="flex flex-col">
-                    <label for="años_experiencia_general" class="text-sm font-medium text-gray-600 mb-1">Años de Experiencia General:</label>
-                    <input type="number" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm" id="años_experiencia_general" name="años_experiencia_general" required>
-                </div>
+
                 <div class="flex flex-col md:col-span-2">
                     <label for="cv" class="text-sm font-medium text-gray-400 mb-1">Documento de CV (PDF):</label>
                     <input type="file"

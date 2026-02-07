@@ -48,7 +48,7 @@ class CambiarRol extends Controller
         $user->save();
     }
 
-    return view('index');
+    return redirect('/trabajos');
 }
 
 

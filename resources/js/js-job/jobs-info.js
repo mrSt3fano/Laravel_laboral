@@ -38,6 +38,7 @@ export function renderJobSidebar(job) {
 
         <div class="job-main">
                 <div class="job-info">
+                <p class="job-company"><strong>Área:</strong> ${job.area}</p>
                     <p class="job-company"><strong>Ubicación:</strong> ${job.ubicacion}</p>
                         <div class="job-meta">
                             <span class="meta-item"><strong>Salario:</strong> ${job.salario}</span>
@@ -219,6 +220,7 @@ function openJobDetailModal(job) {
         <!-- Información básica -->
         <div class="job-main">
             <div class="job-info">
+            <p class="job-company"><strong>Área:</strong> ${job.area}</p>
                 <p class="job-company"><strong>Ubicación:</strong> ${job.ubicacion}</p>
                 <div class="job-meta">
                     <span class="meta-item"><strong>Salario:</strong> ${job.salario}</span>

@@ -55,12 +55,32 @@
                             <div class="flex flex-col">
                                 <label class="text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Departamento:</label>
                                 <select name="departamento" id="departamento" class="rounded-xl border-gray-200 bg-white text-gray-700 py-3 shadow-sm" required>
-                                    <option value="">Seleccione...</option>
-                                    <option value="lima">Lima</option>
-                                    <option value="arequipa">Arequipa</option>
-                                    <option value="cusco">Cusco</option>
-                                    <option value="piura">Piura</option>
-                                    <option value="trujillo">Trujillo</option>
+                                    <option value="">Todas</option>
+                                    <option value="Amazonas">Amazonas</option>
+                                    <option value="Ancash">Áncash</option>
+                                    <option value="Apurimac">Apurímac</option>
+                                    <option value="Arequipa">Arequipa</option>
+                                    <option value="Ayacucho">Ayacucho</option>
+                                    <option value="Cajamarca">Cajamarca</option>
+                                    <option value="Callao">Callao</option>
+                                    <option value="Cusco">Cusco</option>
+                                    <option value="Huancavelica">Huancavelica</option>
+                                    <option value="Huanuco">Huánuco</option>
+                                    <option value="Ica">Ica</option>
+                                    <option value="Junin">Junín</option>
+                                    <option value="La Libertad">La Libertad</option>
+                                    <option value="Lambayeque">Lambayeque</option>
+                                    <option value="Lima">Lima</option>
+                                    <option value="Loreto">Loreto</option>
+                                    <option value="Madre de Dios">Madre de Dios</option>
+                                    <option value="Moquegua">Moquegua</option>
+                                    <option value="Pasco">Pasco</option>
+                                    <option value="Piura">Piura</option>
+                                    <option value="Puno">Puno</option>
+                                    <option value="San Martin">San Martín</option>
+                                    <option value="Tacna">Tacna</option>
+                                    <option value="Tumbes">Tumbes</option>
+                                    <option value="Ucayali">Ucayali</option>
                                 </select>
                             </div>
 
@@ -75,7 +95,7 @@
                                 <label class="text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Salario:</label>
                                 <input type="number" placeholder="S/.1500"
                                     class="rounded-xl border-gray-200 bg-gray-50 text-gray-700 py-3 shadow-sm"
-                                    id="salario" name="salario" required>
+                                    id="salario" name="salario" min="1" required>
                             </div>
 
                             <div class="flex flex-col">
@@ -99,10 +119,14 @@
                             </div>
 
                             <div class="flex flex-col">
-                                <label class="text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Número de Contacto:</label>
-                                <input type="text" placeholder="+51 999 000 000"
+                                <label class="text-xs font-black text-gray-500 mb-2 uppercase tracking-widest">Número de Contacto: (9 dígitos)</label>
+                                <input type="tel" placeholder="999123123"
                                     class="rounded-xl border-gray-200 bg-gray-50 text-gray-700 py-3 shadow-sm"
-                                    id="numContacto" name="numContacto" required>
+                                    id="numContacto" name="numContacto"
+                                    pattern="[0-9]{9}"
+                                    maxlength="9"
+                                    oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                    required>
                             </div>
                         </div>
                     </section>

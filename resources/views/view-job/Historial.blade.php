@@ -15,33 +15,33 @@
                     <div class="w-1 h-6 bg-blue-600 rounded-full"></div>
                     <h3 class="text-xl font-bold text-gray-700">Perfil Académico</h3>
                 </div>
-                <p class="text-sm text-blue-600 font-medium italic">Estos datos se guardan una vez con cada envío.</p>
+                <p class="text-sm text-blue-600 font-medium italic">Estos datos se actualizan con cada envío.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="flex flex-col md:col-span-2">
                     <label for="carrera_profesional" class="text-sm font-semibold text-gray-600 mb-2">Carrera Profesional:</label>
-                    <input type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm p-2.5" id="carrera_profesional" name="carrera_profesional" placeholder="Aquí irá su profesión" required>
+                    <input value="{{ old('carrera_profesional', $perfil->carrera ?? '') }}" type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm p-2.5" id="carrera_profesional" name="carrera_profesional" placeholder="Aquí irá su profesión" required>
                 </div>
 
                 <div class="flex flex-col">
                     <label for="grado_academico" class="text-sm font-semibold text-gray-600 mb-2">Grado Académico:</label>
-                    <input type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm p-2.5" id="grado_academico" name="grado_academico" placeholder="Aquí irá su bachiller" required>
+                    <input value="{{ old('grado_academico', $perfil->grado ?? '') }}" type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm p-2.5" id="grado_academico" name="grado_academico" placeholder="Aquí irá su bachiller" required>
                 </div>
 
                 <div class="flex flex-col">
                     <label for="maestria_postgrado" class="text-sm font-semibold text-gray-600 mb-2">Maestría o Postgrados:</label>
-                    <input type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm p-2.5" id="maestria_postgrado" name="maestria_postgrado" required>
+                    <input value="{{ old('maestria_postgrado', $perfil->posgrado ?? '') }}" type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm p-2.5" id="maestria_postgrado" name="maestria_postgrado" required>
                 </div>
 
                 <div class="flex flex-col">
                     <label for="fecha_maestria" class="text-sm font-semibold text-gray-600 mb-2">Fecha de Maestría/Postgrado:</label>
-                    <input type="month" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm p-2.5" id="fecha_maestria" name="fecha_maestria" required>
+                    <input value="{{ old('fecha_maestria', $perfil->fechaPosgrado ?? '') }}" type="month" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm p-2.5" id="fecha_maestria" name="fecha_maestria" required>
                 </div>
 
                 <div class="flex flex-col">
                     <label for="lugar_obtenido" class="text-sm font-semibold text-gray-600 mb-2">Lugar donde lo obtuvo:</label>
-                    <input type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm p-2.5" id="lugar_obtenido" name="lugar_obtenido" placeholder="Nombre de la Universidad" required>
+                    <input value="{{ old('lugar_obtenido', $perfil->universidad ?? '') }}" type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm p-2.5" id="lugar_obtenido" name="lugar_obtenido" placeholder="Nombre de la Universidad" required>
                 </div>
 
                 <div class="flex flex-col">
@@ -52,6 +52,17 @@
                         <option value="0">No</option>
                     </select>
                 </div>
+
+                <div class="flex flex-col">
+                    <label for="años_experiencia_general" class="text-sm font-medium text-gray-600 mb-1">Años de Experiencia General:</label>
+                    <input value="{{ old('años_experiencia_general', $perfil->añosExperienciaGeneral ?? '') }}"
+                        type="number"
+                        class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm"
+                        id="años_experiencia_general"
+                        name="años_experiencia_general"
+                        min="0"
+                        required>
+                </div>
             </div>
         </section>
 
@@ -61,7 +72,7 @@
                     <div class="w-1 h-6 bg-blue-600 rounded-full"></div>
                     <h3 class="text-xl font-bold text-gray-700">Cuéntenos sobre todos sus trabajos</h3>
                 </div>
-                <p class="text-sm text-blue-600 font-medium italic">Aquí puede enviar muchas veces todos sus anteriores cargos.</p>
+                <p class="text-sm text-blue-600 font-medium italic">Esta sección crea nuevos datos con cada envío.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -99,18 +110,27 @@
                     <div class="w-1 h-6 bg-blue-600 rounded-full"></div>
                     <h3 class="text-xl font-bold text-gray-700">Datos de Contacto</h3>
                 </div>
-                <p class="text-sm text-blue-600 font-medium italic">Estos datos se guardan una vez con cada envío.</p>
+                <p class="text-sm text-blue-600 font-medium italic">Estos datos se actualizan con cada envío.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="flex flex-col">
                     <label for="celular" class="text-sm font-semibold text-gray-600 mb-2">Número de Celular:</label>
-                    <input type="text" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm p-2.5" id="celular" name="celular" placeholder="+51 999 999 999" required>
+                    <input value="{{ old('celular', $contacto->celular ?? '') }}"
+                        type="tel"
+                        class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm p-2.5"
+                        id="celular"
+                        name="celular"
+                        placeholder="+51 999 999 999"
+                        pattern="[0-9]{9}"
+                        maxlength="9"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                        required>
                 </div>
 
                 <div class="flex flex-col">
                     <label for="linkedin" class="text-sm font-semibold text-gray-600 mb-2">Enlace de LinkedIn (URL):</label>
-                    <input type="url" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm p-2.5" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/tuperfil" required>
+                    <input value="{{ old('linkedin', $contacto->linkedin ?? '') }}" type="url" class="rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm p-2.5" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/tuperfil" required>
                 </div>
             </div>
         </section>

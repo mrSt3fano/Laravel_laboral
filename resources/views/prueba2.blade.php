@@ -51,8 +51,7 @@
             <h2 class="fw-bold text-dark mb-3">¿Está seguro que desea publicar?</h2>
 
             <p class="text-muted mb-4 px-3">
-                Para completar esta acción, su cuenta será actualizada automáticamente al
-                <span class="badge bg-primary rounded-pill">Nivel 2</span>.
+                Su cuenta será actualizada automáticamente al Nivel 2.
             </p>
 
             <div class="d-grid gap-2">
