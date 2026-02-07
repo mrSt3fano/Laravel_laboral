@@ -13,7 +13,7 @@
     </script>
 
     <!-- Vite Assets -->
-    @vite(['resources/css/css_job/main.css', 'resources/css/css_job/filters.css', 'resources/css/css_job/profile.css', 'resources/js/js-job/app.js', 'resources/js/js-job/filters.js', 'resources/js/js-job/jobs.js', 'resources/js/js-job/jobs-info.js', 'resources/js/js-job/profile.js', 'resources/js/js-job/cv-upload.js'])
+    @vite(['resources/css/app.css', 'resources/css/css_job/main.css', 'resources/css/css_job/filters.css', 'resources/css/css_job/profile.css', 'resources/js/js-job/app.js', 'resources/js/js-job/filters.js', 'resources/js/js-job/jobs.js', 'resources/js/js-job/jobs-info.js', 'resources/js/js-job/profile.js', 'resources/js/js-job/cv-upload.js'])
 </head>
 
 <body>
@@ -31,7 +31,7 @@
 
 
                     <!-- Menú de navegación - Centro -->
-                    <nav style="flex: 1; display: flex; justify-content: center;">
+                    <nav class="hidden lg:flex" style="flex: 1; justify-content: center;">
                         <ul
                             style="list-style: none; display: flex; gap: 1.5rem; margin: 0; padding: 0; align-items: center; flex-wrap: nowrap;">
                             <li><a href="{{ url('/') }}"
@@ -186,7 +186,7 @@
          ======================================== -->
     <main class="main-content">
         <div class="container">
-            <div class="content-grid">
+            <div class="content-grid-responsive">
 
                 <!-- ========================================
                      COLUMNA IZQUIERDA: Filtros + Ofertas
@@ -307,7 +307,7 @@
                 <!--========================================
                         COLUMNA DERECHA: Información Dinámica
                     ======================================== -->
-                <aside id="infoSidebar" class="info-sidebar">
+                <aside id="infoSidebar" class="info-sidebar hidden lg:block">
 
 
 
@@ -435,7 +435,23 @@
     </main>
 
     <!-- ========================================
-         MODAL DE APLICACIÓN (con CV Upload)
+         MODAL DE DETALLES DEL TRABAJO PARA MOVIL
+         ======================================== -->
+    <div class="modal" id="jobDetailModal" style="display: none;">
+        <div class="modal-overlay" id="jobDetailOverlay"></div>
+        <div class="modal-content" style="max-height: 90vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h3>Detalle del Trabajo</h3>
+                <button class="modal-close" id="closeJobDetailModal">✕</button>
+            </div>
+            <div class="modal-body" id="jobDetailModalBody">
+                <!-- Se llenará dinámicamente con el contenido del trabajo -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MODAL DE APLICACION
          ======================================== -->
     <div class="modal" id="applyModal">
         <div class="modal-overlay" id="modalOverlay"></div>

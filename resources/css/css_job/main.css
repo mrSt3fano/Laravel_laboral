@@ -184,6 +184,21 @@ html {
     align-items: start;
 }
 
+/* grid responsive para movil */
+.content-grid-responsive {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* mostrar 2 columnas en desktop */
+@media (min-width: 1024px) {
+    .content-grid-responsive {
+        grid-template-columns: 1fr 400px;
+    }
+}
+
 /* ==========================================
    SECCIÓN DE OFERTAS - IZQUIERDA
    ========================================== */
@@ -927,4 +942,55 @@ html {
 
 .faq-answer a:hover {
     color: #3b82f6;
+}
+
+/* ==========================================
+   RESPONSIVE - MÓVIL
+   ========================================== */
+@media (max-width: 1023px) {
+    /* Ocultar sidebar en móvil */
+    .info-sidebar {
+        display: none !important;
+    }
+
+    /* Grid de una sola columna en móvil */
+    .content-grid,
+    .content-grid-responsive {
+        grid-template-columns: 1fr;
+    }
+
+    /* Modal ocupa más espacio en móvil */
+    .modal-content {
+        width: 95%;
+        max-width: none;
+        max-height: 95vh;
+        border-radius: 16px 16px 0 0;
+        margin-top: auto;
+    }
+
+    /* Ajustar padding en móvil */
+    .modal-header,
+    .modal-body,
+    .modal-footer {
+        padding: 1rem;
+    }
+
+    /* Tarjetas de trabajo más compactas en móvil */
+    .job-card {
+        padding: 1rem;
+    }
+
+    /* Contenedor principal con menos padding */
+    .main-content {
+        padding: 1rem 0;
+    }
+
+    .container {
+        padding: 0 0.75rem;
+    }
+
+    /* Header más compacto */
+    .header-content {
+        padding: 0.75rem 0;
+    }
 }

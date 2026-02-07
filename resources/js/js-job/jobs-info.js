@@ -5,9 +5,23 @@
 import { DOM, appState } from './app.js';
 
 // ==========================================
-// RENDERIZAR DETALLES DE OFERTA AL LADO DERECHO
+// DETECTAR SI ES MOVIL O DESKTOP
+// ==========================================
+function isMobileView() {
+    return window.innerWidth < 1024;
+}
+
+// ==========================================
+// RENDERIZAR DETALLES DE OFERTA
 // ==========================================
 export function renderJobSidebar(job) {
+    // Si es movil, abrir el modal
+    if (isMobileView()) {
+        openJobDetailModal(job);
+        return;
+    }
+
+    // Si es desktop, se muestra el sidebar
     const sidebar = document.getElementById('infoSidebar');
 
     if (!sidebar) {
@@ -183,6 +197,112 @@ function initFAQAccordion() {
         });
     });
 }
+
+
+// ==========================================
+// ABRIR MODAL EN MOVIL CON DETALLE DEL TRABAJO
+// ==========================================
+function openJobDetailModal(job) {
+    const modal = document.getElementById('jobDetailModal');
+    const modalBody = document.getElementById('jobDetailModalBody');
+
+    if (!modal || !modalBody) {
+        return;
+    }
+
+    // generar contenido para el modal
+    modalBody.innerHTML = `
+        <!-- Título del puesto -->
+        <h2 class="company-name">${job.titulo}</h2>
+        <p class="company-subtitle">${job.empresa}</p>
+
+        <!-- Información básica -->
+        <div class="job-main">
+            <div class="job-info">
+                <p class="job-company"><strong>Ubicación:</strong> ${job.ubicacion}</p>
+                <div class="job-meta">
+                    <span class="meta-item"><strong>Salario:</strong> ${job.salario}</span>
+                </div>
+                <div class="job-tags">
+                    <span class="job-tag">${job.detalles.jornada}</span>
+                    <span class="job-tag">${job.detalles.modalidad}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="job-main">
+            <div class="job-description">
+                <h4>Descripción del puesto</h4>
+                <p>${job.descripcion || 'General'}</p>
+            </div>
+
+            <div class="job-requirements">
+                <h4>Requisitos</h4>
+                <ul>
+                    ${job.requisitos}
+                </ul>
+            </div>
+
+            <div class="job-requirements">
+                <h4>Web</h4>
+                <ul>
+                    ${job.web}
+                </ul>
+            </div>
+
+            <div class="job-requirements">
+                <h4>Número de contacto</h4>
+                <ul>
+                    ${job.numContacto}
+                </ul>
+            </div>
+
+            <!-- Acciones -->
+            <div class="info-sidebar-actions">
+                <button class="btn-primary-postular" id="backend" data-jobid="${job.id}"
+                    ${!window.isAuthenticated ? 'disabled' : ''}
+                    style="${!window.isAuthenticated ? 'opacity: 0.5; cursor: not-allowed;' : ''}">
+                    ${window.isAuthenticated ? 'Quiero postular' : 'Inicia sesión para postular'}
+                </button>
+            </div>
+        </div>
+    `;
+
+    // Mostrar modal
+    modal.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+}
+
+// ==========================================
+// CERRAR MODAL DE DETALLE PARA MOVIL
+// ==========================================
+function closeJobDetailModal() {
+    const modal = document.getElementById('jobDetailModal');
+    if (modal) {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+}
+
+// eventos para cerrar el modal
+document.addEventListener('DOMContentLoaded', () => {
+    const closeBtn = document.getElementById('closeJobDetailModal');
+    const overlay = document.getElementById('jobDetailOverlay');
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeJobDetailModal);
+    }
+
+    if (overlay) {
+        overlay.addEventListener('click', closeJobDetailModal);
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeJobDetailModal();
+        }
+    });
+});
 
 
 // ==========================================
