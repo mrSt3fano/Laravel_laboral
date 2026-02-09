@@ -9,15 +9,21 @@
 
     <!-- estado de autenticacion -->
     <script>
-        window.isAuthenticated = {
-            {
-                auth() - > check() ? 'true' : 'false'
-            }
-        };
+        window.isAuthenticated = {{auth() -> check() ? 'true' : 'false'}};
     </script>
 
     <!-- Vite Assets -->
-    @vite(['resources/css/app.css', 'resources/css/css_job/main.css', 'resources/css/css_job/filters.css', 'resources/css/css_job/profile.css', 'resources/js/js-job/app.js', 'resources/js/js-job/filters.js', 'resources/js/js-job/jobs.js', 'resources/js/js-job/jobs-info.js', 'resources/js/js-job/profile.js', 'resources/js/js-job/cv-upload.js'])
+    @vite(['resources/css/app.css',
+     'resources/css/css_job/main.css',
+     'resources/css/css_job/filters.css',
+     'resources/css/css_job/profile.css',
+
+     'resources/js/js-job/app.js',
+      'resources/js/js-job/filters.js',
+      'resources/js/js-job/jobs.js',
+      'resources/js/js-job/jobs-info.js',
+      'resources/js/js-job/profile.js',
+      'resources/js/js-job/cv-upload.js'])
 </head>
 
 <body>

@@ -16,7 +16,7 @@ class Contacto extends Model
         'linkedin'
     ];
 
-    //relacion N:1 con usuario
+    //relacion N:1 con usuario (la migracion hace que se comporte como una relacion 1:1)
     public function usuario(): BelongsTo
     {
         return $this->belongsTo(User::class, 'usuario_id');
