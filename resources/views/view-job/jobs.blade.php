@@ -19,7 +19,9 @@
      'resources/css/css_job/profile.css',
 
      'resources/js/js-job/app.js',
+     'resources/js/bootstrap.js',
       'resources/js/js-job/filters.js',
+      'resources/js/js-job/iniciador.js',
       'resources/js/js-job/jobs.js',
       'resources/js/js-job/jobs-info.js',
       'resources/js/js-job/profile.js',
@@ -275,18 +277,7 @@
                                 </div>
                             </div>
 
-                            <div class="filter-actions">
-                                <button class="btn-clear-filters" id="clearFilters">Limpiar filtros</button>
 
-                                @auth
-                                @if (Auth::user()->email === 'mendozajhunior90@gmail.com' || (isset(Auth::user()->rol_id) && Auth::user()->rol_id == 1))
-                                <a href="{{ route('exportar.postulaciones') }}" title="Descargar Reporte Excel"
-                                    style="background: #10b981; color: white; padding: 0 1.25rem; border-radius: 8px; text-decoration: none; font-size: 0.875rem; font-weight: 500; display: flex; align-items: center; gap: 0.5rem; height: 44px; border: 1px solid #10b981; transition: all 0.15s;">
-                                    Reporte Excel
-                                </a>
-                                @endif
-                                @endauth
-                            </div>
 
                         </div>
                     </aside>

@@ -1,16 +1,10 @@
 {
-  "_iniciador-DRFbB9uy.js": {
-    "file": "assets/iniciador-DRFbB9uy.js",
-    "name": "iniciador",
-    "isDynamicEntry": true,
-    "dynamicImports": [
-      "resources/js/js-job/profile.js",
-      "resources/js/js-job/profile.js",
-      "resources/js/js-job/cv-upload.js"
-    ]
+  "_index-Dq7h7Pqt.js": {
+    "file": "assets/index-Dq7h7Pqt.js",
+    "name": "index"
   },
   "resources/css/app.css": {
-    "file": "assets/app-T1YuPFZm.css",
+    "file": "assets/app-CCklR7Ut.css",
     "src": "resources/css/app.css",
     "isEntry": true
   },
@@ -30,73 +24,97 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-C23iTEiF.js",
+    "file": "assets/app-FydDVUTO.js",
     "name": "app",
     "src": "resources/js/app.js",
-    "isEntry": true
+    "isEntry": true,
+    "imports": [
+      "_index-Dq7h7Pqt.js"
+    ]
+  },
+  "resources/js/bootstrap.js": {
+    "file": "assets/bootstrap-BYnI2D0y.js",
+    "name": "bootstrap",
+    "src": "resources/js/bootstrap.js",
+    "isEntry": true,
+    "imports": [
+      "_index-Dq7h7Pqt.js"
+    ]
   },
   "resources/js/js-job/app.js": {
-    "file": "assets/app-Cmq8HfPx.js",
+    "file": "assets/app-C32ZY2Ue.js",
     "name": "app",
     "src": "resources/js/js-job/app.js",
     "isEntry": true,
     "imports": [
-      "_iniciador-DRFbB9uy.js"
+      "resources/js/js-job/iniciador.js"
     ]
   },
   "resources/js/js-job/cv-upload.js": {
-    "file": "assets/cv-upload-10QrwpOx.js",
+    "file": "assets/cv-upload-CDRHM6c4.js",
     "name": "cv-upload",
     "src": "resources/js/js-job/cv-upload.js",
     "isDynamicEntry": true,
     "imports": [
-      "_iniciador-DRFbB9uy.js",
+      "resources/js/js-job/iniciador.js",
       "resources/js/js-job/profile.js"
     ]
   },
   "resources/js/js-job/filters.js": {
-    "file": "assets/filters-Bhql7pnV.js",
+    "file": "assets/filters-BrScHOSQ.js",
     "name": "filters",
     "src": "resources/js/js-job/filters.js",
     "isEntry": true,
     "imports": [
-      "_iniciador-DRFbB9uy.js"
+      "resources/js/js-job/iniciador.js"
+    ]
+  },
+  "resources/js/js-job/iniciador.js": {
+    "file": "assets/iniciador-Dcu3q7AB.js",
+    "name": "iniciador",
+    "src": "resources/js/js-job/iniciador.js",
+    "isEntry": true,
+    "isDynamicEntry": true,
+    "dynamicImports": [
+      "resources/js/js-job/profile.js",
+      "resources/js/js-job/profile.js",
+      "resources/js/js-job/cv-upload.js"
     ]
   },
   "resources/js/js-job/jobs-info.js": {
-    "file": "assets/jobs-info-BM_P0f_A.js",
+    "file": "assets/jobs-info-CO-En0oa.js",
     "name": "jobs-info",
     "src": "resources/js/js-job/jobs-info.js",
     "isEntry": true,
     "imports": [
-      "_iniciador-DRFbB9uy.js"
+      "resources/js/js-job/iniciador.js"
     ],
     "dynamicImports": [
-      "_iniciador-DRFbB9uy.js",
-      "_iniciador-DRFbB9uy.js",
+      "resources/js/js-job/iniciador.js",
+      "resources/js/js-job/iniciador.js",
       "resources/js/js-job/profile.js",
-      "_iniciador-DRFbB9uy.js"
+      "resources/js/js-job/iniciador.js"
     ]
   },
   "resources/js/js-job/jobs.js": {
-    "file": "assets/jobs-Ck1UnZwD.js",
+    "file": "assets/jobs-9V018PHL.js",
     "name": "jobs",
     "src": "resources/js/js-job/jobs.js",
     "isEntry": true,
     "imports": [
-      "_iniciador-DRFbB9uy.js"
+      "resources/js/js-job/iniciador.js"
     ],
     "dynamicImports": [
       "resources/js/js-job/cv-upload.js"
     ]
   },
   "resources/js/js-job/profile.js": {
-    "file": "assets/profile-DzXF5hU5.js",
+    "file": "assets/profile-BzYg-_tO.js",
     "name": "profile",
     "src": "resources/js/js-job/profile.js",
     "isDynamicEntry": true,
     "imports": [
-      "_iniciador-DRFbB9uy.js"
+      "resources/js/js-job/iniciador.js"
     ]
   }
 }

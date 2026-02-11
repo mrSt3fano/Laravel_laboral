@@ -153,13 +153,13 @@
 
             <div class="pt-4">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <a href="/exportar-registro" class="btn-corporate">
+                    <a href="/gerencia/exportar-usuarios" class="btn-corporate">
                         Exportar Perfil Usuarios
                     </a>
-                    <a href="/exportar-aplicacion" class="btn-corporate">
+                    <a href="/gerencia/exportar-aplicacion" class="btn-corporate">
                         Exportar Aplicación de Usuarios
                     </a>
-                    <a href='/exportar-publicador' class="btn-corporate">
+                    <a href='/gerencia/exportar-publicador' class="btn-corporate">
                         Exportar Datos Publicador
                     </a>
                     <a href='/trabajos' class="btn-corporate btn-principal">

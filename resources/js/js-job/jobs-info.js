@@ -393,7 +393,7 @@ export function clearJobSidebar() {
                 style="border: none; width: 100%; display: block; text-align: center; ${!window.isAuthenticated ? 'opacity: 0.5; cursor: not-allowed;' : ''}">
                 ${window.isAuthenticated ? 'Subir CV a base general' : 'Inicia sesión para subir CV'}
             </button>
-            <button class="btn-secondary-sidebar" onclick="alert('Función de compartir')">Compartir</button>
+            <button class="btn-secondary-sidebar" onclick="alert('Función de compartir en desarrollo')">Compartir</button>
         </div>
 
         <!-- Preguntas frecuentes -->
@@ -500,7 +500,7 @@ window.guardarOferta = function (jobId) {
         // Actualizar botón en sidebar
         const btn = document.querySelector('.btn-secondary-sidebar');
         if (btn) {
-            btn.textContent = wasAdded ? '⭐ Guardado' : '⭐ Guardar';
+            btn.textContent = wasAdded ? ' Guardado' : ' Guardar';
         }
 
         // Actualizar contadores

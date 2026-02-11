@@ -1,4 +1,4 @@
-import{b as i,d,r as m}from"./iniciador-DRFbB9uy.js";function y(){const e=document.getElementById("postulacionesSection");if(!e)return;const t=i.applications,o=e.querySelector(".section-content");if(t.length===0)o.innerHTML=`
+import{b as i,d,r as m}from"./iniciador-Dcu3q7AB.js";function y(){const e=document.getElementById("postulacionesSection");if(!e)return;const t=i.applications,o=e.querySelector(".section-content");if(t.length===0)o.innerHTML=`
             <div style="text-align: center; padding: 3rem; color: #6b7280;">
                 <p style="font-size: 3rem; margin-bottom: 1rem;">📄</p>
                 <h3 style="font-size: 1.125rem; margin-bottom: 0.5rem;">No tienes postulaciones</h3>

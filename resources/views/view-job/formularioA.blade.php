@@ -5,7 +5,7 @@
 </x-slot>
 
 <div class="py-6">
-    <form method="POST" action="/reenvia" enctype="multipart/form-data" class="space-y-8">
+    <form method="POST" action="/actualizar" enctype="multipart/form-data" class="space-y-8">
         @csrf
         @method('PUT')
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">SECCIÓN PARA GENERAR PERFIL</h2>

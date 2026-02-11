@@ -1,5 +1,5 @@
 <div class="max-w-4xl mx-auto py-10 px-4">
-    <form method="POST" action="/reenvia2" enctype="multipart/form-data" class="space-y-12">
+    <form method="POST" action="/rellenar" enctype="multipart/form-data" class="space-y-12">
         @csrf
         @method('PUT')
 

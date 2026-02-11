@@ -1,4 +1,4 @@
-import{b as r,d as c,r as l}from"./iniciador-DRFbB9uy.js";function d(){const e=document.getElementById("favoritosSection");if(!e)return;const t=r.allJobs.filter(i=>r.favorites.includes(i.id)),o=e.querySelector(".section-content");if(t.length===0)o.innerHTML=`
+import{b as r,d as c,r as l}from"./iniciador-Dcu3q7AB.js";function d(){const e=document.getElementById("favoritosSection");if(!e)return;const t=r.allJobs.filter(i=>r.favorites.includes(i.id)),o=e.querySelector(".section-content");if(t.length===0)o.innerHTML=`
             <div style="text-align: center; padding: 3rem; color: #6b7280;">
                 <h3 style="font-size: 1.125rem; margin-bottom: 0.5rem;">No tienes favoritos</h3>
                 <p style="font-size: 0.875rem;">Guarda ofertas para verlas más tarde</p>
