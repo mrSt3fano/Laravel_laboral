@@ -16,6 +16,7 @@ use App\Http\Middleware\normal;
 use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\PostulacionesController;
 use App\Http\Controllers\PublicadorController;
+use App\Http\Controllers\SubidaArchivos;
 
 
 /*
@@ -32,6 +33,10 @@ use App\Http\Controllers\PublicadorController;
 Route::get('/', function () {
     return view('index');
 })->name('index');
+
+Route::get('/ava',function(){
+    return view('subirArchivo');
+    });
 
 //Guardar postulacion de usuario
 Route::post('/postulaciones',[Postulaciones::class,'store']);
@@ -117,7 +122,9 @@ Route::get('/test-gemini', function () {
 
     return $response->json();
 });
-;
+
+
+Route::post('/FormularioCV',[SubidaArchivos::class,'subirADrive'])->name('subir.archivo');
 
 
 Route::get('/exportar-registro', [PerfilController::class, 'exportarExcel'])

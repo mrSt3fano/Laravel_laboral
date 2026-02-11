@@ -14,7 +14,7 @@ class gerente extends Seeder
         User::create([
             'codigo'            => 'D1',
             'id_ubicacion'      => null,
-            'name'              => 'Jose Ruiz',
+            'name'              => 'Jose',
             'apellidos'         => 'Sistema',
             'email'             => 'jose@gerencia.com',
             'email_verified_at' => now(),
