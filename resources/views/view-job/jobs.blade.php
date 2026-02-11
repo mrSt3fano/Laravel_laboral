@@ -18,9 +18,10 @@
      'resources/css/css_job/filters.css',
      'resources/css/css_job/profile.css',
 
-     'resources/js/js-job/app.js',
+     'resources/js/app.js',
      'resources/js/bootstrap.js',
       'resources/js/js-job/filters.js',
+      'resources/js/js-job/app.js',
       'resources/js/js-job/iniciador.js',
       'resources/js/js-job/jobs.js',
       'resources/js/js-job/jobs-info.js',
