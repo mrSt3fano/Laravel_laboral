@@ -13,7 +13,9 @@ export default defineConfig({
 
                 // JS
                 'resources/js/app.js', // El principal de Breeze/Laravel
+                'resources/js/bootstrap.js',
                 'resources/js/js-job/app.js',
+                'resources/js/js-job/iniciador.js',
                 'resources/js/js-job/filters.js',
                 'resources/js/js-job/jobs.js',
                 'resources/js/js-job/jobs-info.js',

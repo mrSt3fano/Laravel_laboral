@@ -29,22 +29,14 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        $userRole=Auth::user()->rol;//ojito
-        switch($userRole){
-            case 1:
-                return redirect()->intended(route('gerenciaName', absolute: false));
-                break;
-            case 2:
-                return redirect()->intended(route('administradorName', absolute: false));
-                break;
-            case 3:
-                return redirect()->intended(route('usuarioName', absolute: false));
-                break;
-            default:
-                return redirect('/');
-        };//ojito
+        $userRole = Auth::user()->rol;
 
-
+        return match ($userRole) {
+            1 => redirect()->route('gerenciaName'),
+            2 => redirect()->route('administradorName'),
+            3 => redirect()->route('usuarioName'),
+            default => redirect('/'),
+        };
     }
 
     /**
