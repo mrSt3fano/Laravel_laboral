@@ -48,13 +48,6 @@ Route::middleware('auth')->group(function () {
         return view('view-job.SubirCV');
     })->name("subir.cv");
 
-    //ruta para gerente
-    Route::view('gerencia', 'view-job.gerencia.gerente')
-        ->middleware([ /* 'verified' */SuperAdmin::class])->name('gerenciaName');
-    //ruta para administrador
-    Route::view('publicador', 'view-job.publicador.publicar')
-        ->middleware([ /* 'verified' */Admin::class])->name('administradorName');
-
 
 
     //Guardar postulacion de usuario
@@ -81,6 +74,17 @@ Route::middleware('auth')->group(function () {
     //ACtualizar CV
     Route::get('/actualizarCV', [Formulario::class, 'index2'])->name('actualizarCV');
 });
+
+
+//ruta para gerente
+Route::view('gerencia', 'view-job.gerencia.gerente')
+    ->middleware([\App\Http\Middleware\SuperAdmin::class]) // Nota la S y A mayúsculas
+    ->name('gerenciaName');
+//ruta para administrador
+Route::view('publicador', 'view-job.publicador.publicar')
+    ->middleware([\App\Http\Middleware\Admin::class]) // Nota la A mayúscula
+    ->name('administradorName');
+
 
 //ruta para usuario
 Route::get('/trabajos', function () {
