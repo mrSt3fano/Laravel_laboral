@@ -26,7 +26,7 @@ export const APP_CONFIG = {
 
 export async function obtener() {
     try{
-        const datos = await fetch('/mostrarr');
+        const datos = await fetch('/axvbsdhe');
         const reales= await datos.json();
 
         appState.allJobs=reales;
@@ -250,4 +250,4 @@ DOM.logoutBtn?.addEventListener('click', (e) => {
 });
 
 
-aaa();//NO ELIMINAR
+aaa();

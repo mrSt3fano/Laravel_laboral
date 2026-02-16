@@ -62,9 +62,6 @@ Route::middleware('auth')->group(function () {
     //Rellenar datos de trabajos y detalles_trabajos
     Route::post('/publicar', [Publicar::class, 'store']);
 
-    //Obtener JSON con trabajos de la bd
-    Route::get('/mostrarr', [JSON::class, 'show']);
-
     //Subir nivel a administrador
     Route::get('/cambiar', [CambiarRol::class, 'cambiorol'])->name('subir');
 
@@ -75,6 +72,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/actualizarCV', [Formulario::class, 'index2'])->name('actualizarCV');
 });
 
+//Obtener JSON con trabajos de la bd
+Route::get('/axvbsdhe', [JSON::class, 'show']);
 
 //ruta para gerente
 Route::view('gerencia', 'view-job.gerencia.gerente')
@@ -99,27 +98,6 @@ Route::get('/pregunta', function () {
 
 
 Route::post('/', [EnvioController::class, 'store'])->name('contact');
-
-
-Route::get('/test-gemini', function () {
-
-    $response = Http::withHeaders([
-        'Content-Type' => 'application/json',
-    ])->post(
-        'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' . env('GEMINI_API_KEY'),
-        [
-            'contents' => [
-                [
-                    'parts' => [
-                        ['text' => 'Responde solo con la palabra OK'],
-                    ],
-                ],
-            ],
-        ]
-    );
-
-    return $response->json();
-});
 
 
 Route::post('/FormularioCV', [SubidaArchivos::class, 'subirADrive'])->name('subir.archivo');
