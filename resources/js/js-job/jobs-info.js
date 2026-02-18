@@ -2,7 +2,7 @@
    SIDEBAR DINÁMICO - DETALLE DE OFERTA
    ========================================== */
 
-import { DOM, appState } from './app.js';
+import { DOM, appState, utils } from './app.js';
 
 // ==========================================
 // DETECTAR SI ES MOVIL O DESKTOP
@@ -271,7 +271,8 @@ function openJobDetailModal(job) {
     `;
 
     // Mostrar modal
-    modal.style.display = 'block';
+    modal.classList.add('active');
+    modal.style.display = 'flex'; // Asegura que se vea incluso si .active no tiene display:flex
     document.body.style.overflow = 'hidden';
 }
 
@@ -281,6 +282,7 @@ function openJobDetailModal(job) {
 function closeJobDetailModal() {
     const modal = document.getElementById('jobDetailModal');
     if (modal) {
+        modal.classList.remove('active');
         modal.style.display = 'none';
         document.body.style.overflow = 'auto';
     }
@@ -326,7 +328,7 @@ document.addEventListener('click', function (e) {
 
         // Verificar autenticación
         if (!window.isAuthenticated) {
-            alert('Debes iniciar sesión para postular a empleos.\n\nHaz clic en "Iniciar sesión" en la parte superior de la página.');
+            utils.showNotification('Debes iniciar sesión para postular a empleos.', 'error');
             return;
         }
 
@@ -352,9 +354,9 @@ document.addEventListener('click', function (e) {
                 if (!response.ok) throw new Error('Error en el servidor');
                 return response.json();
             })
-            .then(data => alert(data.message))
+            .then(data => utils.showNotification(data.message, 'success'))
             .catch(error => {
-                alert('Hubo un problema al procesar la solicitud.');
+                utils.showNotification('Hubo un problema al procesar la solicitud.', 'error');
             });
     }
 });

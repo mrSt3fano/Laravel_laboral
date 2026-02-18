@@ -65,11 +65,18 @@ html {
     padding: 0 1rem;
 }
 
+@media (max-width: 640px) {
+    .container {
+        padding: 0 0.75rem;
+    }
+}
+
 /* ==========================================
    HEADER / NAVBAR
    ========================================== */
 .main-header {
-    background: #1e3a8a; /* Azul sólido */
+    background: #1e3a8a;
+    /* Azul sólido */
     border-bottom: none;
     position: sticky;
     top: 0;
@@ -87,7 +94,8 @@ html {
 
 .logo h1 {
     font-size: 1.5rem;
-    color: white; /* Logo en blanco */
+    color: white;
+    /* Logo en blanco */
     font-weight: 700;
 }
 
@@ -177,9 +185,16 @@ html {
     background: #f3f4f6;
 }
 
+@media (max-width: 640px) {
+    .main-content {
+        padding: 1rem 0;
+    }
+}
+
 .content-grid {
     display: grid;
-    grid-template-columns: 1fr 400px; /* 70% ofertas + 30% sidebar */
+    grid-template-columns: 1fr 400px;
+    /* 70% ofertas + 30% sidebar */
     gap: 2rem;
     align-items: start;
 }
@@ -188,14 +203,14 @@ html {
 .content-grid-responsive {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.5rem;
     align-items: start;
 }
 
 /* mostrar 2 columnas en desktop */
 @media (min-width: 1024px) {
     .content-grid-responsive {
-        grid-template-columns: 1fr 400px;
+        grid-template-columns: 1fr 350px;
     }
 }
 
@@ -210,7 +225,8 @@ html {
 }
 
 .jobs-header {
-    display: none; /* Ocultar header "X ofertas encontradas" */
+    display: none;
+    /* Ocultar header "X ofertas encontradas" */
 }
 
 .results-info h2 {
@@ -247,11 +263,18 @@ html {
 .job-card {
     border: 1px solid #e5e7eb;
     border-radius: 8px;
-    padding: 1.5rem;
+    padding: 1.25rem;
     transition: all 0.2s;
     cursor: pointer;
     background: white;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 640px) {
+    .job-card {
+        padding: 1rem;
+    }
 }
 
 .job-card:hover {
@@ -325,10 +348,17 @@ html {
 
 .job-meta {
     display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    font-size: 0.875rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.813rem;
     color: #6b7280;
+}
+
+@media (max-width: 640px) {
+    .job-meta {
+        gap: 0.5rem;
+    }
 }
 
 .meta-item {
@@ -354,7 +384,8 @@ html {
 }
 
 .job-actions {
-    display: none; /* Ocultar botones en vista lista */
+    display: none;
+    /* Ocultar botones en vista lista */
 }
 
 .job-details {
@@ -499,6 +530,7 @@ html {
     height: 100%;
     background: rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(2px);
+    z-index: -1;
 }
 
 .modal-content {
@@ -518,6 +550,7 @@ html {
         opacity: 0;
         transform: translateY(-20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -932,6 +965,7 @@ html {
    RESPONSIVE - MÓVIL
    ========================================== */
 @media (max-width: 1023px) {
+
     /* Ocultar sidebar en móvil */
     .info-sidebar {
         display: none !important;
@@ -976,5 +1010,88 @@ html {
     /* Header más compacto */
     .header-content {
         padding: 0.75rem 0;
+    }
+}
+
+/* ==========================================
+   NOTIFICACIONES (TOASTS)
+   ========================================== */
+.toast-container {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    pointer-events: none;
+}
+
+.toast {
+    background: white;
+    color: #1f2937;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 300px;
+    max-width: 450px;
+    pointer-events: auto;
+    animation: toastSlideIn 0.3s ease-out;
+    border-left: 4px solid #1e3a8a;
+}
+
+.toast.success {
+    border-left-color: #10b981;
+}
+
+.toast.error {
+    border-left-color: #ef4444;
+}
+
+.toast.info {
+    border-left-color: #3b82f6;
+}
+
+@keyframes toastSlideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.toast.hiding {
+    animation: toastSlideOut 0.3s ease-in forwards;
+}
+
+@keyframes toastSlideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .toast-container {
+        bottom: 1rem;
+        right: 1rem;
+        left: 1rem;
+    }
+
+    .toast {
+        min-width: 0;
+        width: 100%;
     }
 }

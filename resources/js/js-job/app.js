@@ -11,7 +11,7 @@
 // CONFIGURACIÓN GLOBAL
 // ==========================================
 // import { jobsData } from '../js-data-job/jobs-sample';
-import {aaa} from './iniciador.js'
+import { aaa } from './iniciador.js'
 
 export const APP_CONFIG = {
     itemsPerPage: 10,
@@ -25,14 +25,14 @@ export const APP_CONFIG = {
 };
 
 export async function obtener() {
-    try{
+    try {
         const datos = await fetch('/axvbsdhe');
-        const reales= await datos.json();
+        const reales = await datos.json();
 
-        appState.allJobs=reales;
+        appState.allJobs = reales;
         return reales;
     }
-    catch(error){
+    catch (error) {
         // Error al extraer el JSON
     }
 
@@ -142,6 +142,40 @@ export const utils = {
                 element.style.display = 'none';
             }, 5000);
         }
+    },
+
+    // Mostrar notificación Toast
+    showNotification(message, type = 'success') {
+        let container = document.querySelector('.toast-container');
+        if (!container) {
+            container = document.createElement('div');
+            container.className = 'toast-container';
+            document.body.appendChild(container);
+        }
+
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+
+        // Iconos según tipo
+        let icon = '';
+        if (type === 'success') icon = '✅';
+        else if (type === 'error') icon = '❌';
+        else icon = 'ℹ️';
+
+        toast.innerHTML = `
+            <span class="toast-icon">${icon}</span>
+            <span class="toast-message">${message}</span>
+        `;
+
+        container.appendChild(toast);
+
+        // Auto-eliminar después de 5 segundos
+        setTimeout(() => {
+            toast.classList.add('hiding');
+            setTimeout(() => {
+                toast.remove();
+            }, 300);
+        }, 5000);
     }
 };
 
@@ -216,8 +250,8 @@ export function setupProfileDropdown() {
 }
 
 function handleProfileSection(section) {
-     import('./profile.js').then(module => {
-        switch(section) {
+    import('./profile.js').then(module => {
+        switch (section) {
             case 'postulaciones':
                 module.showApplicationsSection();
                 break;
