@@ -600,22 +600,6 @@ html {
 /* ==========================================
    CV UPLOAD EN MODAL
    ========================================== */
-.cv-upload-section {
-    margin-top: 1.5rem;
-}
-
-.cv-upload-section h4 {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--gray-900);
-    margin-bottom: 0.5rem;
-}
-
-.cv-upload-section .subtitle {
-    font-size: 0.875rem;
-    color: var(--gray-600);
-    margin-bottom: 1rem;
-}
 
 .upload-area {
     border: 2px dashed var(--gray-300);

@@ -390,10 +390,10 @@ export function clearJobSidebar() {
         <div class="info-sidebar-actions">
             <button id="btnSubirCVGeneral" class="btn-primary-sidebar"
                 ${!window.isAuthenticated ? 'disabled' : ''}
-                style="border: none; width: 100%; display: block; text-align: center; ${!window.isAuthenticated ? 'opacity: 0.5; cursor: not-allowed;' : ''}">
+                style="border: none; width: 100%; display: block; text-align: center; ${!window.isAuthenticated ? 'opacity: 0.5; cursor: not-allowed;' : ''}"
+                onclick="if(window.isAuthenticated) window.location.href='/actualizarDatos'">
                 ${window.isAuthenticated ? 'Subir CV a base general' : 'Inicia sesión para subir CV'}
             </button>
-            <button class="btn-secondary-sidebar" onclick="alert('Función de compartir')">Compartir</button>
         </div>
 
         <!-- Preguntas frecuentes -->

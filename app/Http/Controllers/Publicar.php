@@ -55,7 +55,7 @@ class Publicar extends Controller
             'fechaPublicacion'   => $request->input('fechaPublicacion'),
         ]);
 
-        return view('view-job.jobs');
+        return redirect()->route('usuarioName');
     }
 
 

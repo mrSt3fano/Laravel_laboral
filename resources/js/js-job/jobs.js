@@ -260,10 +260,7 @@ export function closeApplyModal() {
     DOM.applyModal.classList.remove('active');
     document.body.style.overflow = 'auto';
 
-    // Resetear CV upload - importación dinámica
-    import('./cv-upload.js').then(module => {
-        module.resetCVUpload();
-    });
+
 
     appState.selectedJob = null;
 }

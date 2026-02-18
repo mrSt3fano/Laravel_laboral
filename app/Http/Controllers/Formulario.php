@@ -136,7 +136,7 @@ class Formulario extends Controller
             ]
         );
 
-        return view('view-job.jobs');
+        return redirect()->route('usuarioName');
     }
 
 

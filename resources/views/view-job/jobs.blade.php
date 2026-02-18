@@ -23,8 +23,7 @@
       'resources/js/js-job/filters.js',
       'resources/js/js-job/jobs.js',
       'resources/js/js-job/jobs-info.js',
-      'resources/js/js-job/profile.js',
-      'resources/js/js-job/cv-upload.js'])
+      'resources/js/js-job/profile.js'])
 </head>
 
 <body>

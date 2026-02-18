@@ -52,7 +52,7 @@ public function store(Request $request)
             'mensaje'    => 'Postulación enviada',
         ]);
 
-        return response()->json(['message' => '¡Trabajo '.$valu.' enviado con éxito']);
+        return response()->json(['message' => '¡Trabajo '.$valu.' enviado con éxito'.', ¡Recuerde llenar su CV!']);
 
     } catch (\Exception $e) {
         // ESTO ES LO MÁS IMPORTANTE:

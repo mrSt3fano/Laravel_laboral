@@ -1,116 +1,168 @@
-<x-slot name="header">
-    <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-        {{ __('Perfil del Postulante Extraído') }}
-    </h2>
-</x-slot>
+<!DOCTYPE html>
+<html lang="es">
 
-<section class="space-y-6">
-    <div class="bg-gray-900 p-6 rounded-lg shadow-lg border border-gray-800">
-        <h2 class="text-xl font-bold text-green-400 mb-4">{{ $datosParaVista['mensaje'] }}</h2>
+<head>
+    <meta charset="UTF-8">
+    <title>Continuar Registro - IBHunter</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #f4f4f9;
+            padding: 20px;
+            color: #333;
+        }
 
-        <p class="text-gray-400 mb-6">
-            ID de Drive: <span class="text-blue-400 font-mono">{{ $datosParaVista['drive_id'] }}</span>
-        </p>
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
 
-        @if(isset($datosParaVista['datos_extraidos']))
-            @php $extraidos = $datosParaVista['datos_extraidos']; @endphp
+        h2 {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            color: #1e3a8a;
+            margin-top: 20px;
+        }
 
-            <div class="mb-8">
-                <h3 class="text-lg font-semibold text-blue-300 border-b border-gray-700 mb-3 pb-1">I. Identificación y Ubicación</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="flex flex-col">
-                        <span class="text-sm font-medium text-gray-500">Nombres Completos:</span>
-                        <p class="text-gray-200">{{ $extraidos['identificacion_ubicacion']['nombres_completos'] ?? 'No encontrado' }}</p>
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="text-sm font-medium text-gray-500">Apellidos:</span>
-                        <p class="text-gray-200">{{ $extraidos['identificacion_ubicacion']['apellidos_todos'] ?? 'No encontrado' }}</p>
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="text-sm font-medium text-gray-500">Ubicación:</span>
-                        <p class="text-gray-200">
-                            {{ $extraidos['identificacion_ubicacion']['distrito'] ?? 'S/D' }},
-                            {{ $extraidos['identificacion_ubicacion']['departamento_provincia'] ?? 'S/D' }}
-                        </p>
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="text-sm font-medium text-gray-500">Contacto Directo:</span>
-                        <p class="text-gray-200">{{ $extraidos['contacto']['celular'] ?? 'No encontrado' }}</p>
-                    </div>
+        h1 {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            color: #1e3a8a;
+            margin-top: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: #fff;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        .btn-continue {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 30px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-continue:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+        <div class="view-container">
+            <h1>DATOS EXTRAÍDOS</h1>
+
+            <h2>Identificación y Ubicación</h2>
+            <div class="grid">
+                <div class="field">
+                    <label>Nombres</label>
+                    <input type="text" value="{{ $datosParaVista['datos_extraidos']['identificacion_ubicacion']['nombres_completos'] ?? '' }}" readonly>
+                </div>
+                <div class="field">
+                    <label>Apellidos</label>
+                    <input type="text" value="{{ $datosParaVista['datos_extraidos']['identificacion_ubicacion']['apellidos_todos'] ?? '' }}" readonly>
+                </div>
+                <div class="field">
+                    <label>Distrito</label>
+                    <input type="text" value="{{ $datosParaVista['datos_extraidos']['identificacion_ubicacion']['distrito'] ?? '' }}" readonly>
+                </div>
+                <div class="field">
+                    <label>Departamento</label>
+                    <input type="text" value="{{ $datosParaVista['datos_extraidos']['identificacion_ubicacion']['departamento_provincia'] ?? '' }}" readonly>
                 </div>
             </div>
 
-            <div class="mb-8">
-                <h3 class="text-lg font-semibold text-blue-300 border-b border-gray-700 mb-3 pb-1">II. Perfil Académico</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="flex flex-col">
-                        <span class="text-sm font-medium text-gray-500">Carrera Profesional:</span>
-                        <p class="text-gray-200">{{ $extraidos['perfil_academico']['carrera_profesional'] ?? 'No encontrado' }}</p>
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="text-sm font-medium text-gray-500">Grado Académico:</span>
-                        <p class="text-gray-200">{{ $extraidos['perfil_academico']['grado_academico'] ?? 'No encontrado' }}</p>
-                    </div>
-                    <div class="flex flex-col md:col-span-2">
-                        <span class="text-sm font-medium text-gray-500">Postgrado / Maestría:</span>
-                        <p class="text-gray-200">
-                            {{ $extraidos['perfil_academico']['maestria_postgrados'] ?? 'Ninguno' }}
-                            @if(isset($extraidos['perfil_academico']['lugar_obtencion']))
-                                en {{ $extraidos['perfil_academico']['lugar_obtencion'] }}
-                            @endif
-                        </p>
-                    </div>
+            <h2>Perfil Académico</h2>
+            <div class="grid">
+                <div class="field">
+                    <label>Carrera</label>
+                    <input type="text" value="{{ $datosParaVista['datos_extraidos']['perfil_academico']['carrera_profesional'] ?? '' }}" readonly>
+                </div>
+                <div class="field">
+                    <label>Grado</label>
+                    <input type="text" value="{{ $datosParaVista['datos_extraidos']['perfil_academico']['grado_academico'] ?? '' }}" readonly>
                 </div>
             </div>
 
-            <div class="mb-8">
-                <h3 class="text-lg font-semibold text-blue-300 border-b border-gray-700 mb-3 pb-1">III. Experiencia y Trayectoria Laboral</h3>
-                <div class="space-y-4">
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="p-3 bg-gray-800 rounded border border-gray-700">
-                            <span class="text-xs text-gray-500 block">Exp. General</span>
-                            <span class="text-green-400 font-bold">{{ $extraidos['trayectoria_laboral']['anios_experiencia_general'] ?? '0' }} años</span>
-                        </div>
-                        <div class="p-3 bg-gray-800 rounded border border-gray-700">
-                            <span class="text-xs text-gray-500 block">¿Trabajando actualmente?</span>
-                            <span class="text-yellow-400 font-bold">{{ $extraidos['trayectoria_laboral']['esta_trabajando'] ?? 'No indica' }}</span>
-                        </div>
-                    </div>
+            <h2>Trayectoria Laboral</h2>
+            <div class="grid">
+                <div class="field">
+                    <label>Años Exp. General</label>
+                    <input type="text" value="{{ $datosParaVista['datos_extraidos']['trayectoria_laboral']['anios_experiencia_general'] ?? '' }}" readonly>
+                </div>
+                <div class="field">
+                    <label>¿Trabajando actualmente?</label>
+                    <input type="text" value="{{ ($datosParaVista['datos_extraidos']['trayectoria_laboral']['esta_trabajando'] ?? '') == 1 ? 'Sí' : 'No' }}" readonly>
+                </div>
 
-                    @php
-                        $cargos = [
-                            'Último Cargo' => $extraidos['trayectoria_laboral']['ultimo_cargo'],
-                            'Penúltimo Cargo' => $extraidos['trayectoria_laboral']['penultimo_cargo'],
-                            'Antepenúltimo Cargo' => $extraidos['trayectoria_laboral']['antepenultimo_cargo']
-                        ];
-                    @endphp
-
-                    @foreach($cargos as $titulo => $cargo)
-                        @if(isset($cargo['puesto']))
-                        <div class="pl-4 border-l-2 border-blue-600">
-                            <span class="text-xs font-bold text-blue-500 uppercase">{{ $titulo }}</span>
-                            <p class="text-gray-200 font-semibold">{{ $cargo['puesto'] }}</p>
-                            <p class="text-sm text-gray-400">{{ $cargo['empresa'] }} | {{ $cargo['periodo'] }}</p>
-                        </div>
-                        @endif
-                    @endforeach
+                <div class="field full">
+                    <label>Último Cargo / Empresa</label>
+                    <input type="text" value="{{ ($datosParaVista['datos_extraidos']['trayectoria_laboral']['ultimo_cargo']['cargo'] ?? '') }} en {{ ($datosParaVista['datos_extraidos']['trayectoria_laboral']['ultimo_cargo']['empresa'] ?? '') }}" readonly>
                 </div>
             </div>
 
-            <div class="mb-4">
-                <h3 class="text-lg font-semibold text-blue-300 border-b border-gray-700 mb-3 pb-1">IV. Canales Digitales</h3>
-                <div class="flex flex-col space-y-2">
-                    <p class="text-gray-200"><span class="text-gray-500">Email:</span> {{ $extraidos['contacto']['correo_personal'] ?? 'No encontrado' }}</p>
-                    @if(isset($extraidos['contacto']['linkedin']))
-                        <a href="{{ $extraidos['contacto']['linkedin'] }}" target="_blank" class="text-blue-400 hover:underline">Ver Perfil de LinkedIn</a>
-                    @endif
+            <h2>Contacto</h2>
+            <div class="grid">
+                <div class="field">
+                    <label>Email</label>
+                    <input type="text" value="{{ $datosParaVista['datos_extraidos']['contacto']['correo_personal'] ?? '' }}" readonly>
+                </div>
+                <div class="field">
+                    <label>Celular</label>
+                    <input type="text" value="{{ $datosParaVista['datos_extraidos']['contacto']['celular'] ?? '' }}" readonly>
+                </div>
+                <div class="field full">
+                    <label>LinkedIn</label>
+                    <input type="text" value="{{ $datosParaVista['datos_extraidos']['contacto']['linkedin'] ?? '' }}" readonly>
                 </div>
             </div>
 
-        @else
-            <div class="p-4 bg-red-900/20 border border-red-900 rounded text-red-400">
-                No se pudieron extraer los datos o el formato del CV no es legible.
+            <div style="margin-top: 30px;">
+                <a href="{{ route('usuarioName') }}" class="btn-continue" style="display: block; text-align: center; text-decoration: none;">
+                    Continuar
+                </a>
             </div>
-        @endif
+        </div>
     </div>
-</section>
+
+</body>
+
+</html>

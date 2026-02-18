@@ -32,10 +32,6 @@ Route::get('/', function () {
     return view('index');
 })->name('index');
 
-Route::get('/ava', function () {
-    return view('subirArchivo');
-});
-
 
 
 
@@ -92,7 +88,7 @@ Route::get('/trabajos', function () {
 
 //ruta para usuario
 Route::get('/pregunta', function () {
-    return view('prueba2');
+    return view('view-job.Confirmar_rol_2');
 })->name('pregunta');
 
 

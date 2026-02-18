@@ -178,7 +178,6 @@ class SubidaArchivos extends Controller
                     'id_ubicacion' => $ubi->id,
                     'name' => $datosCv['identificacion_ubicacion']['nombres_completos'] ?? null,
                     'apellidos' => $datosCv['identificacion_ubicacion']['apellidos_todos'] ?? null,
-                    'email' => $datosCv['contacto']['correo_personal'] ?? null,
                     'codigo' => 'D' . $user->id,
                     'pdf' => $archivoSubido->name
                 ]
