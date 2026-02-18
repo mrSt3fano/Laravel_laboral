@@ -205,7 +205,7 @@ function initializeFilterEventListeners() {
     }
 
     // ==========================================
-    // BÚSQUEDA Y ORDENAMIENTO (EXISTENTES)
+    // BÚSQUEDA Y ORDENAMIENTO (DESACTIVADO)
     // ==========================================
 
     // Búsqueda con debounce (si existe)
@@ -242,17 +242,7 @@ function initializeFilterEventListeners() {
         });
     }
 
-    // ==========================================
-    // FILTROS ANTIGUOS (RADIOS Y CHECKBOXES)
-    // ==========================================
 
-    // Filtros de FECHA (radio buttons)
-
-
-    // Filtros de CATEGORÍA (checkboxes)
-
-
-    // Filtros de MODALIDAD (checkboxes)
 
 
     // ==========================================

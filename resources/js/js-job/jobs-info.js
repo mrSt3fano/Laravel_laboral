@@ -12,7 +12,7 @@ function isMobileView() {
 }
 
 // ==========================================
-// RENDERIZAR DETALLES DE OFERTA
+// RENDERIZAR DETALLES DE OFERTA                 INUTIL
 // ==========================================
 export function renderJobSidebar(job) {
     // Si es movil, abrir el modal
@@ -104,7 +104,7 @@ export function renderJobSidebar(job) {
                         </button>
                         <div class="faq-answer">
                             <p><strong>Postular es rápido y sencillo.</strong></p>
-                            <p>Solo debes ingresar a la oferta laboral de tu interés y hacer clic en el botón <strong>"Quiero postular"</strong>. Asegúrate de que tu perfil esté completo y actualizado, ya que la información registrada será la que revisen las empresas.</p>
+                            <p>Solo debes clickear la oferta laboral de tu interés y hacer clic en el botón <strong>"Quiero postular"</strong>. Puedes actualizar tu perfil luego, nuestro sistema permite sobreescribir la información en cualquier momento.</p>
                         </div>
                     </div>
 
@@ -363,7 +363,7 @@ document.addEventListener('click', function (e) {
 
 
 // ==========================================
-// LIMPIAR SIDEBAR (ESTADO INICIAL) DESACTIVADO
+// LIMPIAR SIDEBAR (ESTADO INICIAL)
 // ==========================================
 
 //CODIGO DESACTIVADO
@@ -411,7 +411,7 @@ export function clearJobSidebar() {
                     </button>
                     <div class="faq-answer">
                         <p><strong>Postular es rápido y sencillo.</strong></p>
-                        <p>Solo debes ingresar a la oferta laboral de tu interés y hacer clic en el botón <strong>"Quiero postular"</strong>. Asegúrate de que tu perfil esté completo y actualizado, ya que la información registrada será la que revisen las empresas.</p>
+                        <p>Solo debes ingresar a la oferta laboral de tu interés y hacer clic en el botón <strong>"Quiero postular"</strong>. Es recomendable subir tu CV o actualizar tu perfil ahora mismo para que los reclutadores lo vean cuanto antes.</p>
                     </div>
                 </div>
 
@@ -425,7 +425,7 @@ export function clearJobSidebar() {
                     </button>
                     <div class="faq-answer">
                         <p><strong>Mantener tu perfil actualizado aumenta tus oportunidades laborales.</strong></p>
-                        <p>Puedes editar tu información personal, experiencia, estudios y habilidades en cualquier momento desde la sección <strong>"Actualizar mis datos"</strong>.</p>
+                        <p>Puedes editar tu información personal faltante, experiencia, estudios y habilidades en cualquier momento desde la sección <strong>"Actualizar mis datos"</strong>.</p>
                         <p>Un perfil completo y actualizado permite a los reclutadores conocerte mejor y contactarte para oportunidades acordes a tu perfil.</p>
                     </div>
                 </div>
@@ -439,14 +439,15 @@ export function clearJobSidebar() {
                         </svg>
                     </button>
                     <div class="faq-answer">
-                        <p><strong>Para mejorar tus posibilidades de ser seleccionado:</strong></p>
+                        <p><strong>Para familiarizarte con el sistema:</strong></p>
                         <ul>
-                            <li>Completa todos los campos de tu perfil.</li>
-                            <li>Describe claramente tu experiencia y habilidades.</li>
-                            <li>Revisa que tu información de contacto sea correcta.</li>
-                            <li>Postula solo a vacantes que se ajusten a tu perfil profesional.</li>
+                            <li>Sube tu CV como pdf para que nuestro sistema lo lea automáticamente.</li>
+                            <li>Cuando subas tu archivo sé específico con las fechas en tu CV para un almacenamiento completo.</li>
+                            <li>Si olvidate tus credenciales contacta con nosotros.</li>
+                            <li>Si nuestro sistema no recopila todos tus datos, puedes actualizar sólo los datos que faltan manualmente.</li>
+                            <li>Un perfil bien estructurado y honesto genera mayor confianza en los empleadores.</li>
                         </ul>
-                        <p>Un perfil bien estructurado y honesto genera mayor confianza en los empleadores.</p>
+                        <p>Te deseamos éxitos en tu futuro empleo.</p>
                     </div>
                 </div>
 
@@ -485,35 +486,6 @@ window.aplicarOferta = function (jobId) {
     }
 };
 
-window.subirCV = function () {
-    // Importar dinámicamente la función de jobs.js
-    DOM.applyModal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-
-};
-
-window.guardarOferta = function (jobId) {
-    // Importar dinámicamente userActions de app.js
-    import('./app.js').then(module => {
-        const wasAdded = module.userActions.toggleFavorite(jobId);
-
-        // Actualizar botón en sidebar
-        const btn = document.querySelector('.btn-secondary-sidebar');
-        if (btn) {
-            btn.textContent = wasAdded ? '⭐ Guardado' : '⭐ Guardar';
-        }
-
-        // Actualizar contadores
-        import('./profile.js').then(profileModule => {
-            profileModule.updateProfileCounters();
-        });
-
-        // Re-renderizar ofertas para actualizar estado visual
-        import('./jobs.js').then(jobsModule => {
-            jobsModule.renderJobs();
-        });
-    });
-};
 
 // ==========================================
 // INICIALIZACIÓN

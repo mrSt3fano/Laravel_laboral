@@ -204,54 +204,6 @@ async function toggleJobDetails(card) {
     }
 }
 
-// ==========================================
-// MANEJAR GUARDAR OFERTA
-// ==========================================
-export function handleSaveJob(btn) {
-    const card = btn.closest('.job-card');
-    const jobId = parseInt(card.dataset.jobId);
-
-    const wasAdded = userActions.toggleFavorite(jobId);
-
-    // Actualizar UI del botón
-    if (wasAdded) {
-        btn.classList.add('saved');
-        btn.textContent = 'Guardado';
-    } else {
-        btn.classList.remove('saved');
-        btn.textContent = 'Guardar';
-    }
-
-
-}
-
-
-
-// ==========================================
-// ABRIR MODAL DE APLICACIÓN
-// ==========================================
-export function openApplyModal(job) {
-    // Actualizar información de la oferta en el modal
-    DOM.applyJobInfo.innerHTML = `
-        <div style="padding: 1rem; background: #f9fafb; border-radius: 8px; margin-bottom: 1rem;">
-            <h4 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem;">
-                ${job.titulo}
-            </h4>
-            <p style="color: #6b7280; font-size: 0.875rem; margin-bottom: 0.25rem;">
-                ${job.empresa}
-            </p>
-            <p style="color: #9ca3af; font-size: 0.75rem;">
-                📍 ${job.ubicacion} • 💰 ${job.salario}
-            </p>
-        </div>
-    `;
-
-    // Mostrar modal
-    DOM.applyModal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-
-
-}
 
 // ==========================================
 // CERRAR MODAL DE APLICACIÓN

@@ -93,17 +93,7 @@ export const DOM = {
     submitApplication: document.getElementById('submitApplication'),
     applyJobInfo: document.getElementById('applyJobInfo'),
 
-    // CV Upload
-    uploadArea: document.getElementById('uploadArea'),
-    cvFileInput: document.getElementById('cvFileInput'),
-    cvFilePreview: document.getElementById('cvFilePreview'),
-    cvFileName: document.getElementById('cvFileName'),
-    cvFileSize: document.getElementById('cvFileSize'),
-    removeCvBtn: document.getElementById('removeCvBtn'),
-    cvProgressContainer: document.getElementById('cvProgressContainer'),
-    cvProgressFill: document.getElementById('cvProgressFill'),
-    cvProgressText: document.getElementById('cvProgressText'),
-    cvMessage: document.getElementById('cvMessage')
+
 };
 
 // ==========================================
