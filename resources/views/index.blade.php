@@ -1,122 +1,313 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="IBHunters - Executive Search">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="fontawesome-5.10.1/css/all.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#071e40',
+                        brandBlue: '#3b82f6',
+                    },
+                    fontFamily: {
+                        montserrat: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer components {
+            .tit-p { @apply font-bold text-navy uppercase block mb-4 text-center; }
+            .cont-p { @apply text-gray-600 text-justify leading-relaxed text-sm; }
+            .vermas-p { @apply bg-navy py-2 px-4 rounded mt-4 transition-all hover:opacity-90 text-center; }
+            .inp { @apply w-full rounded-md border-gray-300 focus:border-brandBlue focus:ring-brandBlue shadow-sm p-2 bg-white border; }
+        }
+        .transition { transform: scale(1.05); transition: all 0.3s ease; }
+    </style>
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-59801623-1"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
         gtag('js', new Date());
         gtag('config', 'UA-59801623-1');
-    </script>
 
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="IBHunters - Executive Search">
+        $(document).ready(function() {
+            $('.effect').hover(function() {
+                $(this).addClass('transition');
+            }, function() {
+                $(this).removeClass('transition');
+            });
 
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
-        integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-    <link rel="stylesheet" href="js/desliz_suave/deslizadorlinks.js">
-    <link href="fontawesome-5.10.1/css/all.css" rel="stylesheet">
-    <link href="css/ibcorpstyle.css" rel="stylesheet">
-    <title>IBHunters - Executive Search</title>
-
-    <style>
-        body { font-family: "Montserrat", sans-serif; }
-        .effect { transition: transform 0.4s ease-in-out 0.1s; }
-        .transition { transform: scale(1.1); }
-    </style>
-
-    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
-
-    <script>
-        $(document).ready(function () {
-            $('.effect').hover(function () { $(this).addClass('transition'); }, function () { $(this).removeClass('transition'); });
+            // Lógica de toggle original
             $(".ver-cont-PMBC, .ver-cont-GCC, .ver-cont-BRS, .ver-cont-AC").hide();
-            $(".mas-infoPMBC").click(function () { $(".ver-cont-PMBC").toggle(); });
-            $(".mas-infoGCC").click(function () { $(".ver-cont-GCC").toggle(); });
-            $(".mas-infoBRS").click(function () { $(".ver-cont-BRS").toggle(); });
-            $(".mas-infoAC").click(function () { $(".ver-cont-AC").toggle(); });
+            $(".mas-infoPMBC").click(function() {
+                $(".ver-cont-PMBC").toggle();
+            });
+            $(".mas-infoGCC").click(function() {
+                $(".ver-cont-GCC").toggle();
+            });
+            $(".mas-infoBRS").click(function() {
+                $(".ver-cont-BRS").toggle();
+            });
+            $(".mas-infoAC").click(function() {
+                $(".ver-cont-AC").toggle();
+            });
         });
+
         function SoloNumeros(evt) {
-            var keynum = window.event ? evt.keyCode : evt.which;
-            return (keynum > 47 && keynum < 58) || keynum == 8 || keynum == 13 || (alert("Ingresar solo numeros") && false);
+            let keynum = window.event ? evt.keyCode : evt.which;
+            if ((keynum > 47 && keynum < 58) || keynum == 8 || keynum == 13) return true;
+            alert("Ingresar solo numeros");
+            return false;
         }
     </script>
 </head>
 
-<body id="cu">
+<body id="cu" class="font-montserrat bg-white text-gray-800">
 
-    <div class="h-16">
-        @include('Navegacion')
-    </div>
+    <header class="bg-navy sticky top-0 z-[100] shadow-md py-3">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between gap-4">
+                <a class="shrink-0 min-w-[200px]" href="/">
+                    <img src="img/executivesearch.png" width="180" height="45" alt="IBHunters">
+                </a>
 
-    <div class="carousel slide" data-ride="carousel">
-        <div class="carousel-inner">
-            <div class="carousel-item active" data-interval="2500"><img src="img/slider2.jpg" class="d-block w-100" alt=""></div>
-            <div class="carousel-item" data-interval="2500"><img src="img/slider3.jpg" class="d-block w-100" alt=""></div>
-            <div class="carousel-item" data-interval="2500"><img src="img/slider4.jpg" class="d-block w-100" alt=""></div>
+                <nav class="hidden lg:flex flex-1 justify-center">
+                    <ul class="flex items-center gap-6 m-0 p-0 list-none">
+                        <li><a href="#" class="text-white hover:opacity-80 font-medium text-[0.85rem] whitespace-nowrap transition-all">INICIO</a></li>
+                        <li><a href="#nosotros" class="text-white hover:opacity-80 font-medium text-[0.85rem] whitespace-nowrap transition-all">NOSOTROS</a></li>
+                        <li><a href="#metodologia" class="text-white hover:opacity-80 font-medium text-[0.85rem] whitespace-nowrap transition-all">METODOLOGÍA</a></li>
+                        <li><a href="#diferencia" class="text-white hover:opacity-80 font-medium text-[0.85rem] whitespace-nowrap transition-all uppercase">¿Qué nos diferencia?</a></li>
+                        <li><a href="#contacto" class="text-white hover:opacity-80 font-medium text-[0.85rem] whitespace-nowrap transition-all">CONTACTO</a></li>
+                        <li><a href="{{ route('usuarioName') }}" class="text-brandBlue hover:brightness-110 font-bold text-[0.85rem] whitespace-nowrap transition-all">TRABAJOS</a></li>
+                    </ul>
+                </nav>
+
+                <div class="flex items-center gap-4 shrink-0">
+                    <div class="flex gap-3 items-center">
+                        <a href="https://www.facebook.com/ibgcorpoficial/" class="text-white text-base hover:text-brandBlue transition-colors"><span class="fab fa-facebook"></span></a>
+                        <a href="https://www.linkedin.com/company/corporacion-ibgroup/" class="text-white text-base hover:text-brandBlue transition-colors"><span class="fab fa-linkedin-in"></span></a>
+                        <a href="https://twitter.com/IBGroupConsulto" class="text-white text-base hover:text-brandBlue transition-colors"><span class="fab fa-twitter"></span></a>
+                    </div>
+                </div>
+
+                <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden bg-white border-b border-gray-200">
+                    <div class="pt-2 pb-3 space-y-1">
+                        <x-responsive-nav-link :href="url('/')" :active="request()->is('/')">
+                            {{ __('INICIO') }}
+                        </x-responsive-nav-link>
+
+                        <x-responsive-nav-link :href="route('usuarioName')" :active="request()->routeIs('usuarioName')">
+                            {{ __('TRABAJOS') }}
+                        </x-responsive-nav-link>
+                    </div>
+                </div>
+            </div>
+    </header>
+
+    <div class="relative overflow-hidden w-full h-auto">
+        <div class="flex transition-transform duration-500">
+            <img src="img/slider2.jpg" class="w-full object-cover" alt="Slider">
         </div>
     </div>
 
-    <section id="nosotros">
-        <div class="container">
-            <div class="row pt-5 mt-3 justify-content-center">
-                <div class="col-lg-10">
-                    <h2 align="center" class="mt-5"><span style="color:#071e40">NOSOTROS</span></h2>
-                    <hr>
-                    <p class="text-justify">IBhunters es una unidad de negocio de IBCorp...</p>
-                    <img src="img/procesoExitoso.jpg" class="effect img-fluid mx-auto d-block" alt="Proceso Exitoso - IBHunters">
+    <section id="nosotros" class="py-16">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <h2 class="text-center text-navy text-3xl font-extrabold mb-4">NOSOTROS</h2>
+            <hr class="w-24 mx-auto border-t-2 border-navy mb-8">
+            <p class="text-justify leading-relaxed mb-10">
+                IBhunters es una unidad de negocio de IBCorp que cuenta con más de 10 años de experiencia gestionando procesos de Reclutamiento de Profesionales Altamente Especializados y Headhunting Ejecutivo...
+            </p>
+            <img src="img/procesoExitoso.jpg" class="effect shadow-lg mx-auto block max-w-full h-auto rounded-lg" alt="Proceso Exitoso">
+        </div>
+    </section>
+
+    <section id="metodologia" class="bg-gray-50 py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-center text-navy text-3xl font-extrabold mb-4">¿CÓMO LO HACEMOS?</h2>
+            <hr class="w-24 mx-auto border-t-2 border-navy mb-12">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="flex flex-col items-center">
+                    <span class="tit-p">Evaluación del contexto y atractivo del puesto</span>
+                    <img src="img/paso1.jpg" class="effect rounded-lg shadow-md" alt="Paso 1">
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="tit-p">Perfil del Puesto</span>
+                    <img src="img/paso2.jpg" class="effect rounded-lg shadow-md" alt="Paso 2">
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="tit-p">Metodologías</span>
+                    <img src="img/paso3.jpg" class="effect rounded-lg shadow-md" alt="Paso 3">
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="tit-p">Estrategias de búsqueda</span>
+                    <img src="img/paso4.jpg" class="effect rounded-lg shadow-md" alt="Paso 4">
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="tit-p text-center px-4">Contacto inicial y elaboración de short list de candidatos</span>
+                    <img src="img/paso5.jpg" class="effect rounded-lg shadow-md" alt="Paso 5">
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="tit-p">Cierre con el candidato seleccionado</span>
+                    <img src="img/paso6.jpg" class="effect rounded-lg shadow-md" alt="Paso 6">
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="metodologia">
-        <div class="container pt-5">
-            <h2 align="center" class="mt-5"><span style="color:#071e40">¿CÓMO LO HACEMOS?</span></h2>
-            <hr>
-            <div class="row pt-5 mt-auto">
-                <div class="col-lg-6">
-                    <p align="center"><span class="tit-p">Evaluación del contexto y atractivo del puesto</span></p>
-                    <img src="img/paso1.jpg" class="effect img-fluid mx-auto d-block" alt="">
+    <section id="diferencia" class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-center text-navy text-3xl font-extrabold mb-4 uppercase">¿QUÉ NOS DIFERENCIA?</h2>
+            <hr class="w-24 mx-auto border-t-2 border-navy mb-12">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <div class="flex flex-col items-center">
+                    <span class="tit-p">Potente Modelo de Búsqueda de Candidatos</span>
+                    <img src="img/dif1.jpg" class="rounded shadow-sm mb-4" alt="Diferencia 1">
+                    <a href="#diferencia" class="mas-infoPMBC vermas-p text-white text-xs font-bold">
+                        <span class="fas fa-angle-double-right mr-2"></span> VER MÁS <span class="fas fa-angle-double-left ml-2"></span>
+                    </a>
+                    <div class="ver-cont-PMBC mt-4 p-4 bg-gray-50 border-l-4 border-navy rounded">
+                        <p class="cont-p">Para la efectividad en nuestra búsqueda, utilizamos las mejores herramientas...</p>
+                    </div>
                 </div>
-                <div class="col-lg-6">
-                    <p align="center"><span class="tit-p">Perfil del Puesto</span></p>
-                    <img src="img/paso2.jpg" class="effect img-fluid mx-auto d-block" alt="">
+                <div class="flex flex-col items-center">
+                    <span class="tit-p">Gran capacidad consultiva</span>
+                    <img src="img/dif2.jpg" class="rounded shadow-sm mb-4" alt="Diferencia 2">
+                    <a href="#diferencia" class="mas-infoGCC vermas-p text-white text-xs font-bold">
+                        <span class="fas fa-angle-double-right mr-2"></span> VER MÁS <span class="fas fa-angle-double-left ml-2"></span>
+                    </a>
+                    <div class="ver-cont-GCC mt-4 p-4 bg-gray-50 border-l-4 border-navy rounded">
+                        <p class="cont-p">Nuestros objetivos son definidos, por ello diseñamos el perfil del candidato ideal...</p>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="tit-p">Búsqueda con reclutadores en simultáneo</span>
+                    <img src="img/dif3.jpg" class="rounded shadow-sm mb-4" alt="Diferencia 3">
+                    <a href="#diferencia" class="mas-infoBRS vermas-p text-white text-xs font-bold">
+                        <span class="fas fa-angle-double-right mr-2"></span> VER MÁS <span class="fas fa-angle-double-left ml-2"></span>
+                    </a>
+                    <div class="ver-cont-BRS mt-4 p-4 bg-gray-50 border-l-4 border-navy rounded">
+                        <p class="cont-p">Tenemos la capacidad para asumir las difíciles búsquedas de ejecutivos...</p>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="tit-p">Assessment center</span>
+                    <img src="img/dif5.jpg" class="rounded shadow-sm mb-4" alt="Diferencia 4">
+                    <a href="#diferencia" class="mas-infoAC vermas-p text-white text-xs font-bold">
+                        <span class="fas fa-angle-double-right mr-2"></span> VER MÁS <span class="fas fa-angle-double-left ml-2"></span>
+                    </a>
+                    <div class="ver-cont-AC mt-4 p-4 bg-gray-50 border-l-4 border-navy rounded">
+                        <p class="cont-p">En este proceso brindamos acompañamiento en dónde el candidato seleccionado...</p>
+                    </div>
                 </div>
             </div>
-            </div>
+        </div>
     </section>
 
-    <div id="contacto">
-        <div class="container">
+    <div id="contacto" class="bg-gray-100 py-16">
+        <div class="container mx-auto px-4 max-w-4xl">
             <form method="POST" action="{{ route('contact') }}">
                 @csrf
-                <div class="row pt-5 mt-3 justify-content-center">
-                    <div class="col-lg-12">
-                        <h2 align="center" class="mt-5"><span style="color:#071e40">CONTACTO</span></h2>
-                        <hr>
+                <h2 class="text-center text-navy text-3xl font-extrabold mb-4">CONTACTO</h2>
+                <hr class="w-24 mx-auto border-t-2 border-navy mb-12">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Nombres y Apellidos</label>
+                        <input type="text" class="inp" name="nombape" placeholder="Ingrese sus Nombres y Apellidos" required>
                     </div>
-                    <div class="col-lg-5">
-                        <label for="nombape" class="pt-3">Nombres y Apellidos</label>
-                        <input type="text" class="form-control inp" name="nombape" id="nombape" required><br>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Teléfono Fijo</label>
+                        <input type="text" class="inp" name="tlfFijo" placeholder="Ingrese su teléfono fijo" required>
                     </div>
-                    <div class="col text-center">
-                        <button id="submit" type="submit" class="btn btn-warning btn-lg"><strong>Enviar</strong></button>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Celular</label>
+                        <input type="text" class="inp" name="telefono" placeholder="946696666" onkeypress="return SoloNumeros(event);" required>
                     </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Email</label>
+                        <input type="email" class="inp" name="email" placeholder="nombre@ejemplo.com" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Empresa</label>
+                        <input type="text" class="inp" name="empresa" placeholder="Nombre de su empresa" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Rubro de Empresa</label>
+                        <select class="inp" name="rubro" required>
+                            <option value="">Elija una opción</option>
+                            <option value="Construccion">Construcción</option>
+                            <option value="Electricidad">Electricidad</option>
+                            <option value="Hidrocarburos">Hidrocarburos</option>
+                            <option value="Industrial">Industrial</option>
+                            <option value="Ingenieria">Ingeniería</option>
+                            <option value="Mineria">Minería</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">RUC</label>
+                        <input type="text" class="inp" name="ruc" maxlength="11" onkeypress="return SoloNumeros(event);" placeholder="RUC de su empresa" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Cargo</label>
+                        <input type="text" class="inp" name="cargo" placeholder="Ingrese su cargo" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Cantidad de puestos</label>
+                        <input type="number" class="inp" name="cntPuestos" placeholder="Cantidad a buscar" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Tipo de puesto</label>
+                        <select class="inp" name="tipoPuesto" required>
+                            <option value="">Elija una opción</option>
+                            <option value="Personal de base">Personal de base</option>
+                            <option value="Mando medios">Mando medios</option>
+                            <option value="Gerentes o Directivos">Gerentes o Directivos</option>
+                            <option value="Profesional altamente especializado">Profesional altamente especializado</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <label class="block text-sm font-semibold mb-2">Mensaje:</label>
+                    <textarea class="inp h-32" name="mensaje" placeholder="Ingrese su mensaje aquí..." required></textarea>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="bg-yellow-500 hover:bg-yellow-600 text-white font-extrabold py-3 px-10 rounded-lg shadow-lg transition-transform active:scale-95 flex items-center gap-2 mx-auto">
+                        <span class="fas fa-envelope"></span> ENVIAR
+                    </button>
+                    <p class="text-[10px] text-gray-500 mt-6 max-w-lg mx-auto">
+                        Al Hacer clic en enviar, Usted manifiesta su consentimiento para que IBCORP realice el tratamiento de sus datos personales, conforme a las <a href="terminos.html" target="blank" class="text-navy font-bold underline">Condiciones y Términos detallados</a>.
+                    </p>
                 </div>
             </form>
         </div>
     </div>
 
-    <footer>
-        </footer>
+    @include('Footer')
+
 </body>
+
 </html>

@@ -11,10 +11,12 @@
 
 <!-- RECOMENDACION: APLICAR VALIDACIONES EN EL CONTROLADOR FORMULARIO PARA ASEGURAR CONSISTENCIA DE DATOS-->
             <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                @include('view-job.Historial')
+                @include('view-job.Formulario')
             </div>
 
 
         </div>
     </div>
 </x-app-layout>
+
+@include('Footer')

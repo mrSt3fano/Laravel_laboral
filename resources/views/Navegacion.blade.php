@@ -78,9 +78,9 @@
                             <x-dropdown-link
                                 :href="route('profile.edit')">{{ __('Actualizar mi Login') }}</x-dropdown-link>
                             <x-dropdown-link
-                                :href="route('actualizarDatos')">{{ __('Actualizar mis ZZZZZZZDatos') }}</x-dropdown-link>
+                                :href="route('actualizarDatos')">{{ __('Actualizar mi Perfil') }}</x-dropdown-link>
                             <x-dropdown-link
-                                :href="route('actualizarCV')">{{ __('ActuZZZZalizar mi CV') }}</x-dropdown-link>
+                                :href="route('SubirArchivo')">{{ __('Lector IA') }}</x-dropdown-link>
 
                             <div class="border-t border-gray-100"></div>
                             <form method="POST" action="{{ route('logout') }}">
@@ -161,10 +161,10 @@
                         {{ __('Actualizar mi Login') }}
                     </x-responsive-nav-link>
                     <x-responsive-nav-link :href="route('actualizarDatos')">
-                        {{ __('Actualizar mis Datos') }}
+                        {{ __('Actualizar mi Perfil') }}
                     </x-responsive-nav-link>
-                    <x-responsive-nav-link :href="route('actualizarCV')">
-                        {{ __('Actualizar mi CV') }}
+                    <x-responsive-nav-link :href="route('SubirArchivo')">
+                        {{ __('Lector IA') }}
                     </x-responsive-nav-link>
 
                     <hr class="my-1 border-gray-200">

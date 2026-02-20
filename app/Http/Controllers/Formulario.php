@@ -24,27 +24,13 @@ class Formulario extends Controller
         // Buscamos la ubicación guardada del usuario
         $ubi = Ubicacion::find($user->id_ubicacion);
         $perfil = Perfil::where('usuario_id', $user->id)->first();
-
-        // Retornamos la vista con los datos de la BD
-        return view('view-job.SubirCV', compact('ubi','user','perfil'));
-    }
-
-
-    /**
-     * Display a listing of the resource.
-     */
-    public function index2()
-    {
-
-        $user = Auth::user();
-
-        // Buscamos el perfil guardado del usuario
-        $perfil = Perfil::where('usuario_id', $user->id)->first();
         $contacto = Contacto::where('usuario_id', $user->id)->first();
 
         // Retornamos la vista con los datos de la BD
-        return view('view-job.SubirCV', compact('user','perfil','contacto'));
+        return view('view-job.ActualizarPerfil', compact('ubi','user','perfil','contacto'));
     }
+
+
 
 
     /**
@@ -81,6 +67,16 @@ class Formulario extends Controller
                 'apellidos' => $request->input('apellidos'),
                 'codigo' => 'D' . $user->id,
                 'pdf' => '/ruta-del-pdf-en-cpanel'
+            ]
+        );
+
+
+        //1:1
+        Contacto::updateOrCreate(
+            ['usuario_id' => $user->id],
+            [
+                'celular' => $request->input('celular'),
+                'linkedin' => $request->input('linkedin')
             ]
         );
 
@@ -125,16 +121,6 @@ class Formulario extends Controller
             'añosExperienciaEspecifica' => $duracionanios
         ]);
 
-
-
-        //1:1
-        Contacto::updateOrCreate(
-            ['usuario_id' => $user->id],
-            [
-                'celular' => $request->input('celular'),
-                'linkedin' => $request->input('linkedin')
-            ]
-        );
 
         return redirect()->route('usuarioName');
     }

@@ -40,10 +40,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-    Route::get('/Subir', function () {
-        return view('view-job.SubirCV');
-    })->name("subir.cv");
-
 
 
     //Guardar postulacion de usuario
@@ -64,8 +60,10 @@ Route::middleware('auth')->group(function () {
     //Actualizar datos personales
     Route::get('/actualizarDatos', [Formulario::class, 'index'])->name('actualizarDatos');
 
-    //ACtualizar CV
-    Route::get('/actualizarCV', [Formulario::class, 'index2'])->name('actualizarCV');
+    //Subir Archivo
+    Route::get('/subir', function () {
+        return view('view-job.SubirArchivo');
+    })->name('SubirArchivo');
 });
 
 //Obtener JSON con trabajos de la bd

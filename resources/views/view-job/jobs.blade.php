@@ -129,39 +129,7 @@
         </div>
     </main>
 
-    <footer class="main-footer" style="background: #1f2937; color: white; padding: 3rem 0; margin-top: 4rem;">
-        <div class="container" style="max-width: 80rem; margin: 0 auto; px: 1rem;">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
-                <div>
-                    <h3 style="font-size: 1.25rem; font-weight: bold; margin-bottom: 1rem;">JobPortal</h3>
-                    <p style="color: #9ca3af; font-size: 0.875rem;">Tu directorio de empleos. Encuentra y conecta con
-                        las mejores oportunidades laborales.</p>
-                </div>
-                <div>
-                    <h4 style="font-weight: 600; margin-bottom: 1rem;">Enlaces Rápidos</h4>
-                    <ul style="list-style: none; padding: 0; color: #9ca3af; font-size: 0.875rem;">
-                        <li style="margin-bottom: 0.5rem;"><a href="#"
-                                style="color: #9ca3af; text-decoration: none;">Acerca de</a></li>
-                        <li style="margin-bottom: 0.5rem;"><a href="#"
-                                style="color: #9ca3af; text-decoration: none;">Contacto</a></li>
-                        <li style="margin-bottom: 0.5rem;"><a href="#"
-                                style="color: #9ca3af; text-decoration: none;">Privacidad</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 style="font-weight: 600; margin-bottom: 1rem;">Contacto</h4>
-                    <ul style="list-style: none; padding: 0; color: #9ca3af; font-size: 0.875rem;">
-                        <li style="margin-bottom: 0.5rem;">Email: info@jobportal.com</li>
-                        <li style="margin-bottom: 0.5rem;">Teléfono: +51 999 888 777</li>
-                    </ul>
-                </div>
-            </div>
-            <div
-                style="border-top: 1px solid #374151; margin-top: 2rem; padding-top: 1.5rem; text-align: center; color: #6b7280; font-size: 0.875rem;">
-                <p>&copy; 2026 JobPortal. Todos los derechos reservados.</p>
-            </div>
-        </div>
-    </footer>
+    @include('Footer')
 
     <!-- Modal de Detalle de Trabajo (Móvil) -->
     <div class="modal" id="jobDetailModal" style="display: none;">

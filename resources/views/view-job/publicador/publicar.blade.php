@@ -196,3 +196,5 @@
         </div>
     </form>
 </x-app-layout>
+
+@include('Footer')

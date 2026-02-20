@@ -77,17 +77,10 @@
 
 <body>
 
-    <header class="fixed top-0 left-0 w-full bg-slate-800 py-4 shadow-md z-50">
-        <div class="max-w-4xl mx-auto px-4 flex justify-between items-center">
-            <div>
-                <h2 class="text-white font-bold text-lg tracking-tight uppercase">
-                    Panel de Control Gerencial
-                </h2>
-                <p class="text-slate-400 text-xs font-medium">Sistema Interno de Auditoría y Reportes</p>
-            </div>
-            <span class="text-slate-500 font-mono text-sm text-right">Bienvenido {{ Auth::user()->name }}</span>
-        </div>
-    </header>
+    <div class="h-16">
+        @include('Navegacion')
+    </div>
+
 
     <div class="max-w-4xl mx-auto px-4 pb-20">
 
@@ -102,7 +95,7 @@
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
                             <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
                         </span>
-                        Versión de sistema v.1.0.0
+                        Versión de sistema v.2.0.0
                     </span>
                 </div>
             </div>
@@ -172,5 +165,5 @@
     </div>
 
 </body>
-
+@include('Footer')
 </html>
