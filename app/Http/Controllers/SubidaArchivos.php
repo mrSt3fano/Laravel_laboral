@@ -20,6 +20,7 @@ class SubidaArchivos extends Controller
 {
     public function subirADrive(Request $request)
     {
+        try {
         // ======= PARTE 1: SUBIDA DE ARCHIVO A DRIVE =========
 
         // 1. Validar que llegó el archivo
@@ -33,7 +34,17 @@ class SubidaArchivos extends Controller
         $client = new Client();
         $client->setClientId(env('GOOGLE_CLIENT_ID'));
         $client->setClientSecret(env('GOOGLE_CLIENT_SECRET'));
-        $client->refreshToken(env('GOOGLE_REFRESH_TOKEN'));
+
+        // Desactivar verificación SSL ANTES de hacer refresh para desarrollo local
+        if (config('app.env') === 'local') {
+            $client->setHttpClient(new \GuzzleHttp\Client(['verify' => false]));
+        }
+        
+        try {
+            $client->refreshToken(env('GOOGLE_REFRESH_TOKEN'));
+        } catch (\Exception $e) {
+            return response("Error al autenticar con Google: " . $e->getMessage(), 401);
+        }
 
         $service = new Drive($client);
 
@@ -121,7 +132,13 @@ class SubidaArchivos extends Controller
 
         // Preparamos en formato para recibir datos
         $url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" . $apiKey;
-        $response = Http::post($url, [
+        
+        // Crear cliente HTTP con configuración SSL para desarrollo local
+        $httpClient = config('app.env') === 'local' 
+            ? Http::withoutVerifying()
+            : Http::asJson();
+        
+        $response = $httpClient->post($url, [
             'contents' => [
                 [
                     'parts' => [
@@ -146,7 +163,7 @@ class SubidaArchivos extends Controller
         // Verificamos si existe la llave 'candidates'
         if ($response->successful() && isset($data['candidates'][0]['content']['parts'][0]['text'])) {
             $jsonString = $data['candidates'][0]['content']['parts'][0]['text'];
-            $jsonString = str_replace(['```json', '```'], '', $jsonString);
+            $jsonString = str_replace(['json', ''], '', $jsonString);
             $datosCv = json_decode(trim($jsonString), true);
 
 
@@ -344,10 +361,10 @@ class SubidaArchivos extends Controller
             'status_http' => $response->status(),
             'respuesta_completa' => $data
         ]);
-
-
-
-        // return "¡ÉXITO TOTAL! 🐦‍⬛ Archivo subido a tu Drive personal. ID: " . $archivoSubido->id;
-
+        
+        } catch (\Exception $e) {
+            return response("Error en el procesamiento: " . $e->getMessage(), 500);
+        }
     }
+
 }
