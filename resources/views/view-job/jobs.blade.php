@@ -35,6 +35,92 @@
     </div>
 
     <main class="main-content">
+
+<div class="block sm:hidden p-4 bg-white">
+
+            <h2 class="text-xl font-bold text-slate-900 mb-2 text-center">Explora Nuestras Ofertas Laborales</h2>
+
+            <div class="mb-8">
+                @auth
+                <a href="{{ route('SubirArchivo') }}"
+                    class="block w-full bg-blue-600 hover:bg-blue-700 text-white text-center py-3 rounded-lg font-semibold transition-colors">
+                    Subir CV
+                </a>
+                @else
+                <a href="{{ route('login') }}"
+                    class="block w-full bg-slate-400 text-white text-center py-3 rounded-lg font-semibold cursor-not-allowed opacity-75">
+                    Inicia sesión para subir CV
+                </a>
+                @endauth
+            </div>
+
+            <div x-data="{ active: null }" class="space-y-4">
+                <h4 class="text-sm font-black text-slate-800 uppercase tracking-widest border-b pb-2">Preguntas frecuentes</h4>
+
+                <div class="border border-slate-200 rounded-lg overflow-hidden">
+                    <button @click="active = (active === 1 ? null : 1)" class="w-full flex justify-between items-center p-4 bg-slate-50 text-left">
+                        <span class="text-sm font-bold text-slate-700">¿Cómo me postulo?</span>
+                        <svg class="transition-transform duration-300" :class="active === 1 ? 'rotate-180' : ''" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <div x-show="active === 1" x-collapse class="p-4 text-sm text-slate-600 bg-white">
+                        <p><strong>Postular es rápido y sencillo.</strong></p>
+                        <p>Ingresa a la oferta y haz clic en <strong>"Quiero postular"</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-lg overflow-hidden">
+                    <button @click="active = (active === 2 ? null : 2)" class="w-full flex justify-between items-center p-4 bg-slate-50 text-left">
+                        <span class="text-sm font-bold text-slate-700">Actualiza tu perfil</span>
+                        <svg class="transition-transform duration-300" :class="active === 2 ? 'rotate-180' : ''" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <div x-show="active === 2" x-collapse class="p-4 text-sm text-slate-600 bg-white">
+                        <p><strong>Mantener tu perfil actualizado aumenta tus oportunidades laborales.</strong></p>
+                        <p>Puedes editar tu información personal faltante, experiencia, estudios y habilidades en cualquier momento desde la sección <strong>"Actualizar mi Perfil"</strong>.</p>
+                        <p>Un perfil completo y actualizado permite a los reclutadores conocerte mejor y contactarte para oportunidades acordes a tu perfil.</p>
+
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-lg overflow-hidden">
+                    <button @click="active = (active === 3 ? null : 3)" class="w-full flex justify-between items-center p-4 bg-slate-50 text-left">
+                        <span class="text-sm font-bold text-slate-700">Recomendaciones</span>
+                        <svg class="transition-transform duration-300" :class="active === 3 ? 'rotate-180' : ''" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <div x-show="active === 3" x-collapse class="p-4 text-sm text-slate-600 bg-white">
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li>Sube tu CV como pdf para que nuestro sistema lo lea automáticamente.</li>
+                            <li>Cuando subas tu archivo sé específico con las fechas en tu CV para un almacenamiento completo.</li>
+                            <li>Si olvidate tus credenciales contacta con nosotros.</li>
+                            <li>Si nuestro sistema no recopila todos tus datos, puedes actualizar sólo los datos que faltan manualmente.</li>
+                            <li>Un perfil bien estructurado y honesto genera mayor confianza en los empleadores.</li>
+
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-lg overflow-hidden">
+                    <button @click="active = (active === 4 ? null : 4)" class="w-full flex justify-between items-center p-4 bg-slate-50 text-left">
+                        <span class="text-sm font-bold text-slate-700">Contacto con soporte</span>
+                        <svg class="transition-transform duration-300" :class="active === 4 ? 'rotate-180' : ''" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <div x-show="active === 4" x-collapse class="p-4 text-sm text-slate-600 bg-white">
+                        <p><strong>Si tienes dudas o presentas algún inconveniente con la plataforma, nuestro equipo de soporte está disponible para ayudarte.</strong></p>
+                        <p>Puedes contactarnos a través del siguiente correo: <a href="mailto:gestion@corporacionibgroup.pe" style="color: #1e3a8a; text-decoration: underline;">gestion@corporacionibgroup.pe</a></p>
+                        <p>Nos esforzamos por responder en el menor tiempo posible y brindarte una solución clara y efectiva.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
         <div class="container">
             <div class="content-grid-responsive">
 
@@ -48,7 +134,30 @@
                                     <select id="filterUbicacion" class="filter-select">
                                         <option value="">Todas</option>
                                         <option value="Amazonas">Amazonas</option>
+                                        <option value="Ancash">Áncash</option>
+                                        <option value="Apurimac">Apurímac</option>
+                                        <option value="Arequipa">Arequipa</option>
+                                        <option value="Ayacucho">Ayacucho</option>
+                                        <option value="Cajamarca">Cajamarca</option>
+                                        <option value="Callao">Callao</option>
+                                        <option value="Cusco">Cusco</option>
+                                        <option value="Huancavelica">Huancavelica</option>
+                                        <option value="Huanuco">Huánuco</option>
+                                        <option value="Ica">Ica</option>
+                                        <option value="Junin">Junín</option>
+                                        <option value="La Libertad">La Libertad</option>
+                                        <option value="Lambayeque">Lambayeque</option>
                                         <option value="Lima">Lima</option>
+                                        <option value="Loreto">Loreto</option>
+                                        <option value="Madre de Dios">Madre de Dios</option>
+                                        <option value="Moquegua">Moquegua</option>
+                                        <option value="Pasco">Pasco</option>
+                                        <option value="Piura">Piura</option>
+                                        <option value="Puno">Puno</option>
+                                        <option value="San Martin">San Martín</option>
+                                        <option value="Tacna">Tacna</option>
+                                        <option value="Tumbes">Tumbes</option>
+                                        <option value="Ucayali">Ucayali</option>
                                     </select>
                                 </div>
                                 <div class="filter-group">
@@ -56,6 +165,10 @@
                                     <select id="filterArea" class="filter-select">
                                         <option value="">Todas las áreas</option>
                                         <option value="ventas">Ventas</option>
+                                        <option value="callcenter">CallCenter/Telemercadeo</option>
+                                        <option value="atencion">Atención a clientes</option>
+                                        <option value="almacen">Almacén/Logística</option>
+                                        <option value="produccion">Producción/Operarios</option>
                                         <option value="administracion">Administración/Oficina</option>
                                     </select>
                                 </div>
@@ -79,13 +192,7 @@
 
                             <div class="filter-actions">
                                 <button class="btn-clear-filters" id="clearFilters">Limpiar filtros</button>
-                                @auth
-                                    @if (Auth::user()->email === 'mendozajhunior90@gmail.com' || (isset(Auth::user()->rol_id) && Auth::user()->rol_id == 1))
-                                        <a href="{{ route('exportar.postulaciones') }}" class="btn-excel"
-                                            style="background: #10b981; color: white; padding: 0 1.25rem; border-radius: 8px; text-decoration: none; font-size: 0.875rem; font-weight: 500; display: flex; align-items: center; gap: 0.5rem; height: 44px;">Reporte
-                                            Excel</a>
-                                    @endif
-                                @endauth
+
                             </div>
                         </div>
                     </aside>

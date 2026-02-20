@@ -99,9 +99,13 @@
 
                     <div class="flex flex-col">
                         <label for="fecha_maestria" class="text-sm font-bold text-gray-600 mb-2">Fecha de Maestría/Postgrado:</label>
-                        <input value="{{ old('fecha_maestria', $perfil->fechaPosgrado ?? '') }}" type="month"
+                        <input
+                            value="{{ old('fecha_maestria', $perfil && $perfil->fechaPosgrado ? \Carbon\Carbon::parse($perfil->fechaPosgrado)->format('Y-m') : '') }}"
+                            type="month"
                             class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all"
-                            id="fecha_maestria" name="fecha_maestria" required>
+                            id="fecha_maestria"
+                            name="fecha_maestria"
+                            required>
                     </div>
 
                     <div class="flex flex-col">
@@ -138,27 +142,27 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div class="flex flex-col">
                         <label for="cargo" class="text-sm font-bold text-gray-600 mb-2">Cargo desempeñado:</label>
-                        <input type="text" class="rounded-xl border-white bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all" id="cargo" name="cargo" required>
+                        <input type="text" class="rounded-xl border-white bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all" id="cargo" name="cargo" >
                     </div>
 
                     <div class="flex flex-col">
                         <label for="empresa" class="text-sm font-bold text-gray-600 mb-2">Nombre de la Empresa:</label>
-                        <input type="text" class="rounded-xl border-white bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all" id="empresa" name="empresa" required>
+                        <input type="text" class="rounded-xl border-white bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all" id="empresa" name="empresa" >
                     </div>
 
                     <div class="flex flex-col">
                         <label for="sector" class="text-sm font-bold text-gray-600 mb-2">Sector de la empresa:</label>
-                        <input type="text" class="rounded-xl border-white bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all" id="sector" name="sector" placeholder="Ej: Minería, Banca, IT" required>
+                        <input type="text" class="rounded-xl border-white bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all" id="sector" name="sector" placeholder="Ej: Minería, Banca, IT" >
                     </div>
 
                     <div class="grid grid-cols-2 gap-4">
                         <div class="flex flex-col">
                             <label for="fecha_inicio" class="text-sm font-bold text-gray-600 mb-2">Fecha Inicio:</label>
-                            <input type="month" class="rounded-xl border-white bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all" id="fecha_inicio" name="fecha_inicio" required>
+                            <input type="month" class="rounded-xl border-white bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all" id="fecha_inicio" name="fecha_inicio" >
                         </div>
                         <div class="flex flex-col">
                             <label for="fecha_fin" class="text-sm font-bold text-gray-600 mb-2">Fecha Fin:</label>
-                            <input type="month" class="rounded-xl border-white bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all" id="fecha_fin" name="fecha_fin" required>
+                            <input type="month" class="rounded-xl border-white bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all" id="fecha_fin" name="fecha_fin" >
                         </div>
                     </div>
                 </div>

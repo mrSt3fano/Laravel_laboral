@@ -94,69 +94,84 @@ export function renderJobSidebar(job) {
                 <h4>Preguntas frecuentes</h4>
 
                 <div class="faq-accordion">
-                    <!-- FAQ Item 1 -->
-                    <div class="faq-item">
-                        <button class="faq-question" type="button">
-                            <span>¿Cómo me postulo?</span>
-                            <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </button>
-                        <div class="faq-answer">
-                            <p><strong>Postular es rápido y sencillo.</strong></p>
-                            <p>Solo debes ingresar a la oferta laboral de tu interés y hacer clic en el botón <strong>"Quiero postular"</strong>. Asegúrate de que tu perfil esté completo y actualizado, ya que la información registrada será la que revisen las empresas.</p>
-                        </div>
-                    </div>
+                    <!-- Preguntas frecuentes -->
+        <div class="info-sidebar-section">
+            <h4>Preguntas frecuentes</h4>
 
-                    <!-- FAQ Item 2 -->
-                    <div class="faq-item">
-                        <button class="faq-question" type="button">
-                            <span>Actualiza tu perfil</span>
-                            <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </button>
-                        <div class="faq-answer">
-                            <p><strong>Mantener tu perfil actualizado aumenta tus oportunidades laborales.</strong></p>
-                            <p>Puedes editar tu información personal, experiencia, estudios y habilidades en cualquier momento desde la sección <strong>"Actualizar mis datos"</strong>.</p>
-                            <p>Un perfil completo y actualizado permite a los reclutadores conocerte mejor y contactarte para oportunidades acordes a tu perfil.</p>
-                        </div>
+            <div class="faq-accordion">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item">
+                    <button class="faq-question" type="button">
+                        <span>¿Cómo me postulo?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>Postular es rápido y sencillo.</strong></p>
+                        <p>Solo debes ingresar a la oferta laboral de tu interés y hacer clic en el botón <strong>"Quiero postular"</strong>. Es recomendable subir tu CV o actualizar tu perfil ahora mismo para que los reclutadores lo vean cuanto antes.</p>
                     </div>
+                </div>
 
-                    <!-- FAQ Item 3 -->
-                    <div class="faq-item">
-                        <button class="faq-question" type="button">
-                            <span>Recomendaciones</span>
-                            <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </button>
-                        <div class="faq-answer">
-                            <p><strong>Para mejorar tus posibilidades de ser seleccionado:</strong></p>
-                            <ul>
-                                <li>Completa todos los campos de tu perfil.</li>
-                                <li>Describe claramente tu experiencia y habilidades.</li>
-                                <li>Revisa que tu información de contacto sea correcta.</li>
-                                <li>Postula solo a vacantes que se ajusten a tu perfil profesional.</li>
-                            </ul>
-                            <p>Un perfil bien estructurado y honesto genera mayor confianza en los empleadores.</p>
-                        </div>
+                <!-- FAQ Item 2 -->
+                <div class="faq-item">
+                    <button class="faq-question" type="button">
+                        <span>Actualiza tu perfil</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>Mantener tu perfil actualizado aumenta tus oportunidades laborales.</strong></p>
+                        <p>Puedes editar tu información personal faltante, experiencia, estudios y habilidades en cualquier momento desde la sección <strong>"Actualizar mi Perfil"</strong>.</p>
+                        <p>Un perfil completo y actualizado permite a los reclutadores conocerte mejor y contactarte para oportunidades acordes a tu perfil.</p>
                     </div>
+                </div>
 
-                    <!-- FAQ Item 4 -->
-                    <div class="faq-item">
-                        <button class="faq-question" type="button">
-                            <span>Contacto con soporte</span>
-                            <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </button>
-                        <div class="faq-answer">
-                            <p><strong>Si tienes dudas o presentas algún inconveniente con la plataforma, nuestro equipo de soporte está disponible para ayudarte.</strong></p>
-                            <p>Puedes contactarnos a través del siguiente correo: <a href="mailto:info@jobportal.com" style="color: #1e3a8a; text-decoration: underline;">info@jobportal.com</a></p>
-                            <p>Nos esforzamos por responder en el menor tiempo posible y brindarte una solución clara y efectiva.</p>
-                        </div>
+                <!-- FAQ Item 3 -->
+                <div class="faq-item">
+                    <button class="faq-question" type="button">
+                        <span>Recomendaciones</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>Para familiarizarte con el sistema:</strong></p>
+                        <ul>
+                            <li>Sube tu CV como pdf para que nuestro sistema lo lea automáticamente.</li>
+                            <li>Cuando subas tu archivo sé específico con las fechas en tu CV para un almacenamiento completo.</li>
+                            <li>Si olvidate tus credenciales contacta con nosotros.</li>
+                            <li>Si nuestro sistema no recopila todos tus datos, puedes actualizar sólo los datos que faltan manualmente.</li>
+                            <li>Un perfil bien estructurado y honesto genera mayor confianza en los empleadores.</li>
+                        </ul>
+                        <p>Te deseamos éxitos en tu futuro empleo.</p>
                     </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="faq-item">
+                    <button class="faq-question" type="button">
+                        <span>Contacto con soporte</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>Si tienes dudas o presentas algún inconveniente con la plataforma, nuestro equipo de soporte está disponible para ayudarte.</strong></p>
+                        <p>Puedes contactarnos a través del siguiente correo: <a href="gestion@corporacionibgroup.pe" style="color: #1e3a8a; text-decoration: underline;">gestion@corporacionibgroup.pe</a></p>
+                        <p>Nos esforzamos por responder en el menor tiempo posible y brindarte una solución clara y efectiva.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+
                 </div>
             </div>
 
@@ -413,7 +428,7 @@ export function clearJobSidebar() {
                     </button>
                     <div class="faq-answer">
                         <p><strong>Postular es rápido y sencillo.</strong></p>
-                        <p>Solo debes ingresar a la oferta laboral de tu interés y hacer clic en el botón <strong>"Quiero postular"</strong>. Asegúrate de que tu perfil esté completo y actualizado, ya que la información registrada será la que revisen las empresas.</p>
+                        <p>Solo debes ingresar a la oferta laboral de tu interés y hacer clic en el botón <strong>"Quiero postular"</strong>. Es recomendable subir tu CV o actualizar tu perfil ahora mismo para que los reclutadores lo vean cuanto antes.</p>
                     </div>
                 </div>
 
@@ -427,7 +442,7 @@ export function clearJobSidebar() {
                     </button>
                     <div class="faq-answer">
                         <p><strong>Mantener tu perfil actualizado aumenta tus oportunidades laborales.</strong></p>
-                        <p>Puedes editar tu información personal, experiencia, estudios y habilidades en cualquier momento desde la sección <strong>"Actualizar mis datos"</strong>.</p>
+                        <p>Puedes editar tu información personal faltante, experiencia, estudios y habilidades en cualquier momento desde la sección <strong>"Actualizar mi Perfil"</strong>.</p>
                         <p>Un perfil completo y actualizado permite a los reclutadores conocerte mejor y contactarte para oportunidades acordes a tu perfil.</p>
                     </div>
                 </div>
@@ -441,14 +456,15 @@ export function clearJobSidebar() {
                         </svg>
                     </button>
                     <div class="faq-answer">
-                        <p><strong>Para mejorar tus posibilidades de ser seleccionado:</strong></p>
+                        <p><strong>Para familiarizarte con el sistema:</strong></p>
                         <ul>
-                            <li>Completa todos los campos de tu perfil.</li>
-                            <li>Describe claramente tu experiencia y habilidades.</li>
-                            <li>Revisa que tu información de contacto sea correcta.</li>
-                            <li>Postula solo a vacantes que se ajusten a tu perfil profesional.</li>
+                            <li>Sube tu CV como pdf para que nuestro sistema lo lea automáticamente.</li>
+                            <li>Cuando subas tu archivo sé específico con las fechas en tu CV para un almacenamiento completo.</li>
+                            <li>Si olvidate tus credenciales contacta con nosotros.</li>
+                            <li>Si nuestro sistema no recopila todos tus datos, puedes actualizar sólo los datos que faltan manualmente.</li>
+                            <li>Un perfil bien estructurado y honesto genera mayor confianza en los empleadores.</li>
                         </ul>
-                        <p>Un perfil bien estructurado y honesto genera mayor confianza en los empleadores.</p>
+                        <p>Te deseamos éxitos en tu futuro empleo.</p>
                     </div>
                 </div>
 
@@ -462,12 +478,13 @@ export function clearJobSidebar() {
                     </button>
                     <div class="faq-answer">
                         <p><strong>Si tienes dudas o presentas algún inconveniente con la plataforma, nuestro equipo de soporte está disponible para ayudarte.</strong></p>
-                        <p>Puedes contactarnos a través del siguiente correo: <a href="mailto:info@jobportal.com" style="color: #1e3a8a; text-decoration: underline;">info@jobportal.com</a></p>
+                        <p>Puedes contactarnos a través del siguiente correo: <a href="gestion@corporacionibgroup.pe" style="color: #1e3a8a; text-decoration: underline;">gestion@corporacionibgroup.pe</a></p>
                         <p>Nos esforzamos por responder en el menor tiempo posible y brindarte una solución clara y efectiva.</p>
                     </div>
                 </div>
             </div>
         </div>
+
     `;
 
     // Inicializar el acordeón
