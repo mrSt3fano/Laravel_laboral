@@ -1,0 +1,1 @@
+import{D as e,b as o}from"./iniciador-Blp8vrZ2.js";function a(){e.applyModal.classList.remove("active"),document.body.style.overflow="auto",o.selectedJob=null}document.addEventListener("keydown",t=>{t.key==="Escape"&&e.applyModal.classList.contains("active")&&a()});document.addEventListener("DOMContentLoaded",()=>{});
