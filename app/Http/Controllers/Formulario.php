@@ -26,7 +26,7 @@ class Formulario extends Controller
         $perfil = Perfil::where('usuario_id', $user->id)->first();
 
         // Retornamos la vista con los datos de la BD
-        return view('view-job.SubirDatos', compact('ubi','user','perfil'));
+        return view('view-job.SubirCV', compact('ubi','user','perfil'));
     }
 
 

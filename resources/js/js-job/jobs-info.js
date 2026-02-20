@@ -2,7 +2,7 @@
    SIDEBAR DINÁMICO - DETALLE DE OFERTA
    ========================================== */
 
-import { DOM, appState } from './app.js';
+import { DOM, appState, utils } from './app.js';
 
 // ==========================================
 // DETECTAR SI ES MOVIL O DESKTOP
@@ -12,7 +12,7 @@ function isMobileView() {
 }
 
 // ==========================================
-// RENDERIZAR DETALLES DE OFERTA                 INUTIL
+// RENDERIZAR DETALLES DE OFERTA
 // ==========================================
 export function renderJobSidebar(job) {
     // Si es movil, abrir el modal
@@ -104,7 +104,7 @@ export function renderJobSidebar(job) {
                         </button>
                         <div class="faq-answer">
                             <p><strong>Postular es rápido y sencillo.</strong></p>
-                            <p>Solo debes clickear la oferta laboral de tu interés y hacer clic en el botón <strong>"Quiero postular"</strong>. Puedes actualizar tu perfil luego, nuestro sistema permite sobreescribir la información en cualquier momento.</p>
+                            <p>Solo debes ingresar a la oferta laboral de tu interés y hacer clic en el botón <strong>"Quiero postular"</strong>. Asegúrate de que tu perfil esté completo y actualizado, ya que la información registrada será la que revisen las empresas.</p>
                         </div>
                     </div>
 
@@ -271,7 +271,8 @@ function openJobDetailModal(job) {
     `;
 
     // Mostrar modal
-    modal.style.display = 'block';
+    modal.classList.add('active');
+    modal.style.display = 'flex'; // Asegura que se vea incluso si .active no tiene display:flex
     document.body.style.overflow = 'hidden';
 }
 
@@ -281,6 +282,7 @@ function openJobDetailModal(job) {
 function closeJobDetailModal() {
     const modal = document.getElementById('jobDetailModal');
     if (modal) {
+        modal.classList.remove('active');
         modal.style.display = 'none';
         document.body.style.overflow = 'auto';
     }
@@ -326,7 +328,7 @@ document.addEventListener('click', function (e) {
 
         // Verificar autenticación
         if (!window.isAuthenticated) {
-            alert('Debes iniciar sesión para postular a empleos.\n\nHaz clic en "Iniciar sesión" en la parte superior de la página.');
+            utils.showNotification('Debes iniciar sesión para postular a empleos.', 'error');
             return;
         }
 
@@ -352,9 +354,9 @@ document.addEventListener('click', function (e) {
                 if (!response.ok) throw new Error('Error en el servidor');
                 return response.json();
             })
-            .then(data => alert(data.message))
+            .then(data => utils.showNotification(data.message, 'success'))
             .catch(error => {
-                alert('Hubo un problema al procesar la solicitud.');
+                utils.showNotification('Hubo un problema al procesar la solicitud.', 'error');
             });
     }
 });
@@ -363,7 +365,7 @@ document.addEventListener('click', function (e) {
 
 
 // ==========================================
-// LIMPIAR SIDEBAR (ESTADO INICIAL)
+// LIMPIAR SIDEBAR (ESTADO INICIAL) DESACTIVADO
 // ==========================================
 
 //CODIGO DESACTIVADO
@@ -411,7 +413,7 @@ export function clearJobSidebar() {
                     </button>
                     <div class="faq-answer">
                         <p><strong>Postular es rápido y sencillo.</strong></p>
-                        <p>Solo debes ingresar a la oferta laboral de tu interés y hacer clic en el botón <strong>"Quiero postular"</strong>. Es recomendable subir tu CV o actualizar tu perfil ahora mismo para que los reclutadores lo vean cuanto antes.</p>
+                        <p>Solo debes ingresar a la oferta laboral de tu interés y hacer clic en el botón <strong>"Quiero postular"</strong>. Asegúrate de que tu perfil esté completo y actualizado, ya que la información registrada será la que revisen las empresas.</p>
                     </div>
                 </div>
 
@@ -425,7 +427,7 @@ export function clearJobSidebar() {
                     </button>
                     <div class="faq-answer">
                         <p><strong>Mantener tu perfil actualizado aumenta tus oportunidades laborales.</strong></p>
-                        <p>Puedes editar tu información personal faltante, experiencia, estudios y habilidades en cualquier momento desde la sección <strong>"Actualizar mis datos"</strong>.</p>
+                        <p>Puedes editar tu información personal, experiencia, estudios y habilidades en cualquier momento desde la sección <strong>"Actualizar mis datos"</strong>.</p>
                         <p>Un perfil completo y actualizado permite a los reclutadores conocerte mejor y contactarte para oportunidades acordes a tu perfil.</p>
                     </div>
                 </div>
@@ -439,15 +441,14 @@ export function clearJobSidebar() {
                         </svg>
                     </button>
                     <div class="faq-answer">
-                        <p><strong>Para familiarizarte con el sistema:</strong></p>
+                        <p><strong>Para mejorar tus posibilidades de ser seleccionado:</strong></p>
                         <ul>
-                            <li>Sube tu CV como pdf para que nuestro sistema lo lea automáticamente.</li>
-                            <li>Cuando subas tu archivo sé específico con las fechas en tu CV para un almacenamiento completo.</li>
-                            <li>Si olvidate tus credenciales contacta con nosotros.</li>
-                            <li>Si nuestro sistema no recopila todos tus datos, puedes actualizar sólo los datos que faltan manualmente.</li>
-                            <li>Un perfil bien estructurado y honesto genera mayor confianza en los empleadores.</li>
+                            <li>Completa todos los campos de tu perfil.</li>
+                            <li>Describe claramente tu experiencia y habilidades.</li>
+                            <li>Revisa que tu información de contacto sea correcta.</li>
+                            <li>Postula solo a vacantes que se ajusten a tu perfil profesional.</li>
                         </ul>
-                        <p>Te deseamos éxitos en tu futuro empleo.</p>
+                        <p>Un perfil bien estructurado y honesto genera mayor confianza en los empleadores.</p>
                     </div>
                 </div>
 

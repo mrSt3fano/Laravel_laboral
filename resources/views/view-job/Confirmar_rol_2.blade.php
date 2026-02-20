@@ -44,6 +44,9 @@
 </head>
 <body>
 
+<nav>
+    @include('Navegacion')
+</nav>
 <div class="container vh-100 d-flex align-items-center justify-content-center">
     <div class="card card-confirm p-4 text-center" style="max-width: 450px;">
         <div class="card-body">

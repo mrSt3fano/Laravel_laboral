@@ -1,134 +1,58 @@
-<style>
-    /* VARIABLES Y ESTILOS BASE DEL NAVBAR */
-    :root {
-        --nav-bg: #071e40;
-        --nav-blue: #3b82f6;
-        --nav-text: #ffffff;
-        --gray-50: #f9fafb;
-        --gray-200: #e5e7eb;
-        --gray-300: #d1d5db;
-        --gray-500: #6b7280;
-        --gray-700: #374151;
-        --gray-900: #111827;
-        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    }
+<head>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<div>
+    <nav x-data="{ open: false }" class="fixed top-0 z-50 w-full shadow-md transition-all duration-300"
+        style="background-color:#071e40;">
 
-    .main-header {
-        background: var(--nav-bg);
-        position: sticky;
-        top: 0;
-        z-index: 100;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-        padding: 0.8rem 0;
-        font-family: "Montserrat", sans-serif;
-    }
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
 
-    .header-content {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-    }
+                <div class="flex shrink-0 items-center">
+                    <a class="inline-block py-1 mr-4 align-top" href="{{ route('index') }}">
+                        <img src="{{ asset('img/executivesearch.png') }}" width="185" height="50"
+                            class="block" alt="Logo">
+                    </a>
+                </div>
 
-    /* Navegación Central */
-    .nav-container-center {
-        flex: 1;
-        display: flex;
-        justify-content: center;
-    }
+                <div class="hidden sm:flex flex-1 justify-center">
+                    <ul
+                        style="list-style: none; display: flex; gap: 1.5rem; margin: 0; padding: 0; align-items: center; flex-wrap: nowrap;">
+                        <li><a href="{{ url('/') }}"
+                                style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">INICIO</a>
+                        </li>
+                        <li><a href="{{ url('/#nosotros') }}"
+                                style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">NOSOTROS</a>
+                        </li>
+                        <li><a href="{{ url('/#metodologia') }}"
+                                style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">METODOLOGÍA</a>
+                        </li>
+                        <li><a href="{{ url('/#diferencia') }}"
+                                style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">¿QUÉ
+                                NOS DIFERENCIA?</a></li>
+                        <li><a href="{{ url('/#contacto') }}"
+                                style="color: white; text-decoration: none; font-weight: 500; font-size: 0.85rem; white-space: nowrap;">CONTACTO</a>
+                        </li>
+                        <li><a href="{{ route('usuarioName') }}"
+                                style="color: #3b82f6; text-decoration: none; font-weight: 600; font-size: 0.85rem; white-space: nowrap;">TRABAJOS</a>
+                        </li>
+                    </ul>
+                </div>
 
-    .nav-list {
-        list-style: none;
-        display: flex;
-        gap: 1.5rem;
-        margin: 0;
-        padding: 0;
-        align-items: center;
-        flex-wrap: nowrap;
-    }
-
-    .nav-list li a {
-        color: var(--nav-text);
-        text-decoration: none;
-        font-weight: 500;
-        font-size: 0.85rem;
-        white-space: nowrap;
-        transition: opacity 0.3s;
-    }
-
-    .nav-list li a:hover {
-        opacity: 0.8;
-        text-decoration: none;
-        color: var(--nav-text);
-    }
-
-    /* Link especial de Trabajos */
-    .nav-link-jobs {
-        color: var(--nav-blue) !important;
-        font-weight: 600 !important;
-    }
-
-    /* Navegación Derecha / Redes */
-    .header-nav-right {
-        display: flex;
-        gap: 0.8rem;
-        align-items: center;
-        flex-shrink: 0;
-    }
-
-    .header-nav-right a {
-        color: var(--nav-text);
-        font-size: 1rem;
-        transition: transform 0.2s;
-    }
-
-    .header-nav-right a:hover {
-        transform: scale(1.1);
-        color: var(--nav-blue);
-    }
-
-    /* Estilos del Dropdown de Perfil (Opcional, incluido por si se activa) */
-    .profile-btn {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.5rem 0.75rem;
-        background: var(--gray-50);
-        border: 1px solid var(--gray-300);
-        border-radius: 8px;
-        text-decoration: none;
-        color: var(--gray-700);
-        font-size: 0.875rem;
-    }
-</style>
-
-<header class="main-header">
-    <div class="container">
-        <div class="header-content">
-            <a class="navbar-brand" href="{{ url('/') }}" style="min-width: 200px;">
-                <img src="{{ asset('img/executivesearch.png') }}" width="180" height="45" class="d-inline-block align-top" alt="IBHunters Logo">
-            </a>
-
-            <nav class="nav-container-center">
-                <ul class="nav-list">
-                    <li><a href="{{ url('/') }}">INICIO</a></li>
-                    <li><a href="#nosotros">NOSOTROS</a></li>
-                    <li><a href="#metodologia">METODOLOGÍA</a></li>
-                    <li><a href="#diferencia">¿QUÉ NOS DIFERENCIA?</a></li>
-                    <li><a href="#contacto">CONTACTO</a></li>
-                    <li><a href="{{ route('usuarioName') }}" class="nav-link-jobs">TRABAJOS</a></li>
-                </ul>
-            </nav>
-
-            <div class="hidden sm:flex sm:items-center sm:ms-6">
-                @auth
+                <div class="hidden sm:flex sm:items-center sm:ms-6">
+                    @auth
                     <x-dropdown align="right" width="48">
                         <x-slot name="trigger">
-                            <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
+                            <button
+                                class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
                                 <div>{{ Auth::user()->name }}</div>
                                 <div class="ms-1">
-                                    <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                    <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd"
+                                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                            clip-rule="evenodd" />
                                     </svg>
                                 </div>
                             </button>
@@ -141,40 +65,131 @@
                             </div>
 
                             @if (Auth::user()->rol == 1 || Auth::user()->rol == 2)
-                                <x-dropdown-link :href="route('administradorName')">{{ __('Publicar') }}</x-dropdown-link>
+                            <x-dropdown-link :href="route('administradorName')">{{ __('Publicar') }}</x-dropdown-link>
                             @else
-                                <x-dropdown-link :href="route('pregunta')">{{ __('¿Desea publicar?') }}</x-dropdown-link>
+                            <x-dropdown-link :href="route('pregunta')">{{ __('¿Desea publicar?') }}</x-dropdown-link>
                             @endif
 
                             @if (Auth::user()->rol == 1)
-                                <x-dropdown-link :href="route('gerenciaName')">{{ __('Gerencia') }}</x-dropdown-link>
+                            <x-dropdown-link :href="route('gerenciaName')">{{ __('Gerencia') }}</x-dropdown-link>
                             @endif
 
                             <div class="border-t border-gray-100"></div>
-                            <x-dropdown-link :href="route('profile.edit')">{{ __('Actualizar mi Login') }}</x-dropdown-link>
-                            <x-dropdown-link :href="route('actualizarDatos')">{{ __('Actualizar mis Datos') }}</x-dropdown-link>
-                            <x-dropdown-link :href="route('actualizarCV')">{{ __('Actualizar mi CV') }}</x-dropdown-link>
+                            <x-dropdown-link
+                                :href="route('profile.edit')">{{ __('Actualizar mi Login') }}</x-dropdown-link>
+                            <x-dropdown-link
+                                :href="route('actualizarDatos')">{{ __('Actualizar mis ZZZZZZZDatos') }}</x-dropdown-link>
+                            <x-dropdown-link
+                                :href="route('actualizarCV')">{{ __('ActuZZZZalizar mi CV') }}</x-dropdown-link>
 
                             <div class="border-t border-gray-100"></div>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
-                                <x-dropdown-link :href="route('logout')" onclick="event.preventDefault(); this.closest('form').submit();">
+                                <x-dropdown-link :href="route('logout')"
+                                    onclick="event.preventDefault(); this.closest('form').submit();">
                                     {{ __('Cerrar Sesión') }}
                                 </x-dropdown-link>
                             </form>
                         </x-slot>
                     </x-dropdown>
-                @else
+                    @else
                     <div class="space-x-4">
-                        <a href="{{ route('login') }}" class="text-white text-sm font-medium hover:text-blue-400">Iniciar sesión</a>
+                        <a href="{{ route('login') }}"
+                            class="text-white text-sm font-medium hover:text-blue-400">Iniciar sesión</a>
                         @if (Route::has('register'))
-                            <a href="{{ route('register') }}" class="bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700">Regístrate</a>
+                        <a href="{{ route('register') }}"
+                            class="bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700">Regístrate</a>
                         @endif
                     </div>
-                @endauth
+                    @endauth
+                </div>
+
+                <div class="-me-2 flex items-center sm:hidden">
+                    <button @click="open = ! open"
+                        class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none transition duration-150 ease-in-out">
+                        <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+                            <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex"
+                                stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                            <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden"
+                                stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden bg-white border-b border-gray-200">
+            <div class="pt-2 pb-3 space-y-1">
+                <x-responsive-nav-link :href="url('/')" :active="request()->is('/')">
+                    {{ __('INICIO') }}
+                </x-responsive-nav-link>
+
+                <x-responsive-nav-link :href="route('usuarioName')" :active="request()->routeIs('usuarioName')">
+                    {{ __('TRABAJOS') }}
+                </x-responsive-nav-link>
             </div>
 
+            <div class="pt-4 pb-1 border-t border-gray-200">
+                @auth
+                <div class="px-4">
+                    <div class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
+                    <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
+                </div>
 
+                <div class="mt-3 space-y-1">
+                    @if (Auth::user()->rol == 1 || Auth::user()->rol == 2)
+                    <x-responsive-nav-link :href="route('administradorName')">
+                        {{ __('Publicar') }}
+                    </x-responsive-nav-link>
+                    @else
+                    <x-responsive-nav-link :href="route('pregunta')">
+                        {{ __('¿Desea publicar?') }}
+                    </x-responsive-nav-link>
+                    @endif
+
+                    @if (Auth::user()->rol == 1)
+                    <x-responsive-nav-link :href="route('gerenciaName')">
+                        {{ __('Gerencia') }}
+                    </x-responsive-nav-link>
+                    @endif
+
+                    <hr class="my-1 border-gray-200">
+
+                    <x-responsive-nav-link :href="route('profile.edit')">
+                        {{ __('Actualizar mi Login') }}
+                    </x-responsive-nav-link>
+                    <x-responsive-nav-link :href="route('actualizarDatos')">
+                        {{ __('Actualizar mis Datos') }}
+                    </x-responsive-nav-link>
+                    <x-responsive-nav-link :href="route('actualizarCV')">
+                        {{ __('Actualizar mi CV') }}
+                    </x-responsive-nav-link>
+
+                    <hr class="my-1 border-gray-200">
+
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <x-responsive-nav-link :href="route('logout')"
+                            onclick="event.preventDefault(); this.closest('form').submit();">
+                            {{ __('Cerrar Sesión') }}
+                        </x-responsive-nav-link>
+                    </form>
+                </div>
+                @else
+                <div class="mt-3 space-y-1 px-4 pb-3">
+                    <a href="{{ route('login') }}" class="block text-base font-medium text-gray-600 hover:text-gray-800">
+                        {{ __('Iniciar sesión') }}
+                    </a>
+                    @if (Route::has('register'))
+                    <a href="{{ route('register') }}" class="block text-base font-medium text-blue-600 hover:text-blue-800 mt-2">
+                        {{ __('Regístrate') }}
+                    </a>
+                    @endif
+                </div>
+                @endauth
+            </div>
         </div>
-    </div>
-</header>
+    </nav>
+</div>

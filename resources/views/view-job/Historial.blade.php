@@ -1,4 +1,49 @@
 <div class="max-w-4xl mx-auto py-10 px-4">
+
+    <div class="bg-white p-6 shadow-md rounded-lg border border-gray-100">
+        <form method="POST" action="/reenvia" enctype="multipart/form-data">
+            @csrf
+            @method('PUT')
+
+            <div class="mb-6">
+                <h3 class="text-xl font-bold text-blue-800 border-b-2 border-blue-100 pb-2">
+                    Identificación y Ubicación
+                </h3>
+                <p class="text-sm text-gray-500 mt-1">Completa tus datos básicos para generar tu perfil.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col">
+                    <label for="apellidos" class="text-sm font-semibold text-gray-700 mb-1">Apellidos:</label>
+                    <input value="{{ old('apellidos', $user->apellidos ?? '') }}" type="text"
+                        class="rounded-md border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm transition duration-200"
+                        id="apellidos" name="apellidos" required>
+                </div>
+
+                <div class="flex flex-col">
+                    <label for="distrito" class="text-sm font-semibold text-gray-700 mb-1">Distrito:</label>
+                    <input value="{{ old('distrito', $ubi->distrito ?? '') }}" type="text"
+                        class="rounded-md border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm transition duration-200"
+                        id="distrito" name="distrito" required>
+                </div>
+
+                <div class="flex flex-col md:col-span-2">
+                    <label for="departamento" class="text-sm font-semibold text-gray-700 mb-1">Departamento / Provincia:</label>
+                    <input value="{{ old('departamento', $ubi->departamento ?? '') }}" type="text"
+                        class="rounded-md border-gray-300 focus:border-blue-500 focus:ring-blue-500 shadow-sm transition duration-200"
+                        id="departamento" name="departamento" required>
+                </div>
+            </div>
+
+            <div class="mt-8 flex justify-end">
+                <button type="submit"
+                    class="w-full md:w-auto px-8 py-3 bg-blue-700 text-white font-bold rounded-lg hover:bg-blue-800 shadow-lg hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5">
+                    Guardar Cambios
+                </button>
+            </div>
+        </form>
+    </div>
+
     <form method="POST" action="/reenvia2" enctype="multipart/form-data" class="space-y-12">
         @csrf
         @method('PUT')
