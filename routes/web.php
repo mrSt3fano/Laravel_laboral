@@ -94,7 +94,7 @@ Route::get('/pregunta', function () {
 Route::post('/', [EnvioController::class, 'store'])->name('contact');
 
 
-Route::post('/FormularioCV', [SubidaArchivos::class, 'subirADrive'])->name('subir.archivo');
+Route::post('/procesar-cv', [SubidaArchivos::class, 'subirADrive'])->name('subir.archivo');
 
 
 Route::get('/exportar-registro', [PerfilController::class, 'exportarExcel'])
