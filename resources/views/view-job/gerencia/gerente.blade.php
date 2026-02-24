@@ -28,7 +28,7 @@
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
                             <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
                         </span>
-                        Versión de sistema v.2.1.0
+                        Versión de sistema 2.1.2
                     </span>
                 </div>
             </div>

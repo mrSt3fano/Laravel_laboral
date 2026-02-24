@@ -7,7 +7,7 @@
 <div class="max-w-4xl mx-auto py-10 sm:px-6 lg:px-8 space-y-10" x-data="{ fileName: '', loading: false }">
 
     <div class="max-w-2xl mx-auto bg-white p-8 shadow-sm border border-gray-100 rounded-xl">
-        <form action="{{ route('subir.archivo') }}" method="POST" enctype="multipart/form-data" @submit="loading = true">
+        <form action="{{ route('cv.enviar') }}" method="POST" enctype="multipart/form-data" @submit="loading = true">
             @csrf
 
             <div class="text-center mb-8">

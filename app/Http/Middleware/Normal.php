@@ -22,11 +22,11 @@ class Normal
              case 3:
                 return $next($request);
             case 2:
-                return redirect()->route('administradorName');
+                return $next($request);
             case 1:
-                return redirect()->route('gerenciaName');
-            default:
-                abort(403, 'Rol de usuario no autorizado o inválido.');
+                return $next($request);
         }
+        return redirect()->route('login');
     }
 }
+

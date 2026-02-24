@@ -50,24 +50,24 @@
         gtag('config', 'UA-59801623-1');
 
         $(document).ready(function  () {
-            $('.effect').hover(functio n () {
+            $('.effect').hover(function () {
                 $(this).addClass('transition');
-            }, functi on () {
+            }, function () {
                 $(this).removeClass('transition');
             });
 
             // Lógica de toggle original
             $(".ver-cont-PMBC, .ver-cont-GCC, .ver-cont-BRS, .ver-cont-AC").hide();
-            $(".mas-infoPMBC").click(funct ion () {
+            $(".mas-infoPMBC").click(function () {
                 $(".ver-cont-PMBC").toggle();
             });
-            $(".mas-infoGCC").click(func tion () {
+            $(".mas-infoGCC").click(function () {
                 $(".ver-cont-GCC").toggle();
             });
-            $(".mas-infoBRS").click(fun ction () {
+            $(".mas-infoBRS").click(function () {
                 $(".ver-cont-BRS").toggle();
             });
-            $(".mas-infoAC").click(fu nction () {
+            $(".mas-infoAC").click(function () {
                 $(".ver-cont-AC").toggle();
             });
         });

@@ -44,15 +44,27 @@ Route::middleware('auth')->group(function () {
 
     //Guardar postulacion de usuario
     Route::post('/postulaciones', [Postulaciones::class, 'store']);
+    Route::get('/postulaciones', function () {
+        return redirect('/');
+    });
 
     //Actualizar datos de formulario
     Route::put('/reenvia', [Formulario::class, 'store']);
+    Route::get('/reenvia', function () {
+        return redirect('/');
+    });
 
     //Rellenar datos de formulario
     Route::put('/reenvia2', [Formulario::class, 'store2']);
+    Route::get('/reenvia2', function () {
+        return redirect('/');
+    });
 
     //Rellenar datos de trabajos y detalles_trabajos
     Route::post('/publicar', [Publicar::class, 'store']);
+    Route::get('/publicar', function () {
+        return redirect('/');
+    });
 
     //Subir nivel a administrador
     Route::get('/cambiar', [CambiarRol::class, 'cambiorol'])->name('subir');
@@ -64,19 +76,33 @@ Route::middleware('auth')->group(function () {
     Route::get('/subir', function () {
         return view('view-job.SubirArchivo');
     })->name('SubirArchivo');
+
+
+    //ruta para usuario
+    Route::get('/pregunta', function () {
+        return view('view-job.Confirmar_rol_2');
+    })->name('pregunta');
+
+
+
+    //ruta para gerente
+    Route::view('gerencia', 'view-job.gerencia.gerente')
+        ->middleware([\App\Http\Middleware\SuperAdmin::class]) // Nota la S y A mayúsculas
+        ->name('gerenciaName');
+    //ruta para administrador
+    Route::view('publicador', 'view-job.publicador.publicar')
+        ->middleware([\App\Http\Middleware\Admin::class]) // Nota la A mayúscula
+        ->name('administradorName');
+
+    Route::get('/error', function () {
+        return view('view-job.Error');
+    })->name('error');
 });
 
 //Obtener JSON con trabajos de la bd
 Route::get('/axvbsdhe', [JSON::class, 'show']);
 
-//ruta para gerente
-Route::view('gerencia', 'view-job.gerencia.gerente')
-    ->middleware([\App\Http\Middleware\SuperAdmin::class]) // Nota la S y A mayúsculas
-    ->name('gerenciaName');
-//ruta para administrador
-Route::view('publicador', 'view-job.publicador.publicar')
-    ->middleware([\App\Http\Middleware\Admin::class]) // Nota la A mayúscula
-    ->name('administradorName');
+
 
 
 //ruta para usuario
@@ -84,30 +110,29 @@ Route::get('/trabajos', function () {
     return view('view-job.jobs');
 })->name('usuarioName');
 
-//ruta para usuario
-Route::get('/pregunta', function () {
-    return view('view-job.Confirmar_rol_2');
-})->name('pregunta');
 
 
 
 Route::post('/', [EnvioController::class, 'store'])->name('contact');
 
 
-Route::post('/procesar-cv', [SubidaArchivos::class, 'subirADrive'])->name('subir.archivo');
+Route::post('/procesar-cv', [SubidaArchivos::class, 'subirADrive'])->name('cv.enviar');
+Route::get('/procesar-cv', function () {
+        return redirect('/');
+    });
 
 
 Route::get('/exportar-registro', [PerfilController::class, 'exportarExcel'])
     ->name('exportar.registro')
-    ->middleware('auth');
+    ->middleware([\App\Http\Middleware\SuperAdmin::class]);
 
 Route::get('/exportar-aplicacion', [PostulacionesController::class, 'exportarExcel'])
     ->name('exportar.aplicacion')
-    ->middleware('auth');
+    ->middleware([\App\Http\Middleware\SuperAdmin::class]);
 
 Route::get('/exportar-publicador', [PublicadorController::class, 'exportarExcel'])
     ->name('exportar.publicador')
-    ->middleware('auth');
+    ->middleware([\App\Http\Middleware\SuperAdmin::class]);
 
 
 
