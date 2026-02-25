@@ -347,11 +347,19 @@ document.addEventListener('click', function (e) {
             return;
         }
 
-        const idCapturado = e.target.getAttribute('data-jobid');
+        const btn = e.target;
+        const originalText = btn.innerText;
+        const idCapturado = btn.getAttribute('data-jobid');
 
         if (!idCapturado) {
             return;
         }
+
+        // Deshabilitar botón para evitar doble clic
+        btn.disabled = true;
+        btn.innerText = 'Procesando...';
+        btn.style.opacity = '0.7';
+        btn.style.cursor = 'not-allowed';
 
         fetch('/postulaciones', {
             method: 'POST',
@@ -369,9 +377,18 @@ document.addEventListener('click', function (e) {
                 if (!response.ok) throw new Error('Error en el servidor');
                 return response.json();
             })
-            .then(data => utils.showNotification(data.message, 'success'))
+            .then(data => {
+                utils.showNotification(data.message, 'success');
+                // Mantener deshabilitado si tuvo éxito o cambiar texto
+                btn.innerText = 'Postulado';
+            })
             .catch(error => {
                 utils.showNotification('Hubo un problema al procesar la solicitud.', 'error');
+                // Re-habilitar solo si falló para permitir reintento
+                btn.disabled = false;
+                btn.innerText = originalText;
+                btn.style.opacity = '1';
+                btn.style.cursor = 'pointer';
             });
     }
 });
