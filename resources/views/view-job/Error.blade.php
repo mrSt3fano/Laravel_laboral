@@ -16,11 +16,11 @@
         </div>
 
         <h1 class="text-4xl font-bold text-gray-800 mb-4">
-            ¡Ups! {{$text}}
+            ¡Ups! {{ $text ?? 'Algo ha salido mal.' }}
         </h1>
 
         <p class="text-lg text-gray-500 mb-8 leading-relaxed">
-            Parece que el servidor está procesando demasiada información o hubo un breve corte en la conexión con la IA. No te preocupes, verifica tus datos en la sección Actualizar mi perfil.
+            Parece que el servidor está procesando demasiada información o hubo un breve corte en la conexión con la API. No te preocupes, verifica tus datos en la sección Actualizar mi perfil.
         </p>
 
         <div class="flex flex-col gap-3">
@@ -33,7 +33,7 @@
 
         <footer class="mt-12 pt-8 border-t border-gray-100">
             <p class="text-xs text-gray-400 uppercase tracking-widest">
-                Error ID: <span class="font-mono">IBH-500-GEMINI</span>
+                IBHUNTER: <span class="font-mono">Version 3.0.1</span>
             </p>
         </footer>
     </div>

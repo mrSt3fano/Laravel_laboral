@@ -44,7 +44,7 @@
                 @auth
                 <a href="{{ route('SubirArchivo') }}"
                     class="block w-full bg-blue-600 hover:bg-blue-700 text-white text-center py-3 rounded-lg font-semibold transition-colors">
-                    Subir CV
+                    Leer CV con IA
                 </a>
                 @else
                 <a href="{{ route('login') }}"
@@ -228,7 +228,7 @@
                     <p class="company-subtitle">Oportunidades laborales para profesionales de alto impacto.</p>
                     <div class="info-sidebar-actions">
                         <button id="btnSubirCVGeneral" class="btn-primary-sidebar" {{ auth()->check() ? '' : 'disabled' }}>
-                            {{ auth()->check() ? 'Subir CV a base general' : 'Inicia sesión para subir CV' }}
+                            {{ auth()->check() ? 'Leer CV con IA' : 'Inicia sesión para subir CV' }}
                         </button>
                     </div>
                 </aside>

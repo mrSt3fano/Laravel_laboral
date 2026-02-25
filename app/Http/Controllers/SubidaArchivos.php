@@ -33,7 +33,7 @@ class SubidaArchivos extends Controller
 
         $actualizar = $intentos->fecha_referencia;
 
-        if($actualizar != $hoy){
+        if ($actualizar != $hoy) {
             $intentos->enabled = 1;
         }
 
@@ -53,40 +53,49 @@ class SubidaArchivos extends Controller
         // =============================== PARTE 1: SUBIDA DE ARCHIVO A DRIVE =====================
         //=========================================================================================
 
-        // 1. Validar que llegó el archivo
-        if (!$request->hasFile('cv')) {
-            return "Error: No se seleccionó ningún archivo.";
+        try {
+            // 1. Validar que llegó el archivo
+            if (!$request->hasFile('cv')) {
+                $text = "No se seleccionó ningún archivo.";
+                return view('view-job.Error', compact('text'));
+            }
+
+            $request->validate([
+                'cv' => 'required|file|mimes:pdf|max:5120', // 'max' se define en kilobytes (5120 KB = 5MB)
+            ]);
+
+            $file = $request->file('cv');
+
+            // 2. Configurar el Cliente de Google con OAuth 2.0
+            $client = new Client();
+            $client->setClientId(env('GOOGLE_CLIENT_ID'));
+            $client->setClientSecret(env('GOOGLE_CLIENT_SECRET'));
+            $client->refreshToken(env('GOOGLE_REFRESH_TOKEN'));
+
+            $service = new Drive($client);
+
+            // 3. Definir Metadatos del archivo
+            $fileMetadata = new DriveFile([
+                'name' => time() . '_' . $file->getClientOriginalName(),
+                'parents' => [env('GOOGLE_DRIVE_FOLDER_ID')]
+            ]);
+
+            // 4. Ejecutar la subida
+            $content = file_get_contents($file->getRealPath());
+            $archivoSubido = $service->files->create($fileMetadata, [
+                'data' => $content,
+                'mimeType' => $file->getMimeType(),
+                'uploadType' => 'multipart',
+                'fields' => 'id,name'
+            ]);
+        } catch (\Exception $e) {
+
+            // Definimos el mensaje para la vista
+            $text = "Hubo un problema al subir tu archivo al servidor de almacenamiento.";
+
+            // Redirigimos a la vista de error
+            return view('view-job.Error', compact('text'));
         }
-
-        $request->validate([
-            'cv' => 'required|file|mimes:pdf|max:5120', // 'max' se define en kilobytes (5120 KB = 5MB)
-        ]);
-
-        $file = $request->file('cv');
-
-        // 2. Configurar el Cliente de Google con OAuth 2.0
-        $client = new Client();
-        $client->setClientId(env('GOOGLE_CLIENT_ID'));
-        $client->setClientSecret(env('GOOGLE_CLIENT_SECRET'));
-        $client->refreshToken(env('GOOGLE_REFRESH_TOKEN'));
-
-        $service = new Drive($client);
-
-        // 3. Definir Metadatos del archivo
-        $fileMetadata = new DriveFile([
-            'name' => time() . '_' . $file->getClientOriginalName(),
-            'parents' => [env('GOOGLE_DRIVE_FOLDER_ID')]
-        ]);
-
-
-        // 4. Ejecutar la subida
-        $content = file_get_contents($file->getRealPath());
-        $archivoSubido = $service->files->create($fileMetadata, [
-            'data' => $content,
-            'mimeType' => $file->getMimeType(),
-            'uploadType' => 'multipart',
-            'fields' => 'id,name'
-        ]);
 
 
         //===========================================================================================

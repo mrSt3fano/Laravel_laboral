@@ -17,21 +17,21 @@
                 <div class="flex flex-col">
                     <label for="apellidos" class="text-sm font-bold text-gray-600 mb-2">Apellidos:</label>
                     <input value="{{ old('apellidos', $user->apellidos ?? '') }}" type="text"
-                        class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all"
+                        class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50  p-3 shadow-sm transition-all"
                         id="apellidos" name="apellidos" required>
                 </div>
 
                 <div class="flex flex-col">
                     <label for="distrito" class="text-sm font-bold text-gray-600 mb-2">Distrito:</label>
                     <input value="{{ old('distrito', $ubi->distrito ?? '') }}" type="text"
-                        class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all"
+                        class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50  p-3 shadow-sm transition-all"
                         id="distrito" name="distrito" required>
                 </div>
 
                 <div class="flex flex-col md:col-span-2">
                     <label for="departamento" class="text-sm font-bold text-gray-600 mb-2">Departamento / Provincia:</label>
                     <input value="{{ old('departamento', $ubi->departamento ?? '') }}" type="text"
-                        class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all"
+                        class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50  p-3 shadow-sm transition-all"
                         id="departamento" name="departamento" required>
                 </div>
 
@@ -39,7 +39,7 @@
                     <label for="celular" class="text-sm font-bold text-gray-600 mb-2">Número de Celular:</label>
                     <input value="{{ old('celular', $contacto->celular ?? '') }}"
                         type="tel"
-                        class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all"
+                        class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50  p-3 shadow-sm transition-all"
                         id="celular" name="celular" placeholder="+51 999 999 999" pattern="[0-9]{9}" maxlength="9"
                         oninput="this.value = this.value.replace(/[^0-9]/g, '')" required>
                 </div>
@@ -47,7 +47,7 @@
                 <div class="flex flex-col">
                     <label for="linkedin" class="text-sm font-bold text-gray-600 mb-2">Enlace de LinkedIn (URL):</label>
                     <input value="{{ old('linkedin', $contacto->linkedin ?? '') }}" type="url"
-                        class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all"
+                        class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50  p-3 shadow-sm transition-all"
                         id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/tuperfil" required>
                 </div>
             </div>
@@ -79,21 +79,21 @@
                     <div class="flex flex-col md:col-span-2">
                         <label for="carrera_profesional" class="text-sm font-bold text-gray-600 mb-2">Carrera Profesional:</label>
                         <input value="{{ old('carrera_profesional', $perfil->carrera ?? '') }}" type="text"
-                            class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all"
+                            class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50  p-3 shadow-sm transition-all"
                             id="carrera_profesional" name="carrera_profesional" placeholder="Aquí irá su profesión" required>
                     </div>
 
                     <div class="flex flex-col">
                         <label for="grado_academico" class="text-sm font-bold text-gray-600 mb-2">Grado Académico:</label>
                         <input value="{{ old('grado_academico', $perfil->grado ?? '') }}" type="text"
-                            class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all"
+                            class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50  p-3 shadow-sm transition-all"
                             id="grado_academico" name="grado_academico" placeholder="Ej: Bachiller" required>
                     </div>
 
                     <div class="flex flex-col">
                         <label for="maestria_postgrado" class="text-sm font-bold text-gray-600 mb-2">Maestría o Postgrados:</label>
                         <input value="{{ old('maestria_postgrado', $perfil->posgrado ?? '') }}" type="text"
-                            class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all"
+                            class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50  p-3 shadow-sm transition-all"
                             id="maestria_postgrado" name="maestria_postgrado" required>
                     </div>
 
@@ -102,7 +102,7 @@
                         <input
                             value="{{ old('fecha_maestria', $perfil && $perfil->fechaPosgrado ? \Carbon\Carbon::parse($perfil->fechaPosgrado)->format('Y-m') : '') }}"
                             type="month"
-                            class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all"
+                            class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50  p-3 shadow-sm transition-all"
                             id="fecha_maestria"
                             name="fecha_maestria"
                             required>
@@ -111,13 +111,13 @@
                     <div class="flex flex-col">
                         <label for="lugar_obtenido" class="text-sm font-bold text-gray-600 mb-2">Lugar donde lo obtuvo:</label>
                         <input value="{{ old('lugar_obtenido', $perfil->universidad ?? '') }}" type="text"
-                            class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all"
+                            class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50  p-3 shadow-sm transition-all"
                             id="lugar_obtenido" name="lugar_obtenido" placeholder="Nombre de la Universidad" required>
                     </div>
 
                     <div class="flex flex-col">
                         <label for="trabajando" class="text-sm font-bold text-gray-600 mb-2">¿Está trabajando actualmente?</label>
-                        <select class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all" id="trabajando" name="trabajando" required>
+                        <select class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50  p-3 shadow-sm transition-all" id="trabajando" name="trabajando" required>
                             <option value="">Seleccione...</option>
                             <option value="1">Sí</option>
                             <option value="0">No</option>
@@ -127,7 +127,7 @@
                     <div class="flex flex-col">
                         <label for="años_experiencia_general" class="text-sm font-bold text-gray-600 mb-2">Años de Experiencia General:</label>
                         <input value="{{ old('años_experiencia_general', $perfil->añosExperienciaGeneral ?? '') }}"
-                            type="number" class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all"
+                            type="number" class="rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50  p-3 shadow-sm transition-all"
                             id="años_experiencia_general" name="años_experiencia_general" min="0" required>
                     </div>
                 </div>
@@ -136,33 +136,33 @@
             <section class="bg-gray-50 p-8 rounded-3xl border border-gray-100 space-y-8">
                 <div class="flex items-center gap-2 border-b border-gray-200 pb-4">
                     <div class="w-1.5 h-6 bg-blue-600 rounded-full"></div>
-                    <h3 class="text-xl font-bold text-gray-700">Experiencia Laboral Detallada</h3>
+                    <h3 class="text-xl font-bold ">Experiencia Laboral Detallada</h3>
                 </div>
                 <p class="text-sm text-blue-600 font-medium italic">Cada envio crea un nuevo registro. Añade tu experiencia laboral.</p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div class="flex flex-col">
                         <label for="cargo" class="text-sm font-bold text-gray-600 mb-2">Cargo desempeñado:</label>
-                        <input type="text" class="rounded-xl border-white bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all" id="cargo" name="cargo" >
+                        <input type="text" class="rounded-xl border-white bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50  p-3 shadow-sm transition-all" id="cargo" name="cargo" >
                     </div>
 
                     <div class="flex flex-col">
                         <label for="empresa" class="text-sm font-bold text-gray-600 mb-2">Nombre de la Empresa:</label>
-                        <input type="text" class="rounded-xl border-white bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all" id="empresa" name="empresa" >
+                        <input type="text" class="rounded-xl border-white bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50  p-3 shadow-sm transition-all" id="empresa" name="empresa" >
                     </div>
 
                     <div class="flex flex-col">
                         <label for="sector" class="text-sm font-bold text-gray-600 mb-2">Sector de la empresa:</label>
-                        <input type="text" class="rounded-xl border-white bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all" id="sector" name="sector" placeholder="Ej: Minería, Banca, IT" >
+                        <input type="text" class="rounded-xl border-white bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50  p-3 shadow-sm transition-all" id="sector" name="sector" placeholder="Ej: Minería, Banca, IT" >
                     </div>
 
                     <div class="grid grid-cols-2 gap-4">
                         <div class="flex flex-col">
                             <label for="fecha_inicio" class="text-sm font-bold text-gray-600 mb-2">Fecha Inicio:</label>
-                            <input type="month" class="rounded-xl border-white bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all" id="fecha_inicio" name="fecha_inicio" >
+                            <input type="month" class="rounded-xl border-white bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50  p-3 shadow-sm transition-all" id="fecha_inicio" name="fecha_inicio" >
                         </div>
                         <div class="flex flex-col">
                             <label for="fecha_fin" class="text-sm font-bold text-gray-600 mb-2">Fecha Fin:</label>
-                            <input type="month" class="rounded-xl border-white bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-gray-700 p-3 shadow-sm transition-all" id="fecha_fin" name="fecha_fin" >
+                            <input type="month" class="rounded-xl border-white bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-50  p-3 shadow-sm transition-all" id="fecha_fin" name="fecha_fin" >
                         </div>
                     </div>
                 </div>
