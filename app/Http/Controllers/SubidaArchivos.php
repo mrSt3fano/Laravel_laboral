@@ -22,7 +22,36 @@ class SubidaArchivos extends Controller
 {
     public function subirADrive(Request $request)
     {
-        // ======= PARTE 1: SUBIDA DE ARCHIVO A DRIVE =========
+        //=========================================================================================
+        //==================================== VALIDAR LIMITE DIARIO ==============================
+        //=========================================================================================
+        $valid = Auth::user();
+        $intentos = User::where('id', $valid->id)->first();
+        $hoy = Carbon::now()->toDateString();
+
+        $intentos->enabled = null ? 1 : $intentos->enabled + 1;
+
+        $actualizar = $intentos->fecha_referencia;
+
+        if($actualizar != $hoy){
+            $intentos->enabled = 1;
+        }
+
+        if ($intentos->enabled >= 5) {
+            $intentos->enabled = ($actualizar == $hoy) ? 5 : 1;
+
+            if ($intentos->enabled >= 5) {
+                $text = ' ¡Ha superado el límite de envios de archivos por hoy!';
+                return view('view-job.Error', compact('text'));
+            }
+        }
+
+
+
+
+        //========================================================================================
+        // =============================== PARTE 1: SUBIDA DE ARCHIVO A DRIVE =====================
+        //=========================================================================================
 
         // 1. Validar que llegó el archivo
         if (!$request->hasFile('cv')) {
@@ -60,9 +89,9 @@ class SubidaArchivos extends Controller
         ]);
 
 
-
-        // ======= PARTE 2: ANÁLISIS CON GEMINI 2.5 FLASH =========
-
+        //===========================================================================================
+        // ========================= PARTE 2: ANÁLISIS CON GEMINI 2.5 FLASH =========================
+        //===========================================================================================
         try {
 
 
@@ -161,8 +190,9 @@ class SubidaArchivos extends Controller
 
 
 
-
-                //==============INICIA CARGA DE DATOS EN BASE DE DATOS===============================
+                //=============================================================================================
+                //========================INICIA CARGA DE DATOS EN BASE DE DATOS===============================
+                //=============================================================================================
 
                 // Obtener al usuario que ya existe (Breeze)
                 $user = Auth::user();
@@ -176,6 +206,7 @@ class SubidaArchivos extends Controller
                     ]
                 );
 
+
                 // Usuario: Actualizar los campos que eran null
                 $usuario = User::updateOrCreate(
                     [
@@ -187,7 +218,9 @@ class SubidaArchivos extends Controller
                         'name' => $datosCv['identificacion_ubicacion']['nombres_completos'] ?? null,
                         'apellidos' => $datosCv['identificacion_ubicacion']['apellidos_todos'] ?? null,
                         'codigo' => 'D' . $user->id,
-                        'pdf' => $archivoSubido->name
+                        'pdf' => $archivoSubido->name,
+                        'enabled' => $intentos->enabled,
+                        'fecha_referencia' => $hoy
                     ]
                 );
 
@@ -331,8 +364,9 @@ class SubidaArchivos extends Controller
                         'linkedin' => $datosCv['contacto']['linkedin'] ?? null
                     ]
                 );
-                //==============TERMINA CARGA DE DATOS EN BASE DE DATOS===============================
-
+                //===============================================================================================
+                //=========================TERMINA CARGA DE DATOS EN BASE DE DATOS===============================
+                //===============================================================================================
 
 
 
@@ -346,7 +380,7 @@ class SubidaArchivos extends Controller
 
                 // ... después de guardar todo en la DB ...
 
-                return view('view-job.GeminiResponse',compact('datosParaVista'));
+                return view('view-job.GeminiResponse', compact('datosParaVista'));
             }
             throw new Exception("Estructura JSON no válida");
         } catch (Exception $e) {
@@ -381,10 +415,5 @@ class SubidaArchivos extends Controller
             'status_http' => $response->status(),
             'respuesta_completa' => $data
         ]);
-
-
-
-
-
     }
 }

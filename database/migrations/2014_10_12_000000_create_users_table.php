@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('password');
             $table->integer('rol')->default(3); // 1-SuperAdmin | 2-Admin | 3-Normal
             $table->string('pdf')->nullable();
+            $table->date('fecha_referencia')->nullable();
             $table->unsignedTinyInteger('enabled')->nullable();
             $table->rememberToken();
             $table->timestamps();

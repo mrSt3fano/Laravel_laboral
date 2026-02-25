@@ -171,8 +171,8 @@
             <h2 class="text-center text-navy text-3xl font-extrabold mb-4">NOSOTROS</h2>
             <hr class="w-24 mx-auto border-t-2 border-navy mb-8">
             <p class="text-justify leading-relaxed mb-10">
-                IBhunters es una unidad de negocio de IBCorp que cuenta con más de 10 años de experiencia gestionando
-                procesos de Reclutamiento de Profesionales Altamente Especializados y Headhunting Ejecutivo...
+
+IBhunters es una unidad de negocio de IBCorp que cuenta con más de 10 años de experiencia gestionando procesos de Reclutamiento de Profesionales Altamente Especializados y Headhunting Ejecutivo. Nuestra experiencia nos permite realizar con éxito búsquedas de Ejecutivos de diversos niveles directivos, Profesionales Sénior, Posiciones de diversas especialidades de la Ingeniería y posiciones de profesionales altamente calificados de diversas profesiones. Tenemos gran experiencia buscando regionalmente con éxito posiciones para los sectores de construcción e infraestructura, energía, minería, hidrocarburos, tecnologías de información, y en general búsquedas de candidatos para empresas que requieren posiciones difíciles de encontrar por su nivel de calificación y competencias, por su escasez, por la rigidez en el perfil (licitaciones), por gran experiencia laboral y académica requerida.
             </p>
             <img src="img/procesoExitoso.jpg" class="effect shadow-lg mx-auto block max-w-full h-auto rounded-lg"
                 alt="Proceso Exitoso">
@@ -228,8 +228,7 @@
                             class="fas fa-angle-double-left ml-2"></span>
                     </a>
                     <div class="ver-cont-PMBC mt-4 p-4 bg-gray-50 border-l-4 border-navy rounded">
-                        <p class="cont-p">Para la efectividad en nuestra búsqueda, utilizamos las mejores
-                            herramientas...</p>
+                        <p class="cont-p">Para la efectividad en nuestra búsqueda, utilizamos las mejores herramientas de búsqueda para que nos faciliten hallar los perfiles que nos piden. Gracias a los años que tenemos en el mercado tenemos experiencia en procesos de búsqueda de perfiles muy complejos y difíciles para empresas del sector Construcción, Energía, Minería, Industrial, Tecnologías de Información y entre otros. IB Hunters busca brindar a nuestros clientes el mejor talento dentro del mercado y en el menor tiempo posible. Buscamos y encontramos candidatos que agreguen valor a la organización y que tengan la capacidad de lograr resultados mayores al de la competencia.</p>
                     </div>
                 </div>
                 <div class="flex flex-col items-center">
@@ -240,8 +239,7 @@
                             class="fas fa-angle-double-left ml-2"></span>
                     </a>
                     <div class="ver-cont-GCC mt-4 p-4 bg-gray-50 border-l-4 border-navy rounded">
-                        <p class="cont-p">Nuestros objetivos son definidos, por ello diseñamos el perfil del candidato
-                            ideal...</p>
+                        <p class="cont-p">Nuestros objetivos son definidos, por ello diseñamos el perfil del candidato ideal, en conjunto con nuestro cliente, recaudando toda la información. Desde ese momento, gestionamos las posibles brechas que se puedan presentar entre el perfil deseado y los candidatos disponibles en el mercado laboral. Encontramos no solo profesionales que poseen la experiencia y el conocimiento que se requiere, sino también encontramos candidatos que encajan con la cultura de la organización.</p>
                     </div>
                 </div>
                 <div class="flex flex-col items-center">
@@ -252,7 +250,7 @@
                             class="fas fa-angle-double-left ml-2"></span>
                     </a>
                     <div class="ver-cont-BRS mt-4 p-4 bg-gray-50 border-l-4 border-navy rounded">
-                        <p class="cont-p">Tenemos la capacidad para asumir las difíciles búsquedas de ejecutivos...</p>
+                        <p class="cont-p">Tenemos la capacidad para asumir las difíciles búsquedas de ejecutivos de alto nivel, sin perder la calidad en nuestros procesos de selección; contamos con una estructura altamente organizada, que nos diferencia de otros. Dicha estructura está dirigida por Consultores experimentados que se encargan de entender el perfil y liderar la búsqueda. Esta búsqueda es ejecutada de manera simultánea por diversos reclutadores que tienen como objetivo una misma búsqueda. Esto nos permite presentar candidatos con alta capacidad de respuesta y calidad en los perfiles presentados en tiempo récord.</p>
                     </div>
                 </div>
                 <div class="flex flex-col items-center">
@@ -263,7 +261,7 @@
                             class="fas fa-angle-double-left ml-2"></span>
                     </a>
                     <div class="ver-cont-AC mt-4 p-4 bg-gray-50 border-l-4 border-navy rounded">
-                        <p class="cont-p">En este proceso brindamos acompañamiento en dónde el candidato seleccionado...
+                        <p class="cont-p">En este proceso brindamos acompañamiento en dónde el candidato seleccionado podrá potenciar aún más las habilidades que tiene y ponerlas en práctica en su nuevo campo de trabajo. Se le facilitará la transición a sus nuevos roles y se le guiará cuando exista alguna crisis o dificultad con su equipo. Buscamos fortalecer sus habilidades visibles para su entorno laboral y ejercitar el liderazgo ante los desafíos que se presenten.
                         </p>
                     </div>
                 </div>

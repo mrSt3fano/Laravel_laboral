@@ -29,7 +29,8 @@ class User extends Authenticatable
         'apellidos',
         'enabled',
         'id_ubicacion',
-        'pdf'
+        'pdf',
+        'fecha_referencia'
     ];
 
     /**
@@ -50,8 +51,7 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
-        'password' => 'hashed',
-        'enabled' => 'boolean',
+        'password' => 'hashed'
     ];
 
 
